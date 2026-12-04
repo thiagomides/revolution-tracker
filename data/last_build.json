@@ -342,10 +342,10 @@
   },
   "ova-588432498": {
     "start": "2027-01-09",
-    "end": "2027-01-10",
+    "end": "2027-01-09",
     "first_match": null,
-    "venue": null,
-    "address": null,
+    "venue": "Eastview Secondary School",
+    "address": "421 Grove Street, Barrie, ON L4M 5S1",
     "placement": null,
     "matches": null
   },

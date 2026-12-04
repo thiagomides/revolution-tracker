@@ -216,7 +216,14 @@
   "588432498": {
     "title": "15U Girls Division 1 Challenge Cup (Sat OR Sun)",
     "date": "2027-01-09",
-    "splits_posted": false
+    "splits_posted": true,
+    "tier": {
+      "tier": "Trillium F",
+      "day": "2027-01-09",
+      "venue": "Eastview Secondary School",
+      "address": "421 Grove Street, Barrie, ON L4M 5S1",
+      "timu_tid": null
+    }
   },
   "588443414": {
     "title": "15U Girls Division 1 McGregor Cup (Sat OR Sun)",
