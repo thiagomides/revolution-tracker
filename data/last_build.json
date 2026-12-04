@@ -316,12 +316,12 @@
       }
     ]
   },
-  "timu-4540": {
+  "ova-588431221": {
     "start": "2026-12-12",
     "end": "2026-12-12",
     "first_match": "09:00",
-    "venue": "Hillfield Strathallan College",
-    "address": "299 Fennell Ave W, Hamilton, ON L9C 1G3",
+    "venue": "Venue Name: Hillfield Strathallan College Venue Address: 299 Fennell Ave. West, Hamilton, ON L9C1G3",
+    "address": "",
     "placement": null,
     "matches": [
       {
@@ -339,15 +339,6 @@
         "role": "play"
       }
     ]
-  },
-  "ova-588431221": {
-    "start": "2026-12-12",
-    "end": "2026-12-12",
-    "first_match": null,
-    "venue": "Venue Name: Hillfield Strathallan College Venue Address: 299 Fennell Ave. West, Hamilton, ON L9C1G3",
-    "address": "",
-    "placement": null,
-    "matches": null
   },
   "ova-588432498": {
     "start": "2027-01-09",

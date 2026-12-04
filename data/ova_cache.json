@@ -77,7 +77,41 @@
       "day": "2026-12-12",
       "venue": "Venue Name: Hillfield Strathallan College Venue Address: 299 Fennell Ave. West, Hamilton, ON L9C1G3",
       "address": "",
-      "timu_tid": null
+      "timu_tid": "4540"
+    },
+    "team": {
+      "id": "timu-4540",
+      "name": "TLS Girls Challenge Cup",
+      "age_group": "TLS",
+      "division": "Trillium G",
+      "start": "2026-12-12",
+      "end": "2026-12-12",
+      "first_match": "09:00",
+      "venue": "Hillfield Strathallan College",
+      "address": "299 Fennell Ave W, Hamilton, ON L9C 1G3",
+      "team_seed": "Markham Revolution FORCE",
+      "placement": null,
+      "matches": [
+        {
+          "time": "09:00",
+          "court": "Court 2",
+          "opponent": "Smash Raiders Skyline",
+          "round": "Pool play",
+          "role": "play"
+        },
+        {
+          "time": "then",
+          "court": "Court 2",
+          "opponent": "Leaside Nirvana",
+          "round": "Pool play",
+          "role": "play"
+        }
+      ],
+      "links": {
+        "schedule": "https://timu.ca/scoreboards/schedule.php?tid=4540",
+        "results": "https://timu.ca/scoreboards/results.php?tid=4540"
+      },
+      "source": "timu"
     }
   },
   "588432500": {
