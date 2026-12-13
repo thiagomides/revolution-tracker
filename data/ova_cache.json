@@ -90,21 +90,39 @@
       "venue": "Hillfield Strathallan College",
       "address": "299 Fennell Ave W, Hamilton, ON L9C 1G3",
       "team_seed": "Markham Revolution FORCE",
-      "placement": null,
+      "placement": "6th/7th (Trillium G)",
       "matches": [
         {
           "time": "09:00",
           "court": "Court 2",
           "opponent": "Smash Raiders Skyline",
           "round": "Pool play",
-          "role": "play"
+          "role": "play",
+          "result": "L 0-2"
         },
         {
           "time": "then",
           "court": "Court 2",
           "opponent": "Leaside Nirvana",
           "round": "Pool play",
-          "role": "play"
+          "role": "play",
+          "result": "W 2-0"
+        },
+        {
+          "time": "",
+          "court": "Court 2",
+          "opponent": "Shockwave Force",
+          "round": "1/4 Final",
+          "role": "play",
+          "result": "L 1-2"
+        },
+        {
+          "time": "",
+          "court": "Court 3",
+          "opponent": "EVP Eagles Storm",
+          "round": "5th/7th",
+          "role": "play",
+          "result": "L 0-2"
         }
       ],
       "links": {
