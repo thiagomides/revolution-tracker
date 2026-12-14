@@ -1,5 +1,16 @@
 {
-  "_upcoming": [],
+  "_upcoming": [
+    {
+      "tid": "4591",
+      "title": "15U Girls D1 Challenge Cup Premier B",
+      "date": "2027-01-10"
+    },
+    {
+      "tid": "4590",
+      "title": "15U Girls D1 Challenge Cup Premier A",
+      "date": "2027-01-09"
+    }
+  ],
   "4067": null,
   "4069": null,
   "4073": null,
@@ -751,5 +762,7 @@
   "4554": null,
   "4555": null,
   "4556": null,
-  "4557": null
+  "4557": null,
+  "4591": null,
+  "4590": null
 }
