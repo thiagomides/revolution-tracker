@@ -1,0 +1,10 @@
+# ------------------------------------------------------------------
+# Team announcements – shown at the top of the page.
+# Add one with the date; it stays up for 14 days unless you set `until`.
+# Newest first. Delete old ones whenever you like.
+#
+#   - date: "2027-01-05"
+#     text: "No practice Tuesday – gym closed. Back Thursday as usual."
+#     until: "2027-01-08"        # optional
+# ------------------------------------------------------------------
+announcements: []

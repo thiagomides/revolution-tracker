@@ -184,6 +184,30 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .55); }
 .game-n { font-weight: 700; color: var(--accent); }
 .game-o { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .game-p svg { width: 18px; height: 18px; }
+.news { display: grid; gap: 8px; }
+.news-item { border: 1px solid var(--accent); border-radius: var(--radius); padding: 12px 14px; background: var(--surface); }
+.news-item p { margin: 4px 0 0; font-weight: 500; }
+.wx { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); font-size: 14px; }
+.wx-ico { font-size: 20px; line-height: 1.2; }
+.wx-road { grid-column: 2; color: var(--warn-ink); background: var(--warn-bg); padding: 6px 8px; border-radius: 6px; }
+.wx-road a { color: inherit; font-weight: 700; }
+.prev { display: block; font-size: 12px; color: var(--muted); font-style: normal; }
+.tips { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.season h2 { margin-bottom: 4px; }
+.tl { list-style: none; margin: 0; padding: 4px 0 8px; display: flex; gap: 0; overflow-x: auto; }
+.tl li { flex: 1 0 112px; min-width: 112px; position: relative; padding-top: 18px; }
+.tl li::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 2px; background: var(--line); }
+.tl li:first-child::before { left: 8px; }
+.tl li:last-child::before { right: calc(100% - 8px); }
+.tl .open, .tl li > span { display: grid; gap: 2px; text-align: left; }
+.tl-dot { position: absolute; top: 1px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--line); }
+.tl-done .tl-dot { background: var(--muted); border-color: var(--muted); }
+.tl-next .tl-dot { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--chip); }
+.tl-when { font-size: 12px; color: var(--muted); font-weight: 600; }
+.tl-name { font-weight: 700; padding-right: 8px; }
+.tl-age { font-size: 12px; color: var(--muted); }
+.tl-here { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.tl-done .tl-name { color: var(--muted); }
 footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-top: 1px solid var(--line); padding-top: 16px; }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-size: 14px; }
 @media (max-width: 440px) { .item { grid-template-columns: 52px 1fr; gap: 10px; } .date .d { font-size: 24px; } }
@@ -251,6 +275,27 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
 </div>
 {%- endif %}
 {%- endmacro %}
+{%- macro weather_block(t) %}
+{%- if t.weather %}{% set w = t.weather %}
+<div class="wx{{ ' winter' if w.winter }}">
+  <span class="wx-ico" aria-hidden="true">{{ '❄️' if w.snow > 0 else ('🌧️' if (w.precip or 0) >= 50 else ('☁️' if 'loud' in w.text else '☀️')) }}</span>
+  <span><b>{{ w.text }}</b> in {{ w.city }} · {{ w.lo }}° to {{ w.hi }}°C{% if w.precip is not none and w.precip >= 20 %} · {{ w.precip }}% chance of precipitation{% endif %}{% if w.snow > 0 %} · {{ w.snow }} cm snow{% endif %}</span>
+  {%- if w.winter %}<span class="wx-road">Winter driving likely. Leave extra time and check road conditions on <a href="https://511on.ca" target="_blank" rel="noopener">Ontario 511</a>.</span>{% endif %}
+</div>
+{%- endif %}
+{%- endmacro %}
+{%- macro venue_dialog(t) %}
+{%- if t.venue_notes and t._did %}
+<dialog class="sheet" id="{{ t._did }}-venue" aria-labelledby="{{ t._did }}-venue-h">
+  <div class="sheet-head">
+    <div><div class="label">Venue tips</div><h3 id="{{ t._did }}-venue-h">{{ t.venue }}</h3></div>
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+  </div>
+  <div class="sheet-body"><ul class="tips">{% for line in t.venue_notes %}<li>{{ line }}</li>{% endfor %}</ul>
+  <p class="lede">From the tournament host, via OVA and timu.</p></div>
+</dialog>
+{%- endif %}
+{%- endmacro %}
 {%- macro detail_dialog(t, did) %}
 <dialog class="sheet" id="{{ did }}" aria-labelledby="{{ did }}-h">
   <div class="sheet-head">
@@ -269,6 +314,8 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
       <div><div class="label">Venue</div><div class="v">{{ t.venue or 'TBA' }}{% if t.address %}<div class="addr">{{ t.address }}</div>{% endif %}</div></div>
       {%- if t.placement and placement_mode != 'hidden' %}<div><div class="label">Finish</div><div class="v">{{ t.placement }}</div></div>{% endif %}
     </div>
+    {%- if t._status != 'past' %}{{ weather_block(t) }}{% endif %}
+    {%- if t.venue_notes and t._status != 'past' %}<div class="small-btns"><button type="button" class="btn" data-open="{{ t._did }}-venue">{{ ico_info }}Venue tips: doors, parking, food</button></div>{% endif %}
     {{ video_card(t) }}
     {%- if t._status != 'past' %}{{ map_card(t) }}{% endif %}
     {%- if t.matches %}
@@ -290,7 +337,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
   {%- if t.matches %}
   <table class="matches num">
     {%- for m in t.matches %}
-    <tr class="{{ 'work' if m.role == 'work' }}"><td>{{ m.time or ('—' if m.round == 'Pool play' else '') }}</td><td>{{ m.court }}</td><td>{% if m.round and m.round != 'Pool play' and m.opponent %}<span class="rnd">{{ m.round }}</span> {% endif %}{{ ('vs ' ~ m.opponent) if m.opponent else m.round }}</td>{% if m.result %}<td class="res {{ 'w' if m.result.startswith('W') }}">{{ m.result }}</td>{% endif %}</tr>
+    <tr class="{{ 'work' if m.role == 'work' }}"><td>{{ m.time or ('—' if m.round == 'Pool play' else '') }}</td><td>{{ m.court }}</td><td>{% if m.round and m.round != 'Pool play' and m.opponent %}<span class="rnd">{{ m.round }}</span> {% endif %}{{ ('vs ' ~ m.opponent) if m.opponent else m.round }}{% if m._prev %}<span class="prev">Last met {{ m._prev.label }}: {{ m._prev.result }}{% if m._prev.count > 1 %} · {{ m._prev.count }} meetings{% endif %}</span>{% endif %}</td>{% if m.result %}<td class="res {{ 'w' if m.result.startswith('W') }}">{{ m.result }}</td>{% endif %}</tr>
     {%- endfor %}
   </table>
   {%- endif %}
@@ -314,6 +361,13 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
   <div class="notice">Sample data shown. Edit <code>data/tournaments.yaml</code>.</div>
   {%- endif %}
   {%- for w in warnings %}<div class="notice">{{ w }}</div>{% endfor %}
+  {%- if announcements %}
+  <section class="news" aria-label="Team announcements">
+    {%- for a in announcements %}
+    <div class="news-item"><span class="label">📣 {{ a.date }}</span><p>{{ a.text }}</p></div>
+    {%- endfor %}
+  </section>
+  {%- endif %}
 
   {%- set n = upcoming[0] if upcoming else None %}
   {%- if n %}
@@ -330,6 +384,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
         <div><div class="label">Venue</div><div class="v">{{ n.venue or 'TBA' }}</div></div>
         <div><div class="label">Tier</div><div class="v">{{ n.division or 'Posted ~1 month before' }}</div></div>
       </div>
+      {{ weather_block(n) }}
       {%- if n.live %}
       <div class="live">
         <div class="live-head"><span class="dot" aria-hidden="true"></span><span class="label">Game day · updated {{ n.live_checked }}</span></div>
@@ -337,6 +392,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
         <div class="live-next">
           <div class="label">Next match</div>
           <div class="live-big">vs {{ n.live.next.opponent }}</div>
+          {%- if n.live.next._prev %}<div class="prev">Last met {{ n.live.next._prev.label }}: {{ n.live.next._prev.result }}</div>{% endif %}
           <div class="meta">{% if n.live.next.time %}<span class="num">{{ n.live.next.time }}</span>{% endif %}{% if n.live.next.court and n.live.next.court not in (n.live.next.time or '') %}<span>{{ n.live.next.court }}</span>{% endif %}<span>{{ n.live.next.round }}</span></div>
         </div>
         {%- elif n.live.finished %}
@@ -391,6 +447,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
       <div class="btns">
         <a class="btn primary" href="{{ n._gcal }}" target="_blank" rel="noopener">{{ ico_cal }}Add to Google Calendar</a>
         <a class="btn" href="{{ n._ics }}">{{ ico_cal }}Apple / Outlook</a>
+        {%- if n.venue_notes %}<button type="button" class="btn" data-open="{{ n._did }}-venue">{{ ico_info }}Venue tips</button>{% endif %}
         {%- if n.links.schedule and n.links.playoffs %}
         <a class="btn" href="{{ n.links.schedule }}" target="_blank" rel="noopener">{{ ico_link }}Schedule</a>
         <a class="btn" href="{{ n.links.results }}" target="_blank" rel="noopener">{{ ico_link }}Results</a>
@@ -420,6 +477,17 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
       <div class="btns"><a class="btn" href="https://timu.ca/ova/index.php" target="_blank" rel="noopener">{{ ico_link }}Open OVA Tourney (timu.ca)</a></div>
     </div>
   </article>
+  {%- endif %}
+
+  {%- if timeline %}
+  <section class="season" aria-label="Season at a glance">
+    <h2>Season at a glance</h2>
+    <ol class="tl">
+      {%- for i in timeline %}
+      <li class="tl-{{ i.state }}">{% if i.id %}<button type="button" class="open" data-open="{{ i.id }}">{% endif %}<span class="tl-dot" aria-hidden="true"></span><span class="tl-when num">{{ i.when }}</span><span class="tl-name">{{ i.label }}</span>{% if i.age %}<span class="tl-age">{{ i.age }}</span>{% endif %}{% if i.state == 'next' %}<span class="tl-here">Next</span>{% endif %}{% if i.id %}</button>{% endif %}</li>
+      {%- endfor %}
+    </ol>
+  </section>
   {%- endif %}
 
   {%- if ranking and (ranking.entries or ranking.splits) %}
@@ -497,6 +565,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
         </div>
       </article>
       {{ detail_dialog(t, 'd-up-' ~ loop.index) }}
+      {{ venue_dialog(t) }}
       {%- endfor %}
     </div>
   </section>

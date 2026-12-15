@@ -100,6 +100,8 @@ def parse_schedule(page: str) -> dict:
     text = soup.get_text(" ", strip=True)
     m = _START.search(text)
     info["start_time"] = _to24(m.group(1)) if m else None
+    from tracker.extras import timu_venue_notes  # local import: extras is optional
+    info["venue_notes"] = timu_venue_notes(soup.get_text("\n"))
 
     # Seeds: "1. Durham Rebels Rogue 2. FCVC Aspen ..." inside the pools table
     seeds: dict[str, str] = {}
@@ -259,6 +261,7 @@ def team_view(tid: str, sched: dict, results: list[dict], aliases: list[str]) ->
         "links": {"schedule": f"{BASE}/scoreboards/schedule.php?tid={tid}",
                   "results": f"{BASE}/scoreboards/results.php?tid={tid}"},
         "source": "timu",
+        "venue_notes": sched.get("venue_notes") or [],
     }
 
 

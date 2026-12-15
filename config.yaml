@@ -63,6 +63,17 @@ youtube:
   channel_url: "https://www.youtube.com/@ForceMarkham_Rev"
   credit: "🎥 Recordings by James"   # shown on the video player; "" to hide
 
+# Forecast for tournament days (Open-Meteo, free). Shown up to N days ahead.
+weather:
+  enabled: true
+  days_ahead: 10
+
+# Season at a glance: events OVA hasn't scheduled yet
+season:
+  extra:
+    - label: "Ontario Champs"
+      when: "April (TBA)"
+
 # Final placements (e.g. "10th"): "details" = only inside a tournament's pop-up,
 # "hidden" = never shown, "everywhere" = also on the results list and game-day panel.
 results:

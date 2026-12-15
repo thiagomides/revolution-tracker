@@ -22,7 +22,7 @@ import yaml
 from icalendar import Alarm, Calendar, Event
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from tracker import aes, ova_events, rankings, timu, youtube
+from tracker import aes, extras, ova_events, rankings, timu, youtube
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -212,6 +212,8 @@ def add_live(ts: list[dict], cfg: dict, today: date) -> int:
                 for k in ("matches", "placement", "first_match"):
                     if view.get(k):
                         t[k] = view[k]
+                if view.get("venue_notes") and not t.get("venue_notes"):
+                    t["venue_notes"] = view["venue_notes"]
             t["live"] = timu.game_day(tid, sched, results, bracket, aliases)
             lv = t["live"] or {}
             log.info("Game day %s: %d results, %d bracket boxes (%d with names), next=%s, ours=%s",
@@ -225,6 +227,29 @@ def add_live(ts: list[dict], cfg: dict, today: date) -> int:
         except Exception as ex:
             log.warning("game-day parse failed for tid %s: %s", tid, ex)
     return refreshed
+
+
+def add_extras(ts: list[dict], cfg: dict, today: date) -> None:
+    """Weather for the next travel days, last meeting with each opponent, pop-up ids."""
+    up = [t for t in ts if t["_status"] != "past"]
+    past = list(reversed([t for t in ts if t["_status"] == "past"]))
+    for i, t in enumerate(up, 1):
+        t["_did"] = f"d-up-{i}"
+    for i, t in enumerate(past, 1):
+        t["_did"] = f"d-past-{i}"
+    hist = extras.history(ts)
+    for t in up:
+        for m in t.get("matches") or []:
+            if m.get("opponent"):
+                m["_prev"] = extras.last_meeting(hist, m["opponent"], t["_start"])
+        nxt = (t.get("live") or {}).get("next")
+        if nxt and nxt.get("opponent"):
+            nxt["_prev"] = extras.last_meeting(hist, nxt["opponent"], t["_start"])
+    if os.environ.get("OFFLINE") != "1" and (cfg.get("weather") or {}).get("enabled", True):
+        wx = extras.forecast(up, DATA, today, int((cfg.get("weather") or {}).get("days_ahead", 10)))
+        for t in up:
+            if t["id"] in wx:
+                t["weather"] = wx[t["id"]]
 
 
 def collect_games(cfg: dict) -> dict:
@@ -300,7 +325,8 @@ def collect_ova(cfg: dict, today: date) -> tuple[list[dict], list[str]]:
                         log.info("OVA %s: splits_posted=%s tier=%s (%d bytes)", e["title"], parsed["splits_posted"],
                                  (parsed["tier"] or {}).get("tier"), len(page))
                         if parsed["tier"]:
-                            entry["tier"] = parsed["tier"]
+                            notes = extras.ova_tier_notes(page, parsed["tier"]["tier"])
+                            entry["tier"] = {**parsed["tier"], "notes": notes or (entry.get("tier") or {}).get("notes", [])}
                     except Exception as ex:
                         log.warning("OVA event parse failed for %s: %s", e["id"], ex)
                 tid = (entry.get("tier") or {}).get("timu_tid")
@@ -356,6 +382,7 @@ def collect_ova(cfg: dict, today: date) -> tuple[list[dict], list[str]]:
                 if team.get(k):
                     t[k] = team[k]
             t["links"]["results"] = team.get("links", {}).get("results")
+        t["venue_notes"] = (tier or {}).get("notes") or (team or {}).get("venue_notes") or []
         out.append(t)
     return out, warnings
 
@@ -642,6 +669,7 @@ def main() -> int:
     ts.sort(key=lambda t: t["_start"])
 
     live_count = add_live(ts, cfg, today)
+    add_extras(ts, cfg, today)
     if os.environ.get("LIVE_ONLY") == "1" and not live_count:
         log.info("Game-day run: no tournament today – nothing to publish.")
         if os.environ.get("GITHUB_OUTPUT"):
@@ -683,6 +711,10 @@ def main() -> int:
     env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html", "j2"]))
     ctx = dict(
         cfg=cfg,
+        announcements=extras.announcements(DATA / "announcements.yaml", today),
+        timeline=extras.season_timeline(
+            [t for t in ts if str(t["start"]) >= str((cfg.get("timu") or {}).get("season_start", "1900"))],
+            (cfg.get("season") or {}).get("extra") or [], today),
         upcoming=[t for t in ts if t["_status"] != "past"],
         past=list(reversed([t for t in ts if t["_status"] == "past"])),
         has_sample=any(t.get("sample") for t in ts),
