@@ -7,4 +7,7 @@
 #     text: "No practice Tuesday – gym closed. Back Thursday as usual."
 #     until: "2027-01-08"        # optional
 # ------------------------------------------------------------------
-announcements: []
+announcements:
+  - date: "2026-12-15"
+    text: "This week's practice moves to Friday, Dec 18, 6–9 pm (instead of Thursday 6–8 pm). Location to be confirmed."
+    until: "2026-12-18"
