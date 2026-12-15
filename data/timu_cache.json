@@ -911,7 +911,26 @@
       "schedule": "https://timu.ca/scoreboards/schedule.php?tid=4540",
       "results": "https://timu.ca/scoreboards/results.php?tid=4540"
     },
-    "source": "timu"
+    "source": "timu",
+    "venue_notes": [
+      "Doors open at 7:45am",
+      "Eating space is available for teams",
+      "Water fountain/refill station is available",
+      "Potlucks are permitted",
+      "One changeroom is available per gender",
+      "No public wifi available",
+      "Spectator seating is available",
+      "Park at front of school and enter the school to the right of the turning circle or stay right and go to the back of campus and park near the gyms. Primary entrance to access the gym is also an accessible entrance.",
+      "General OVA Venue Rules:",
+      "No plugin appliances allowed",
+      "Respect restricted access areas",
+      "No volleyballs outside of the gym",
+      "Please clean up your bench area after each match",
+      "No food or drink other than water in the gym",
+      "Specific venue rules/additional notes:",
+      "No vaping in school \u2013 alarms present",
+      "No parking in the turning circle \u2013 you will be towed"
+    ]
   },
   "4541": null,
   "4543": null,
@@ -985,7 +1004,27 @@
       "schedule": "https://timu.ca/scoreboards/schedule.php?tid=4607",
       "results": "https://timu.ca/scoreboards/results.php?tid=4607"
     },
-    "source": "timu"
+    "source": "timu",
+    "venue_notes": [
+      "Doors open at 8:00am",
+      "Eating space is available for teams",
+      "A water fountain and refill station are available",
+      "Potlucks are permitted. Electrical appliances are prohibited",
+      "Changing rooms are unavailable",
+      "There is no public Wi-Fi",
+      "Spectator seating is available. Personal chairs are unnecessary",
+      "Park in the rear lot off Nelson Street and use the rear gym entrance",
+      "General OVA Venue Rules:",
+      "No plug-in appliances allowed",
+      "Respect restricted access areas. The second floor is off limits",
+      "No volleyballs outside the gym",
+      "Please clean up your bench area after each match",
+      "Only water is permitted in the gym",
+      "Specific venue rules and additional notes:",
+      "Remove boots and wet outdoor shoes before entering the gym",
+      "Accessible entrance information:",
+      "Use the front entrance off Grove Street and contact the host to coordinate your arrival."
+    ]
   },
   "4608": null,
   "4609": null,

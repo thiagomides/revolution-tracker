@@ -371,14 +371,16 @@
         "court": "Court 1",
         "opponent": "Storm Typhoon",
         "round": "Pool play",
-        "role": "play"
+        "role": "play",
+        "_prev": null
       },
       {
         "time": "then",
         "court": "Court 1",
         "opponent": "Humana Embers",
         "round": "Pool play",
-        "role": "play"
+        "role": "play",
+        "_prev": null
       }
     ]
   },
