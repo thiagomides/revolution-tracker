@@ -75,8 +75,8 @@
     "tier": {
       "tier": "Trillium G",
       "day": "2026-12-12",
-      "venue": "Venue Name: Hillfield Strathallan College Venue Address: 299 Fennell Ave. West, Hamilton, ON L9C1G3",
-      "address": "",
+      "venue": "Hillfield Strathallan College",
+      "address": "299 Fennell Ave West, Hamilton, ON L9C1G3",
       "timu_tid": "4540"
     },
     "team": {

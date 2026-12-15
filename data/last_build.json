@@ -320,8 +320,8 @@
     "start": "2026-12-12",
     "end": "2026-12-12",
     "first_match": "09:00",
-    "venue": "Venue Name: Hillfield Strathallan College Venue Address: 299 Fennell Ave. West, Hamilton, ON L9C1G3",
-    "address": "",
+    "venue": "Hillfield Strathallan College",
+    "address": "299 Fennell Ave West, Hamilton, ON L9C1G3",
     "placement": "6th/7th (Trillium G)",
     "matches": [
       {
