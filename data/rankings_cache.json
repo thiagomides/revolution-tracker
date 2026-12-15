@@ -12,11 +12,13 @@
     {
       "age_group": "6v6 Girls",
       "title": "Post Ontario Championships Rankings 2025-2026",
-      "rank": "153",
-      "of": 176,
+      "rank": "175",
+      "of": 197,
       "detail": {
         "Pre-Season Rank": "59",
-        "Provincial Cup": "665"
+        "Provincial Cup": "665",
+        "Challenge Cup": "695",
+        "Average Points": "680"
       }
     },
     {
@@ -40,5 +42,5 @@
       "url": "https://cdn3.sportngin.com/attachments/document/cccc-3572292/16UG_Division_Split_Draft_26-27.pdf"
     }
   ],
-  "fetched": "Dec 14, 2026"
+  "fetched": "Dec 15, 2026"
 }

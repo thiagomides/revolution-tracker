@@ -240,7 +240,41 @@
       "day": "2027-01-09",
       "venue": "Eastview Secondary School",
       "address": "421 Grove Street, Barrie, ON L4M 5S1",
-      "timu_tid": null
+      "timu_tid": "4607"
+    },
+    "team": {
+      "id": "timu-4607",
+      "name": "15U Girls Challenge Cup",
+      "age_group": "15U",
+      "division": "Trillium F",
+      "start": "2027-01-09",
+      "end": "2027-01-09",
+      "first_match": "09:00",
+      "venue": "Eastview SS",
+      "address": "421 Grove St E, Barrie, ON L4M 5S1",
+      "team_seed": "Markham Revolution FORCE",
+      "placement": null,
+      "matches": [
+        {
+          "time": "09:00",
+          "court": "Court 1",
+          "opponent": "Storm Typhoon",
+          "round": "Pool play",
+          "role": "play"
+        },
+        {
+          "time": "then",
+          "court": "Court 1",
+          "opponent": "Humana Embers",
+          "round": "Pool play",
+          "role": "play"
+        }
+      ],
+      "links": {
+        "schedule": "https://timu.ca/scoreboards/schedule.php?tid=4607",
+        "results": "https://timu.ca/scoreboards/results.php?tid=4607"
+      },
+      "source": "timu"
     }
   },
   "588443414": {

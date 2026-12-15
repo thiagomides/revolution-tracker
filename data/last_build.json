@@ -361,11 +361,26 @@
   "ova-588432498": {
     "start": "2027-01-09",
     "end": "2027-01-09",
-    "first_match": null,
+    "first_match": "09:00",
     "venue": "Eastview Secondary School",
     "address": "421 Grove Street, Barrie, ON L4M 5S1",
     "placement": null,
-    "matches": null
+    "matches": [
+      {
+        "time": "09:00",
+        "court": "Court 1",
+        "opponent": "Storm Typhoon",
+        "round": "Pool play",
+        "role": "play"
+      },
+      {
+        "time": "then",
+        "court": "Court 1",
+        "opponent": "Humana Embers",
+        "round": "Pool play",
+        "role": "play"
+      }
+    ]
   },
   "ova-588443014": {
     "start": "2027-01-23",

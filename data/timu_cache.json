@@ -6,8 +6,173 @@
       "date": "2027-01-10"
     },
     {
+      "tid": "4597",
+      "title": "15U Girls D1 Challenge Cup Championship B",
+      "date": "2027-01-10"
+    },
+    {
+      "tid": "4598",
+      "title": "15U Girls D1 Challenge Cup Championship C",
+      "date": "2027-01-10"
+    },
+    {
+      "tid": "4602",
+      "title": "15U Girls D1 Challenge Cup Trillium A",
+      "date": "2027-01-10"
+    },
+    {
+      "tid": "4603",
+      "title": "15U Girls D1 Challenge Cup Trillium B",
+      "date": "2027-01-10"
+    },
+    {
+      "tid": "4605",
+      "title": "15U Girls D1 Challenge Cup Trillium D",
+      "date": "2027-01-10"
+    },
+    {
+      "tid": "4606",
+      "title": "15U Girls D1 Challenge Cup Trillium E",
+      "date": "2027-01-10"
+    },
+    {
+      "tid": "4611",
+      "title": "15U Girls D2 Challenge Cup Premier B",
+      "date": "2027-01-10"
+    },
+    {
+      "tid": "4612",
+      "title": "15U Girls D2 Challenge Cup Premier C",
+      "date": "2027-01-10"
+    },
+    {
+      "tid": "4614",
+      "title": "15U Girls D2 Challenge Cup Championship B",
+      "date": "2027-01-10"
+    },
+    {
+      "tid": "4620",
+      "title": "15U Girls D2 Challenge Cup Trillium C",
+      "date": "2027-01-10"
+    },
+    {
+      "tid": "4621",
+      "title": "15U Girls D2 Challenge Cup Trillium D",
+      "date": "2027-01-10"
+    },
+    {
+      "tid": "4622",
+      "title": "15U Girls D2 Challenge Cup Trillium E",
+      "date": "2027-01-10"
+    },
+    {
+      "tid": "4623",
+      "title": "15U Girls D2 Challenge Cup Trillium F",
+      "date": "2027-01-10"
+    },
+    {
+      "tid": "4624",
+      "title": "15U Girls D2 Challenge Cup Trillium G",
+      "date": "2027-01-10"
+    },
+    {
       "tid": "4590",
       "title": "15U Girls D1 Challenge Cup Premier A",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4592",
+      "title": "15U Girls D1 Challenge Cup Select A",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4593",
+      "title": "15U Girls D1 Challenge Cup Select B",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4594",
+      "title": "15U Girls D1 Challenge Cup Select C",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4595",
+      "title": "15U Girls D1 Challenge Cup Select D",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4596",
+      "title": "15U Girls D1 Challenge Cup Championship A",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4599",
+      "title": "15U Girls D1 Challenge Cup Championship D",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4600",
+      "title": "15U Girls D1 Challenge Cup Championship E",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4601",
+      "title": "15U Girls D1 Challenge Cup Championship F",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4604",
+      "title": "15U Girls D1 Challenge Cup Trillium C",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4607",
+      "title": "15U Girls D1 Challenge Cup Trillium F",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4608",
+      "title": "15U Girls D1 Challenge Cup Trillium G",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4609",
+      "title": "15U Girls D1 Challenge Cup Trillium H",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4610",
+      "title": "15U Girls D2 Challenge Cup Premier A",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4613",
+      "title": "15U Girls D2 Challenge Cup Championship A",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4615",
+      "title": "15U Girls D2 Challenge Cup Championship C",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4616",
+      "title": "15U Girls D2 Challenge Cup Championship D",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4617",
+      "title": "15U Girls D2 Challenge Cup Championship E",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4618",
+      "title": "15U Girls D2 Challenge Cup Trillium A",
+      "date": "2027-01-09"
+    },
+    {
+      "tid": "4619",
+      "title": "15U Girls D2 Challenge Cup Trillium B",
       "date": "2027-01-09"
     }
   ],
@@ -764,5 +929,71 @@
   "4556": null,
   "4557": null,
   "4591": null,
-  "4590": null
+  "4590": null,
+  "4597": null,
+  "4598": null,
+  "4602": null,
+  "4603": null,
+  "4605": null,
+  "4606": null,
+  "4611": null,
+  "4612": null,
+  "4614": null,
+  "4620": null,
+  "4621": null,
+  "4622": null,
+  "4623": null,
+  "4624": null,
+  "4592": null,
+  "4593": null,
+  "4594": null,
+  "4595": null,
+  "4596": null,
+  "4599": null,
+  "4600": null,
+  "4601": null,
+  "4604": null,
+  "4607": {
+    "id": "timu-4607",
+    "name": "15U Girls Challenge Cup",
+    "age_group": "15U",
+    "division": "Trillium F",
+    "start": "2027-01-09",
+    "end": "2027-01-09",
+    "first_match": "09:00",
+    "venue": "Eastview SS",
+    "address": "421 Grove St E, Barrie, ON L4M 5S1",
+    "team_seed": "Markham Revolution FORCE",
+    "placement": null,
+    "matches": [
+      {
+        "time": "09:00",
+        "court": "Court 1",
+        "opponent": "Storm Typhoon",
+        "round": "Pool play",
+        "role": "play"
+      },
+      {
+        "time": "then",
+        "court": "Court 1",
+        "opponent": "Humana Embers",
+        "round": "Pool play",
+        "role": "play"
+      }
+    ],
+    "links": {
+      "schedule": "https://timu.ca/scoreboards/schedule.php?tid=4607",
+      "results": "https://timu.ca/scoreboards/results.php?tid=4607"
+    },
+    "source": "timu"
+  },
+  "4608": null,
+  "4609": null,
+  "4610": null,
+  "4613": null,
+  "4615": null,
+  "4616": null,
+  "4617": null,
+  "4618": null,
+  "4619": null
 }
