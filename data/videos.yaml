@@ -1,9 +1,12 @@
 # ------------------------------------------------------------------
-# Match videos (YouTube). One line per tournament:
-#   "YYYY-MM-DD": "YouTube playlist or video link"
-# The date is the tournament day. The link shows as a "Watch on YouTube"
-# button and a player in that tournament's pop-up.
+# Match videos
+#
+# Automatic: every run reads the team channel (youtube.channel_id in config.yaml)
+# and lists videos titled "YYYY-MM-DD Game NN Opponent" under that day's
+# tournament. Keep that title format when uploading.
+#
+# Manual extras (optional): a playlist or video link for a tournament day.
+#   "YYYY-MM-DD": "https://www.youtube.com/playlist?list=..."
 # Note: anyone with the page link can open these videos.
 # ------------------------------------------------------------------
-videos:
-  "2026-11-14": "https://www.youtube.com/playlist?list=PLMEuu4DHRjso"
+videos: {}

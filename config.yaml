@@ -56,6 +56,12 @@ rankings:
   private_page: "r-f6c4ab0f3a.html"
   url: "https://www.ontariovolleyball.org/girls-team-rankings"
 
+# Team YouTube channel: videos titled "YYYY-MM-DD Game NN Opponent" are added
+# automatically to that day's tournament.
+youtube:
+  channel_id: "UC75mFmiyVXSmJyR3GxkGVQw"   # @ForceMarkham_Rev
+  channel_url: "https://www.youtube.com/@ForceMarkham_Rev"
+
 # Final placements (e.g. "10th"): "details" = only inside a tournament's pop-up,
 # "hidden" = never shown, "everywhere" = also on the results list and game-day panel.
 results:

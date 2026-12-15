@@ -176,6 +176,13 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .55); }
 .video-frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: var(--radius); overflow: hidden; background: #000; }
 .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-ph { background: linear-gradient(135deg, var(--chip), var(--surface)); }
+.games { display: grid; gap: 6px; }
+.game { all: unset; cursor: pointer; display: grid; grid-template-columns: 34px 1fr 20px; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.game:hover, .game:focus-visible { border-color: var(--accent); }
+.game.on { border-color: var(--accent); background: var(--chip); }
+.game-n { font-weight: 700; color: var(--accent); }
+.game-o { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.game-p svg { width: 18px; height: 18px; }
 footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-top: 1px solid var(--line); padding-top: 16px; }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-size: 14px; }
 @media (max-width: 440px) { .item { grid-template-columns: 52px 1fr; gap: 10px; } .date .d { font-size: 24px; } }
@@ -225,11 +232,20 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
   <div class="video-frame" data-embed="{{ t._video_embed }}">
     <button type="button" class="map-ph video-ph" data-loadvideo aria-label="Play match videos">
       <span class="map-pin" aria-hidden="true">{{ ico_play }}</span>
-      <span class="map-tap">Tap to play match videos</span>
+      <span class="map-tap">{% if t.games %}Tap to play Game {{ '%02d' % t.games[0].game }}{% else %}Tap to play match videos{% endif %}</span>
     </button>
   </div>
   {%- endif %}
-  <div class="small-btns"><a class="btn primary" href="{{ t.videos }}" target="_blank" rel="noopener">{{ ico_play }}Watch on YouTube</a></div>
+  {%- if t.games %}
+  <div class="games" role="list">
+    {%- for g in t.games %}
+    <button type="button" class="game{{ ' on' if loop.first }}" role="listitem" data-game="{{ g.embed }}">
+      <span class="game-n num">{{ '%02d' % g.game }}</span><span class="game-o">vs {{ g.opponent }}</span><span class="game-p" aria-hidden="true">{{ ico_play }}</span>
+    </button>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  <div class="small-btns"><a class="btn primary" href="{{ t.videos }}" target="_blank" rel="noopener">{{ ico_play }}{{ 'Team channel on YouTube' if t.games else 'Watch on YouTube' }}</a></div>
 </div>
 {%- endif %}
 {%- endmacro %}
@@ -546,6 +562,20 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
     frame.appendChild(f);
     var ph = frame.querySelector(".map-ph"); if (ph) ph.hidden = true;
   }
+  // Game list: tap a game to play it in the player above
+  document.querySelectorAll(".videocard").forEach(function (card) {
+    var frame = card.querySelector(".video-frame");
+    card.querySelectorAll("[data-game]").forEach(function (g) {
+      g.addEventListener("click", function () {
+        card.querySelectorAll("[data-game]").forEach(function (x) { x.classList.toggle("on", x === g); });
+        if (!frame) return;
+        frame.dataset.embed = g.dataset.game;
+        var old = frame.querySelector("iframe"); if (old) old.remove();
+        var b = frame.querySelector("[data-loadvideo]");
+        if (b) { b.hidden = false; b.querySelector(".map-tap").textContent = "Tap to play Game " + g.querySelector(".game-n").textContent; b.click(); }
+      });
+    });
+  });
   document.querySelectorAll("[data-loadvideo]").forEach(function (b) {
     b.addEventListener("click", function () {
       var frame = b.closest(".video-frame");

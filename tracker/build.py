@@ -22,7 +22,7 @@ import yaml
 from icalendar import Alarm, Calendar, Event
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from tracker import aes, ova_events, rankings, timu
+from tracker import aes, ova_events, rankings, timu, youtube
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -225,6 +225,23 @@ def add_live(ts: list[dict], cfg: dict, today: date) -> int:
         except Exception as ex:
             log.warning("game-day parse failed for tid %s: %s", tid, ex)
     return refreshed
+
+
+def collect_games(cfg: dict) -> dict:
+    """Match videos from the team channel, by tournament date. Cached in data/videos_cache.json."""
+    yc = cfg.get("youtube") or {}
+    cache_p = DATA / "videos_cache.json"
+    saved = json.loads(cache_p.read_text()) if cache_p.exists() else []
+    if yc.get("channel_id") and os.environ.get("OFFLINE") != "1":
+        fresh = youtube.fetch(yc["channel_id"])
+        if fresh:
+            known = {v["id"] for v in saved}
+            new = [v for v in fresh if v["id"] not in known]
+            if new:
+                log.info("YouTube: %d new match video(s)", len(new))
+                saved = new + saved
+                cache_p.write_text(json.dumps(saved, indent=2))
+    return youtube.by_date(saved)
 
 
 def load_videos() -> dict:
@@ -592,6 +609,7 @@ def main() -> int:
     warnings += merge_aes(ts, cfg)
 
     videos = load_videos()
+    games = collect_games(cfg)
     for t in ts:
         s = date.fromisoformat(str(t["start"]))
         e = date.fromisoformat(str(t.get("end") or t["start"]))
@@ -613,6 +631,11 @@ def main() -> int:
         if v:
             t["videos"] = v
         t["_video_embed"] = youtube_embed(t.get("videos"))
+        day_games = [] if t.get("_status") == "upcoming" else games.get(t["_start"].isoformat(), [])
+        if day_games:
+            t["games"] = day_games
+            t["_video_embed"] = day_games[0]["embed"]
+            t.setdefault("videos", (cfg.get("youtube") or {}).get("channel_url") or day_games[0]["url"])
     ts.sort(key=lambda t: t["_start"])
 
     live_count = add_live(ts, cfg, today)
