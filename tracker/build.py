@@ -337,7 +337,10 @@ def collect_ova(cfg: dict, today: date) -> tuple[list[dict], list[str]]:
         if not tier and (cfg.get("ova_events") or {}).get("hide_until_splits", {}).get(age, False):
             continue
         if tier:
-            t.update({"division": tier["tier"], "venue": tier.get("venue"), "address": tier.get("address")})
+            venue, address = tier.get("venue"), tier.get("address")
+            if venue and re.search(r"(?i)venue\s*address\s*:", venue + " " + (address or "")):
+                venue, address = ova_events.split_location(f"{venue} {address or ''}")  # saved before the fix
+            t.update({"division": tier["tier"], "venue": venue, "address": address})
             if tier.get("day"):
                 t["start"] = t["end"] = tier["day"]
             if tier.get("timu_tid"):
@@ -692,6 +695,7 @@ def main() -> int:
         whatsapp="https://wa.me/?text=" + quote(digest_text),
         mailto="mailto:?subject=" + quote(f"{cfg['team']['short_name']} tournament schedule") + "&body=" + quote(digest_text),
         division_events=div_events,
+        video_credit=(cfg.get("youtube") or {}).get("credit", ""),
         placement_mode=(cfg.get("results") or {}).get("show_placement", "details"),
         ranking=rank_data if show_rank else None,
         ordinal=ordinal,

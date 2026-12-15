@@ -50,3 +50,8 @@ def test_split_location_variants():
     assert ova.split_location("Toronto Metropolitan University (Kerr Hall (379 Victoria Street. Toronto, Ontario. M5B 2K3)") == \
         ("Toronto Metropolitan University – Kerr Hall", "379 Victoria Street, Toronto, Ontario, M5B 2K3")
     assert ova.split_location("TBA") == ("TBA", "")
+
+
+def test_split_location_labelled():
+    assert ova.split_location("Venue Name: Hillfield Strathallan College Venue Address: 299 Fennell Ave. West, Hamilton, ON L9C1G3") == \
+        ("Hillfield Strathallan College", "299 Fennell Ave West, Hamilton, ON L9C1G3")

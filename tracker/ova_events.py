@@ -122,6 +122,11 @@ def split_location(loc: str) -> tuple[str, str]:
     """'School (123 Street, City)' -> ('School', '123 Street, City').
     Handles OVA's nested form 'University (Kerr Hall (379 Victoria St. Toronto)' too."""
     loc = re.sub(r"\s+", " ", loc).strip()
+    # Labelled form: "Venue Name: X Venue Address: Y"
+    lab = re.match(r"(?i)\s*venue\s*name\s*:\s*(.*?)\s*venue\s*address\s*:\s*(.*)$", loc)
+    if lab:
+        return lab.group(1).strip(" ,"), re.sub(r"\.\s+", " ", lab.group(2)).strip(" ,.")
+    loc = re.sub(r"(?i)^\s*venue\s*(name)?\s*:\s*", "", loc)
     i = loc.find("(")
     if i < 0:
         return loc, ""

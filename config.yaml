@@ -61,6 +61,7 @@ rankings:
 youtube:
   channel_id: "UC75mFmiyVXSmJyR3GxkGVQw"   # @ForceMarkham_Rev
   channel_url: "https://www.youtube.com/@ForceMarkham_Rev"
+  credit: "🎥 Recordings by James, thank you!"   # shown on the video player; "" to hide
 
 # Final placements (e.g. "10th"): "details" = only inside a tournament's pop-up,
 # "hidden" = never shown, "everywhere" = also on the results list and game-day panel.
