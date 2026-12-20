@@ -16,7 +16,7 @@ site:
   # Public URL once GitHub Pages is on (used in share messages + calendar link)
   base_url: "https://thiagomides.github.io/revolution-tracker/"
   # Default look: "sport" (Court) | "clean" | "night"   – visitors can still switch
-  theme: "sport"
+  theme: "revolution-red"
   timezone: "America/Toronto"
 
 # ------------------------------------------------------------------

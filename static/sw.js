@@ -1,6 +1,6 @@
 // Offline support: always try the network first (fresh schedule), fall back to the last copy
 // if the gym has no signal. Only this site's own files are cached.
-const CACHE = "rev-force-v1";
+const CACHE = "rev-force-v2";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => { e.waitUntil(self.clients.claim()); });
 self.addEventListener("fetch", (e) => {
