@@ -85,6 +85,14 @@ results:
 # Optional: AES links (used for Ontario Championships in April). See README.
 aes_team_links: []
 
+notify:
+  # Phone alerts when an upcoming tournament gets its venue, day, tier or match schedule.
+  enabled: true
+  # 1) ntfy app (free, iPhone/Android): install "ntfy", tap +, subscribe to this topic.
+  ntfy_topic: "revforce-0d70840538"
+  # 2) GitHub issue in this repo -> GitHub app / email notification to the repo owner.
+  github_issue: true
+
 alerts:
   # Email on changes (optional). Requires SMTP secrets in GitHub – see README.
   email_enabled: false

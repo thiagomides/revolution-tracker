@@ -22,7 +22,7 @@ import yaml
 from icalendar import Alarm, Calendar, Event
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from tracker import aes, extras, ova_events, rankings, timu, youtube
+from tracker import aes, extras, notify, ova_events, rankings, timu, youtube
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -558,12 +558,16 @@ def date_label(s: date, e: date) -> str:
 
 # ---------------------------------------------------------------- changes
 def fingerprint(t: dict) -> dict:
-    return {k: t.get(k) for k in ("start", "end", "first_match", "venue", "address", "placement", "matches")}
+    fp = {k: t.get(k) for k in ("name", "division", "start", "end", "first_match", "venue", "address", "placement")}
+    fp["matches"] = [{k: m.get(k) for k in ("time", "court", "opponent", "round", "role", "result")} for m in t.get("matches") or []]
+    return json.loads(json.dumps(fp, default=str))
 
 
-def detect_changes(ts: list[dict]) -> list[str]:
+def detect_changes(ts: list[dict], today: date | None = None) -> tuple[list[str], list[dict]]:
+    """Returns (email change lines, phone alerts for upcoming tournaments)."""
     old = json.loads(STATE.read_text()) if STATE.exists() else {}
     new = {t["id"]: fingerprint(t) for t in ts}
+    alerts = notify.diff(old, new, today or date.today())
     changes = []
     for tid, fp in new.items():
         name = next(t["name"] for t in ts if t["id"] == tid)
@@ -577,7 +581,7 @@ def detect_changes(ts: list[dict]) -> list[str]:
         if old[tid].get("matches") != fp.get("matches") and fp.get("matches"):
             changes.append(f"{name}: match schedule updated")
     STATE.write_text(json.dumps(new, indent=2, default=str))
-    return changes
+    return changes, alerts
 
 
 def send_alert(changes: list[str], cfg: dict, digest_text: str):
@@ -690,7 +694,8 @@ def main() -> int:
 
     rcfg = cfg.get("rankings") or {}
     show_rank = rcfg.get("show_on_main_page", True)
-    changes = detect_changes(ts) + (rank_changes if show_rank else [])
+    changes, alerts = detect_changes(ts, today)
+    changes += rank_changes if show_rank else []
     digest_text = digest(ts, cfg, today, div_events)
     top = next((e for e in rank_data.get("entries", []) if e.get("rank")), None)
     if top and show_rank:
@@ -752,6 +757,9 @@ def main() -> int:
         log.info("Changes detected:\n  " + "\n  ".join(changes))
         if os.environ.get("LIVE_ONLY") != "1":  # no email per score update on game day
             send_alert(changes, cfg, digest_text)
+    if alerts and os.environ.get("OFFLINE") != "1":
+        log.info("Phone alerts:\n  " + "\n  ".join(a["title"] + " | " + a["body"].replace("\n", " / ") for a in alerts))
+        notify.send(alerts, cfg)
     log.info("Built %d tournaments → %s", len(ts), SITE)
     return 0
 
