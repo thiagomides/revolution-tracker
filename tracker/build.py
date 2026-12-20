@@ -734,6 +734,11 @@ def main() -> int:
     )
     tpl = env.get_template("index.html.j2")
     (SITE / "index.html").write_text(tpl.render(standalone=True, **ctx), encoding="utf-8")
+    # Home-screen app files: icons, manifest, offline worker
+    import shutil
+    for f in (ROOT / "static").glob("*"):
+        if f.is_file():
+            shutil.copy2(f, SITE / f.name)
     if not show_rank and rcfg.get("private_page") and rank_data:
         # Same page with the ranking, at an unlisted address (not linked anywhere, not indexed)
         (SITE / rcfg["private_page"]).write_text(

@@ -5,6 +5,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {%- if private %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rev Force">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0F1B2D">
+<meta name="format-detection" content="telephone=no">
 <meta property="og:title" content="{{ cfg.site.title }}">
 <meta property="og:description" content="Tournament dates, venues and match times. Tap to add to your calendar.">
 {%- endif %}
@@ -59,7 +68,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.5 var(--body); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-.wrap { max-width: 720px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 48px; display: grid; gap: 28px; }
+.wrap > *, section > *, .panel > *, .feed > *, .next-body > *, .item-main > *, .sheet-body > *, .live > * { min-width: 0; }
+.wrap { max-width: 720px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right)); padding-block: calc(20px + env(safe-area-inset-top)) calc(48px + env(safe-area-inset-bottom)); display: grid; gap: 28px; }
 h1, h2, h3 { font-family: var(--display); text-transform: var(--display-case); letter-spacing: var(--display-track); margin: 0; line-height: 1.05; text-wrap: balance; }
 .label { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .num { font-variant-numeric: tabular-nums; }
@@ -208,6 +218,11 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .55); }
 .tl-age { font-size: 12px; color: var(--muted); }
 .tl-here { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
 .tl-done .tl-name { color: var(--muted); }
+.appbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+.appbar .btn { padding: 6px 12px; font-size: 13px; }
+html { -webkit-text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; }
+.btn, .game, .style-pick button, .x { min-height: 40px; }
 footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-top: 1px solid var(--line); padding-top: 16px; }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-size: 14px; }
 @media (max-width: 440px) { .item { grid-template-columns: 52px 1fr; gap: 10px; } .date .d { font-size: 24px; } }
@@ -345,6 +360,10 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
 
 {%- if preview %}<script>window.__PREVIEW = 1;</script>{% endif %}
 <main class="wrap">
+  <div class="appbar" id="appbar" hidden>
+    <span>Updated {{ updated }}</span>
+    <button type="button" class="btn" id="refresh">↻ Refresh</button>
+  </div>
   <header class="top">
     <div>
       <div class="label">OVA 15U &amp; TLS Girls tournaments</div>
@@ -685,6 +704,21 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
       if (e.target === d || e.target.closest("[data-close]")) d.close();
     });
   });
+
+  // Home-screen app: refresh button (no browser bar there), auto-refresh when reopened, offline copy
+  var standalone = window.navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  var loadedAt = Date.now();
+  if (standalone) {
+    var bar = document.getElementById("appbar"); if (bar) bar.hidden = false;
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && Date.now() - loadedAt > 5 * 60 * 1000) location.reload();
+    });
+  }
+  var rb = document.getElementById("refresh");
+  if (rb) rb.addEventListener("click", function () { rb.textContent = "Refreshing…"; location.reload(); });
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
 
   // Keep the countdown accurate between rebuilds
   var next = document.querySelector(".next"), cd = document.getElementById("countdown");
