@@ -1,5 +1,7 @@
 {
   "timu-3319": {
+    "name": "TLS Girls Provincial Cup",
+    "division": "Trillium I",
     "start": "2025-11-15",
     "end": "2025-11-15",
     "first_match": "09:00",
@@ -50,6 +52,8 @@
     ]
   },
   "timu-3515": {
+    "name": "TLS Girls Challenge Cup",
+    "division": "Trillium C",
     "start": "2025-12-13",
     "end": "2025-12-13",
     "first_match": "09:00",
@@ -100,6 +104,8 @@
     ]
   },
   "timu-3810": {
+    "name": "TLS Girls McGregor Cup",
+    "division": "Trillium I",
     "start": "2026-01-24",
     "end": "2026-01-24",
     "first_match": "09:00",
@@ -166,6 +172,8 @@
     ]
   },
   "timu-3908": {
+    "name": "TLS Girls Bugarski Cup",
+    "division": "Trillium I",
     "start": "2026-02-21",
     "end": "2026-02-21",
     "first_match": "09:00",
@@ -224,15 +232,19 @@
     ]
   },
   "2026-11-07-cambridge-exhibition": {
+    "name": "Exhibition \u2013 Cambridge",
+    "division": "Exhibition (not OVA)",
     "start": "2026-11-07",
     "end": null,
     "first_match": "09:00",
     "venue": "Jacob Hespeler Secondary School",
     "address": "355 Holiday Inn Dr, Cambridge, ON",
     "placement": null,
-    "matches": null
+    "matches": []
   },
   "ova-588428285": {
+    "name": "TLS Girls D1 Provincial Cup",
+    "division": "Trillium H",
     "start": "2026-11-14",
     "end": "2026-11-14",
     "first_match": "09:00",
@@ -275,6 +287,8 @@
     ]
   },
   "ova-588428332": {
+    "name": "15U Girls D1 Provincial Cup",
+    "division": "Trillium F",
     "start": "2026-11-22",
     "end": "2026-11-22",
     "first_match": "09:00",
@@ -317,6 +331,8 @@
     ]
   },
   "ova-588431221": {
+    "name": "TLS Girls D1 Challenge Cup",
+    "division": "Trillium G",
     "start": "2026-12-12",
     "end": "2026-12-12",
     "first_match": "09:00",
@@ -359,6 +375,8 @@
     ]
   },
   "ova-588432498": {
+    "name": "15U Girls D1 Challenge Cup",
+    "division": "Trillium F",
     "start": "2027-01-09",
     "end": "2027-01-09",
     "first_match": "09:00",
@@ -372,7 +390,7 @@
         "opponent": "Storm Typhoon",
         "round": "Pool play",
         "role": "play",
-        "_prev": null
+        "result": null
       },
       {
         "time": "then",
@@ -380,44 +398,52 @@
         "opponent": "Humana Embers",
         "round": "Pool play",
         "role": "play",
-        "_prev": null
+        "result": null
       }
     ]
   },
   "ova-588443014": {
+    "name": "TLS Girls D1 McGregor Cup",
+    "division": null,
     "start": "2027-01-23",
     "end": "2027-01-24",
     "first_match": null,
     "venue": null,
     "address": null,
     "placement": null,
-    "matches": null
+    "matches": []
   },
   "ova-588443414": {
+    "name": "15U Girls D1 McGregor Cup",
+    "division": null,
     "start": "2027-02-06",
     "end": "2027-02-07",
     "first_match": null,
     "venue": null,
     "address": null,
     "placement": null,
-    "matches": null
+    "matches": []
   },
   "ova-588444301": {
+    "name": "TLS Girls D1 Bugarski Cup",
+    "division": null,
     "start": "2027-02-20",
     "end": "2027-02-21",
     "first_match": null,
     "venue": null,
     "address": null,
     "placement": null,
-    "matches": null
+    "matches": []
   },
   "ova-588444499": {
+    "name": "15U Girls D1 Bugarski Cup",
+    "division": null,
     "start": "2027-03-06",
     "end": "2027-03-07",
     "first_match": null,
     "venue": null,
     "address": null,
     "placement": null,
-    "matches": null
+    "matches": []
   }
 }
