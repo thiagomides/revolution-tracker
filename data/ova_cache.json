@@ -178,7 +178,28 @@
   "588443014": {
     "title": "TLS Girls Division 1 McGregor Cup (Sat OR Sun)",
     "date": "2027-01-23",
-    "splits_posted": false
+    "splits_posted": true,
+    "tier": {
+      "tier": "Trillium F",
+      "day": "2027-01-24",
+      "venue": "St. Brother Andr\u00e9 Catholic High School",
+      "address": "6160 16th Avenue East, Markham, ON L3P 3K8",
+      "timu_tid": null,
+      "notes": [
+        "Doors open at 8:30am",
+        "Parking is behind the school and the entry to the gym is at the back of the school. People cannot enter through the front doors",
+        "There is an eating space provided for teams",
+        "NO POTLUCKS / personal lunches only",
+        "No food or drink in gym",
+        "No Pom Poms allowed",
+        "No outdoor shoes in gym, this applies to players, coaches, and parents.",
+        "Bring your own gym friendly chair",
+        "No ball playing outside of the gyms",
+        "RESPECT ALL OUT OF BOUNDS AREAS",
+        "Limited Spectator seating is available",
+        "No Wifi available"
+      ]
+    }
   },
   "588444271": {
     "title": "15U Girls Division 2 McGregor Cup (Sat OR Sun)",

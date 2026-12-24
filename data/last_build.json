@@ -404,12 +404,12 @@
   },
   "ova-588443014": {
     "name": "TLS Girls D1 McGregor Cup",
-    "division": null,
-    "start": "2027-01-23",
+    "division": "Trillium F",
+    "start": "2027-01-24",
     "end": "2027-01-24",
     "first_match": null,
-    "venue": null,
-    "address": null,
+    "venue": "St. Brother Andr\u00e9 Catholic High School",
+    "address": "6160 16th Avenue East, Markham, ON L3P 3K8",
     "placement": null,
     "matches": []
   },
