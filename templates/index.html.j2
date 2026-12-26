@@ -194,7 +194,7 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .55); }
 .prev { display: block; font-size: 12px; color: var(--muted); font-style: normal; }
 .tips { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 .season h2 { margin-bottom: 4px; }
-.tl { list-style: none; margin: 0; padding: 4px 0 8px; display: flex; gap: 0; overflow-x: auto; }
+.tl { list-style: none; margin: 0; padding: 4px 0 8px; display: flex; gap: 0; overflow-x: auto; position: relative; }
 .tl li { flex: 1 0 112px; min-width: 112px; position: relative; padding-top: 18px; }
 .tl li::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 2px; background: var(--line); }
 .tl li:first-child::before { left: 8px; }
@@ -605,6 +605,11 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
 <script>
 (function () {
   var root = document.documentElement;
+  // Season at a glance: start the strip at the upcoming tournament (scroll left for past ones).
+  (function () {
+    var tl = document.querySelector(".tl"), nx = tl && tl.querySelector(".tl-next");
+    if (tl && nx) tl.scrollLeft = nx.offsetLeft;
+  })();
   var tbtns = document.querySelectorAll("[data-theme-set]"), mq = window.matchMedia("(prefers-color-scheme: dark)");
   function applyTheme() {
     // No saved choice = follow the phone. Highlight whichever look is showing.
