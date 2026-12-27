@@ -1,0 +1,868 @@
+{
+ "source": "https://www.youtube.com/@Force_Markham_Rev",
+ "season": "2025-26",
+ "tls": {
+  "2026-02-21": [
+   {
+    "round": "Pool 1",
+    "opponent": "Humana Glow",
+    "sets": [
+     {
+      "id": "0tyIPvf0D4s",
+      "set": 1,
+      "title": "Force x Humana Glow TLS Trill I Pool Game1 Set 1",
+      "uploaded": "2026-02-21"
+     },
+     {
+      "id": "89-h0zFibBQ",
+      "set": 2,
+      "title": "Force x Humana Glow TLS Trill I Pool Game1 Set 2",
+      "uploaded": "2026-02-21"
+     }
+    ],
+    "game": 1
+   },
+   {
+    "round": "Pool 2",
+    "opponent": "YRV Ice",
+    "sets": [
+     {
+      "id": "xpe_ub6GgfM",
+      "set": 1,
+      "title": "Force x YRV Ice TLS Trill I Pool Game2 Set 1",
+      "uploaded": "2026-02-21"
+     },
+     {
+      "id": "0mYK974J4bM",
+      "set": 2,
+      "title": "Force x YRV Ice TLS Trill I Pool Game2 Set 2",
+      "uploaded": "2026-02-21"
+     }
+    ],
+    "game": 2
+   },
+   {
+    "round": "Pool 3",
+    "opponent": "Vaughan Legends Emerald",
+    "sets": [
+     {
+      "id": "NXLy-nFfqag",
+      "set": 1,
+      "title": "Force x Vaughan Legends E TLS Trill I Pool G3 Set 1",
+      "uploaded": "2026-02-21"
+     },
+     {
+      "id": "VompdyJ48Mg",
+      "set": 2,
+      "title": "Force x Vaughan Legends E TLS Trill I Pool G3 Set 2",
+      "uploaded": "2026-02-21"
+     }
+    ],
+    "game": 3
+   },
+   {
+    "round": "Pre-quarter",
+    "opponent": "Durham Attack C",
+    "sets": [
+     {
+      "id": "mb65FhZlPuY",
+      "set": 1,
+      "title": "Durham Attack C x Force TLS Trill I Pre qrt final Set 1",
+      "uploaded": "2026-02-21"
+     },
+     {
+      "id": "qznL2d21EXI",
+      "set": 2,
+      "title": "Durham Attack C x Force TLS Trill I Pre qrt final Set 2",
+      "uploaded": "2026-02-21"
+     }
+    ],
+    "game": 4
+   },
+   {
+    "round": "Quarter-final",
+    "opponent": "Storm Tsunami",
+    "sets": [
+     {
+      "id": "UpB-k3jhFmQ",
+      "set": 1,
+      "title": "Storm Tsunami x Force TLS Trill I Qrt final Set 1",
+      "uploaded": "2026-02-21"
+     },
+     {
+      "id": "bxB0g1Jzgc8",
+      "set": 2,
+      "title": "Storm Tsunami x Force TLS Trill I Qrt final Set 2",
+      "uploaded": "2026-02-21"
+     },
+     {
+      "id": "Svr6TXfmaXI",
+      "set": "highlight",
+      "title": "Force vs. Storm Qrt final Highlight (2026-02-21)",
+      "uploaded": "2026-02-21"
+     }
+    ],
+    "game": 5
+   },
+   {
+    "round": "5th place",
+    "opponent": "Shockwave Teal",
+    "sets": [
+     {
+      "id": "kIoEA6E3USg",
+      "set": 1,
+      "title": "Shockwave Teal x Force TLS Trill I 5th Place Set 1",
+      "uploaded": "2026-02-21"
+     },
+     {
+      "id": "Ycxf7tzyBIo",
+      "set": 2,
+      "title": "Shockwave Teal x Force TLS Trill I 5th Place Set 2",
+      "uploaded": "2026-02-21"
+     }
+    ],
+    "game": 6
+   }
+  ],
+  "2026-01-24": [
+   {
+    "round": "Pool 1",
+    "opponent": "YRV Crush",
+    "sets": [
+     {
+      "id": "atkeVFfdze4",
+      "set": 1,
+      "title": "Force x YRV Crush - TLS McGregor Cup - 1st Pool Game Set 1",
+      "uploaded": "2026-01-25"
+     },
+     {
+      "id": "2zl-h13ogHU",
+      "set": 2,
+      "title": "Force x YRV Crush - TLS McGregor Cup - 1st Pool Game Set 2",
+      "uploaded": "2026-01-25"
+     }
+    ],
+    "game": 1
+   },
+   {
+    "round": "Pool 2",
+    "opponent": "Vaughan Legends Emerald",
+    "sets": [
+     {
+      "id": "6gy3n0kpqdU",
+      "set": 1,
+      "title": "Force x Vaughan Legends Emerald - TLS McGregor Cup - 2nd Pool Game Set 1",
+      "uploaded": "2026-01-25"
+     },
+     {
+      "id": "E71rGUwKHWU",
+      "set": 2,
+      "title": "Force x Vaughan Legends Emerald - TLS McGregor Cup - 2nd Pool Game Set 2",
+      "uploaded": "2026-01-25"
+     }
+    ],
+    "game": 2
+   },
+   {
+    "round": "Pool 3",
+    "opponent": "Georgina Riptide Rage Sharks",
+    "sets": [
+     {
+      "id": "8Mnene08Ysg",
+      "set": 1,
+      "title": "Force x Georgina Riptide Rage Sharks - TLS McGregor Cup - 3rd Pool Game Set 1",
+      "uploaded": "2026-01-25"
+     },
+     {
+      "id": "gAjIF4EQqJg",
+      "set": 2,
+      "title": "Force x Georgina Riptide Rage Sharks - TLS McGregor Cup - 3rd Pool Game Set 2",
+      "uploaded": "2026-01-25"
+     }
+    ],
+    "game": 3
+   },
+   {
+    "round": "Pool 4",
+    "opponent": "Storm Blaze",
+    "sets": [
+     {
+      "id": "bILrBY_lxao",
+      "set": 1,
+      "title": "Force x Storm Blaze - TLS McGregor Cup - 4th Pool Game Set 1",
+      "uploaded": "2026-01-25"
+     },
+     {
+      "id": "Ru66vQz7tds",
+      "set": 2,
+      "title": "Force x Storm Blaze - TLS McGregor Cup - 4th Pool Game Set 2",
+      "uploaded": "2026-01-25"
+     }
+    ],
+    "game": 4
+   },
+   {
+    "round": "Quarter-final",
+    "opponent": "Southern Shores Islanders",
+    "sets": [
+     {
+      "id": "AZb6VNdbfKE",
+      "set": 1,
+      "title": "Force x Southern Shores Islanders - TLS McGregor Cup - 1/4 Final Set 1",
+      "uploaded": "2026-01-25"
+     },
+     {
+      "id": "3ApQ8lwUx0g",
+      "set": 2,
+      "title": "Force x Southern Shores Islanders - TLS McGregor Cup - 1/4 Final Set 2",
+      "uploaded": "2026-01-25"
+     }
+    ],
+    "game": 5
+   },
+   {
+    "round": "Semi-final",
+    "opponent": "Vaughan Legends Emerald",
+    "sets": [
+     {
+      "id": "Dmr3jjZXKZs",
+      "set": 1,
+      "title": "Force x Vaughan Legends Emerald - TLS McGregor Cup - Semi Final Set 1",
+      "uploaded": "2026-01-25"
+     },
+     {
+      "id": "6B0Nswim6Ys",
+      "set": 2,
+      "title": "Force x Vaughan Legends Emerald - TLS McGregor Cup - Semi Final Set 2",
+      "uploaded": "2026-01-25"
+     }
+    ],
+    "game": 6
+   },
+   {
+    "round": "Final",
+    "opponent": "Storm Blaze",
+    "sets": [
+     {
+      "id": "ds30bH8MPaM",
+      "set": 1,
+      "title": "Force x Storm Blaze - TLS McGregor Cup - Final Set 1",
+      "uploaded": "2026-01-25"
+     },
+     {
+      "id": "bac7sDq50w8",
+      "set": 2,
+      "title": "Force x Storm Blaze - TLS McGregor Cup - Final Set 2",
+      "uploaded": "2026-01-25"
+     }
+    ],
+    "game": 7
+   }
+  ],
+  "2025-12-13": [
+   {
+    "round": "Pool 1",
+    "opponent": "Georgetown Impact Aces",
+    "sets": [
+     {
+      "id": "41yiKIovz8A",
+      "set": 1,
+      "title": "Force x Georgetown Impact Aces - TLS Challenge Cup - 1st Pool Game Set 1",
+      "uploaded": "2025-12-16"
+     },
+     {
+      "id": "p0IsdCEp43A",
+      "set": 2,
+      "title": "Force x Georgetown Impact Aces - TLS Challenge Cup - 1st Pool Game Set 2",
+      "uploaded": "2025-12-16"
+     }
+    ],
+    "game": 1
+   },
+   {
+    "round": "Pool 2",
+    "opponent": "Grimsby Vipers Spark",
+    "sets": [
+     {
+      "id": "tn27a-6nzCs",
+      "set": null,
+      "title": "Force x Grimsby Vipers Spark - TLS Challenge Cup - 2nd Pool Game",
+      "uploaded": "2025-12-16"
+     }
+    ],
+    "game": 2
+   },
+   {
+    "round": "Quarter-final",
+    "opponent": "Simcoe Xtreme Lightning",
+    "sets": [
+     {
+      "id": "m_cIET7IfDI",
+      "set": 1,
+      "title": "Force x Simcoe Xtreme Lightning - TLS Challenge Cup Quarter Final Game - Set 1",
+      "uploaded": "2025-12-16"
+     },
+     {
+      "id": "-hDK1c_b4IM",
+      "set": 2,
+      "title": "Force x Simcoe Xtreme Lightning - TLS Challenge Cup Quarter Final - Set 2",
+      "uploaded": "2025-12-16"
+     }
+    ],
+    "game": 3
+   },
+   {
+    "round": "Semi-final",
+    "opponent": "London Sharks Great Whites",
+    "sets": [
+     {
+      "id": "71bDw0u8eKs",
+      "set": null,
+      "title": "Force x London Sharks Great Whites - TLS Challenge Cup Semi Final",
+      "uploaded": "2025-12-16"
+     }
+    ],
+    "game": 4
+   },
+   {
+    "round": "Final",
+    "opponent": "Grimsby Vipers Spark",
+    "sets": [
+     {
+      "id": "6-bLBUJIsfI",
+      "set": 1,
+      "title": "Force x Grimsby Vipers Spark - TLS Challenge Cup - Final - Set 1",
+      "uploaded": "2025-12-16"
+     },
+     {
+      "id": "Uk92vNbeIQU",
+      "set": 2,
+      "title": "Force x Grimsby Vipers Spark - TLS Challenge Cup - Final - Set 2",
+      "uploaded": "2025-12-16"
+     }
+    ],
+    "game": 5
+   }
+  ]
+ },
+ "events": [
+  {
+   "key": "6-apr",
+   "title": "6v6 3-day tournament",
+   "when": "Apr 2026",
+   "games": [
+    {
+     "round": "Day 1 · Game 1",
+     "opponent": "Jr Gryphons Fireballs",
+     "sets": [
+      {
+       "id": "eYD908RJYz4",
+       "set": 1,
+       "title": "Markham Rev Force vs Jr Gryphons Fireballs Day1 Game1 set1",
+       "uploaded": "2026-04-24"
+      },
+      {
+       "id": "cAS35NYt5O8",
+       "set": 2,
+       "title": "Markham Rev Force vs Jr Gryphons Fireballs Day1 Game1 set2",
+       "uploaded": "2026-04-24"
+      },
+      {
+       "id": "d8O1sSZXwbA",
+       "set": 3,
+       "title": "Markham Rev Force vs Jr Gryphons Fireballs Day1 Game1 set3",
+       "uploaded": "2026-04-24"
+      }
+     ],
+     "game": 1
+    },
+    {
+     "round": "Day 1 · Game 2",
+     "opponent": "Waterloo Tigers Vortex",
+     "sets": [
+      {
+       "id": "wCBE824yZCI",
+       "set": 1,
+       "title": "Markham Rev Force vs Waterloo Tigers Vortex Day1 Game2 set1",
+       "uploaded": "2026-04-24"
+      },
+      {
+       "id": "7NlWD_tZuk0",
+       "set": 2,
+       "title": "Markham Rev Force vs Waterloo Tigers Vortex Day1 Game2 set2",
+       "uploaded": "2026-04-24"
+      }
+     ],
+     "game": 2
+    },
+    {
+     "round": "Day 1 · Game 3",
+     "opponent": "Venom Copperheads",
+     "sets": [
+      {
+       "id": "ejbhhYsXd1Q",
+       "set": 1,
+       "title": "Venom Copperheads vs Markham Rev Force Day1 Game3 set1",
+       "uploaded": "2026-04-24"
+      },
+      {
+       "id": "m9tob6RZASs",
+       "set": 2,
+       "title": "Venom Copperheads vs Markham Rev Force Day1 Game3 set2",
+       "uploaded": "2026-04-24"
+      }
+     ],
+     "game": 3
+    },
+    {
+     "round": "Day 2 · Game 1",
+     "opponent": "Maverick Falcons",
+     "sets": [
+      {
+       "id": "GIO6onBpSTM",
+       "set": 1,
+       "title": "Markham Rev Force vs Maverick Falcons Day2 Game1 set1",
+       "uploaded": "2026-04-24"
+      },
+      {
+       "id": "4nmjB_b1p4U",
+       "set": 2,
+       "title": "Markham Rev Force vs Maverick Falcons Day2 Game1 set2",
+       "uploaded": "2026-04-24"
+      }
+     ],
+     "game": 4
+    },
+    {
+     "round": "Day 2 · Game 3",
+     "opponent": "Belleville Ravens Rush",
+     "sets": [
+      {
+       "id": "Qqz23kYO7ZA",
+       "set": 1,
+       "title": "Markham Rev Force vs Belleville Ravens Rush Day2 Game3 set1",
+       "uploaded": "2026-04-24"
+      },
+      {
+       "id": "CHI5gFasBhc",
+       "set": 2,
+       "title": "Markham Rev Force vs Belleville Ravens Rush Day2 Game3 set2",
+       "uploaded": "2026-04-24"
+      }
+     ],
+     "game": 5
+    },
+    {
+     "round": "Day 3 · Game 1",
+     "opponent": "Georgian Cubs Impact",
+     "sets": [
+      {
+       "id": "iijUy-WVJcY",
+       "set": 1,
+       "title": "Georgian Cubs Impact vs Markham Rev Force Day3 Game1 set1",
+       "uploaded": "2026-04-24"
+      },
+      {
+       "id": "Y2T_SCWDpYk",
+       "set": 2,
+       "title": "Georgian Cubs Impact vs Markham Rev Force Day3 Game1 set2",
+       "uploaded": "2026-04-24"
+      }
+     ],
+     "game": 6
+    }
+   ],
+   "first_upload": "2026-04-24"
+  },
+  {
+   "key": "6-apr-a",
+   "title": "6v6 tournament",
+   "when": "Apr 2026",
+   "games": [
+    {
+     "round": "Day 2 · Game 3",
+     "opponent": "Defensa EC",
+     "sets": [
+      {
+       "id": "izZtz9fp5yk",
+       "set": 1,
+       "title": "Defensa EC vs Markham Rev Force - Day 2 game 3 - Set 1",
+       "uploaded": "2026-04-20"
+      },
+      {
+       "id": "HiB7KkSPwYY",
+       "set": 2,
+       "title": "Defensa EC vs Markham Rev Force - Day 2 game 3 - Set 2",
+       "uploaded": "2026-04-20"
+      }
+     ],
+     "game": 1
+    }
+   ],
+   "first_upload": "2026-04-20"
+  },
+  {
+   "key": "6-feb",
+   "title": "6v6 tournament",
+   "when": "Late Feb 2026",
+   "games": [
+    {
+     "round": "Pool 1",
+     "opponent": "Durham Attack Dynamite",
+     "sets": [
+      {
+       "id": "rMTzznbcvWM",
+       "set": 1,
+       "title": "Durham Attack Dynamite x Force 6v6 Pool Game1 Set 1",
+       "uploaded": "2026-02-28"
+      },
+      {
+       "id": "G_5lXDa0O_8",
+       "set": 2,
+       "title": "Durham Attack Dynamite x Force 6v6 Pool Game1 Set 2",
+       "uploaded": "2026-02-28"
+      }
+     ],
+     "game": 1
+    },
+    {
+     "round": "Pool 2",
+     "opponent": "REACH Destiny",
+     "sets": [
+      {
+       "id": "DG8L_qcprKE",
+       "set": 1,
+       "title": "REACH Destiny x Force 6v6 Pool Game2 Set 1",
+       "uploaded": "2026-02-28"
+      },
+      {
+       "id": "hCmjiAb-zYI",
+       "set": 2,
+       "title": "REACH Destiny x Force 6v6 Pool Game2 Set 2",
+       "uploaded": "2026-02-28"
+      }
+     ],
+     "game": 2
+    },
+    {
+     "round": "Pre-quarter",
+     "opponent": "Titans Panthers",
+     "sets": [
+      {
+       "id": "WI82eMC5r_8",
+       "set": 1,
+       "title": "Titans Panthers x Force 6v6 Pre Qrt Final Set 1",
+       "uploaded": "2026-02-28"
+      },
+      {
+       "id": "DQSQ8PDBnw4",
+       "set": 2,
+       "title": "Titans Panthers x Force 6v6 Pre Qrt Final Set 2",
+       "uploaded": "2026-02-28"
+      },
+      {
+       "id": "KPEf6Y2gnuQ",
+       "set": "highlight",
+       "title": "Highlight Force vs Titans Panther",
+       "uploaded": "2026-02-28"
+      }
+     ],
+     "game": 3
+    },
+    {
+     "round": "Quarter-final",
+     "opponent": "Caspian Vortex",
+     "sets": [
+      {
+       "id": "AkzZ_wJZd3w",
+       "set": 1,
+       "title": "Caspian Vortex x Force 6v6 Qrt Final Set 1",
+       "uploaded": "2026-02-28"
+      },
+      {
+       "id": "qzTQQP3m4hs",
+       "set": 2,
+       "title": "Caspian Vortex x Force 6v6 Qrt Final Set 2",
+       "uploaded": "2026-02-28"
+      }
+     ],
+     "game": 4
+    },
+    {
+     "round": "5th place",
+     "opponent": "REACH Destiny",
+     "sets": [
+      {
+       "id": "bAIfzz2Zm4M",
+       "set": 1,
+       "title": "REACH Destiny 6v6 5th game Set 1",
+       "uploaded": "2026-02-28"
+      },
+      {
+       "id": "NMeEAmQd7MU",
+       "set": 2,
+       "title": "REACH Destiny 6v6 5th game Set 2",
+       "uploaded": "2026-02-28"
+      },
+      {
+       "id": "KfZmUpLFMO0",
+       "set": 3,
+       "title": "REACH Destiny 6v6 5th game Set 3",
+       "uploaded": "2026-02-28"
+      },
+      {
+       "id": "169WHt4GnPo",
+       "set": "highlight",
+       "title": "Highlight Force vs REACH",
+       "uploaded": "2026-03-01"
+      }
+     ],
+     "game": 5
+    }
+   ],
+   "first_upload": "2026-02-28"
+  },
+  {
+   "key": "6-champ",
+   "title": "6v6 Championship C",
+   "when": "Jan 31, 2026",
+   "games": [
+    {
+     "round": "Pool 1",
+     "opponent": "Spark",
+     "sets": [
+      {
+       "id": "SgO1pH1QziA",
+       "set": 1,
+       "title": "Force x Spark 6V6 Champ C Pool Game1 Set 1",
+       "uploaded": "2026-02-01"
+      },
+      {
+       "id": "LG3TQNKug_w",
+       "set": 2,
+       "title": "Force x Spark 6V6 Champ C Pool Game1 Set 2",
+       "uploaded": "2026-02-01"
+      },
+      {
+       "id": "Hls2WEz97Js",
+       "set": 3,
+       "title": "Force x Spark 6V6 Champ C Pool Game1 Set 3",
+       "uploaded": "2026-02-01"
+      }
+     ],
+     "game": 1
+    },
+    {
+     "round": "Pool 2",
+     "opponent": "St Thomas Express Sparks",
+     "sets": [
+      {
+       "id": "Iry5GTLAEr4",
+       "set": 1,
+       "title": "St Thomas Express Sparks vs Force 6V6 Champ C Pool G2 Set 1",
+       "uploaded": "2026-02-01"
+      },
+      {
+       "id": "Yv4hn3Xz4Z8",
+       "set": 2,
+       "title": "St Thomas Express Sparks vs Force 6V6 Champ C Pool G2 Set 2",
+       "uploaded": "2026-02-01"
+      },
+      {
+       "id": "Me4uiFBSTys",
+       "set": 3,
+       "title": "St Thomas Express Sparks vs Force 6V6 Champ C Pool G2 Set 3",
+       "uploaded": "2026-02-01"
+      }
+     ],
+     "game": 2
+    },
+    {
+     "round": "Pre-quarter",
+     "opponent": "Niagara Athletics Allegiance",
+     "sets": [
+      {
+       "id": "-JMMRlxUz3k",
+       "set": 1,
+       "title": "Force vs Niagara Athletics Allegiance 6V6 Champ C Pre 1/4 Set 1",
+       "uploaded": "2026-01-31"
+      },
+      {
+       "id": "o0dcU5HzWLM",
+       "set": 2,
+       "title": "Force vs Niagara Athletics Allegiance 6V6 Champ C Pre 1/4 Set 2",
+       "uploaded": "2026-01-31"
+      }
+     ],
+     "game": 3
+    },
+    {
+     "round": "Quarter-final",
+     "opponent": "Georgian Cubs Impact",
+     "sets": [
+      {
+       "id": "OI5UKBkVjfU",
+       "set": 1,
+       "title": "Georgian Cubs Impact vs Force 6V6 Champ C 1/4 Set 1",
+       "uploaded": "2026-01-31"
+      },
+      {
+       "id": "2wX7fucQ8Nk",
+       "set": 2,
+       "title": "Georgian Cubs Impact vs Force 6V6 Champ C 1/4 Set 2",
+       "uploaded": "2026-01-31"
+      },
+      {
+       "id": "5TCLtuW8xdw",
+       "set": 3,
+       "title": "Georgian Cubs Impact vs Force 6V6 Champ C 1/4 Set 3",
+       "uploaded": "2026-01-31"
+      }
+     ],
+     "game": 4
+    },
+    {
+     "round": "Semi-final",
+     "opponent": "Vaughan Legends Eclipse",
+     "sets": [
+      {
+       "id": "v8nlkog-zoY",
+       "set": 1,
+       "title": "Vaughan Legends Eclipse vs Force 6V6 Champ C Semi Set 1",
+       "uploaded": "2026-01-31"
+      },
+      {
+       "id": "jIGd58EetyY",
+       "set": 2,
+       "title": "Vaughan Legends Eclipse vs Force 6V6 Champ C Semi Set 2",
+       "uploaded": "2026-01-31"
+      },
+      {
+       "id": "RJ4MFn9GrJE",
+       "set": 3,
+       "title": "Vaughan Legends Eclipse vs Force 6V6 Champ C Semi Set 3",
+       "uploaded": "2026-01-31"
+      }
+     ],
+     "game": 5
+    },
+    {
+     "round": "Final",
+     "opponent": "Jr Gryphons Fireballs",
+     "sets": [
+      {
+       "id": "-jS6nsAdggA",
+       "set": 1,
+       "title": "Force vs Jr Gryphons Fireballs 6V6 Champ C Final Set 1",
+       "uploaded": "2026-01-31"
+      },
+      {
+       "id": "W0EXODDuVmQ",
+       "set": 2,
+       "title": "Force vs Jr Gryphons Fireballs 6V6 Champ C Final Set 2",
+       "uploaded": "2026-01-31"
+      }
+     ],
+     "game": 6
+    }
+   ],
+   "first_upload": "2026-01-31"
+  },
+  {
+   "key": "6-cc",
+   "title": "6v6 Challenge Cup",
+   "when": "Jan 2026",
+   "games": [
+    {
+     "round": "Pool 1",
+     "opponent": "Ottawa Fusion Purple Tess",
+     "sets": [
+      {
+       "id": "uyamPI0l-t0",
+       "set": 1,
+       "title": "Force x Ottawa Fusion Purple Tess - 6v6 Challenge Cup - Game1 - Set 1",
+       "uploaded": "2026-01-10"
+      },
+      {
+       "id": "_TTIAMtYI6c",
+       "set": 2,
+       "title": "Force x Ottawa Fusion Purple Tess - 6v6 Challenge Cup - Game1 - Set 2",
+       "uploaded": "2026-01-10"
+      }
+     ],
+     "game": 1
+    },
+    {
+     "round": "Pool 2",
+     "opponent": "Thunderbolts Smash Glow",
+     "sets": [
+      {
+       "id": "AN-0bLZcddQ",
+       "set": 1,
+       "title": "Force x Thunderbolts Smash Glow - 6v6 Challenge Cup - Game2 - Set 1",
+       "uploaded": "2026-01-10"
+      },
+      {
+       "id": "TCbTXJbrYeM",
+       "set": 2,
+       "title": "Force x Thunderbolts Smash Glow - 6v6 Challenge Cup - Game2 - Set 2",
+       "uploaded": "2026-01-10"
+      },
+      {
+       "id": "RSwnQ7hLWos",
+       "set": 3,
+       "title": "Force x Thunderbolts Smash Glow - 6v6 Challenge Cup - Game2 - Set 3",
+       "uploaded": "2026-01-10"
+      }
+     ],
+     "game": 2
+    },
+    {
+     "round": "Quarter-final",
+     "opponent": "Durham Attack Blitz",
+     "sets": [
+      {
+       "id": "zLXT0kIFOug",
+       "set": 1,
+       "title": "Durham Attack Blitz x Force - 6v6 Challenge Cup - 1/4 Final - Set 1",
+       "uploaded": "2026-01-10"
+      },
+      {
+       "id": "n2PbFiWFx0s",
+       "set": 2,
+       "title": "Durham Attack Blitz x Force - 6v6 Challenge Cup - 1/4 Final - Set 2",
+       "uploaded": "2026-01-10"
+      },
+      {
+       "id": "C-Xmdp-BK5E",
+       "set": 3,
+       "title": "Durham Attack Blitz x Force - 6v6 Challenge Cup - 1/4 Final - Set 3",
+       "uploaded": "2026-01-10"
+      }
+     ],
+     "game": 3
+    },
+    {
+     "round": "5th place",
+     "opponent": "Ottawa Fusion Purple Tess",
+     "sets": [
+      {
+       "id": "DfrzNIchUcM",
+       "set": 1,
+       "title": "Force x Ottawa Fusion Purple Tess - 6v6 Challenge Cup - 5th/7th - Set 1",
+       "uploaded": "2026-01-10"
+      },
+      {
+       "id": "_ixmgy0qKFI",
+       "set": 2,
+       "title": "Force x Ottawa Fusion Purple Tess - 6v6 Challenge Cup - 5th/7th - Set 2",
+       "uploaded": "2026-01-10"
+      }
+     ],
+     "game": 4
+    }
+   ],
+   "first_upload": "2026-01-10"
+  }
+ ]
+}

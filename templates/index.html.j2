@@ -185,6 +185,43 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .55); }
 .game-o { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .game-p svg { width: 18px; height: 18px; }
 .news { display: grid; gap: 8px; }
+.game-row { display: grid; gap: 6px; }
+.game-o small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
+.sets { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 46px; }
+.set { all: unset; cursor: pointer; font: 600 12px var(--body); padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: var(--surface); }
+.set.on, .set:hover, .set:focus-visible { border-color: var(--accent); color: var(--ink); background: var(--chip); }
+.set.hl { color: var(--accent-text); }
+.upd { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.upd li { display: grid; grid-template-columns: 56px minmax(0,1fr); gap: 10px; padding: 11px 14px; border-top: 1px solid var(--line); }
+.upd li:first-child { border-top: 0; }
+.upd-d { font-size: 13px; font-weight: 700; color: var(--accent-text); padding-top: 1px; }
+.upd-t { display: grid; gap: 2px; font-size: 14px; min-width: 0; }
+.upd-t span { color: var(--ink); white-space: pre-line; }
+.vb-panel { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.vb-panel b { display: block; font-size: 16px; }
+.vb-panel span { color: var(--muted); font-size: 14px; }
+.arch-list { display: grid; gap: 8px; }
+.arch-list > * { min-width: 0; }
+.arch { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 0 14px; }
+.arch summary { list-style: none; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 12px 0; cursor: pointer; color: var(--ink); }
+.arch summary::-webkit-details-marker { display: none; }
+.arch-when { font-size: 13px; font-weight: 700; color: var(--accent-text); grid-row: span 2; min-width: 84px; }
+.arch-name { font-weight: 700; }
+.arch-n { font-size: 13px; color: var(--muted); }
+.arch[open] { padding-bottom: 14px; }
+.vb h4 { font-family: var(--display); text-transform: var(--display-case); font-size: 20px; margin: 0 0 8px; }
+.vb section { scroll-margin-top: 90px; }
+.vb-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.vb-nav a { font-size: 13px; font-weight: 600; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; }
+.pos { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 0; }
+.pos dt { font-weight: 700; }
+.pos dd { margin: 0; color: var(--muted); }
+.sigs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.sig { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; display: grid; gap: 6px; justify-items: center; text-align: center; background: var(--bg); }
+.sig svg { width: 64px; height: 72px; color: var(--ink); }
+.sig svg path:nth-last-child(-n+1) { }
+.sig figcaption { display: grid; gap: 2px; font-size: 13px; }
+.sig figcaption span { color: var(--muted); }
 .news-item { border: 1px solid var(--accent); border-radius: var(--radius); padding: 12px 14px; background: var(--surface); }
 .news-item p { margin: 4px 0 0; font-weight: 500; }
 .wx { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); font-size: 14px; }
@@ -259,15 +296,26 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
       <span class="map-pin" aria-hidden="true">{{ ico_play }}</span>
       <span class="map-tap">{% if t.games %}Tap to play Game {{ '%02d' % t.games[0].game }}{% else %}Tap to play match videos{% endif %}</span>
     </button>
-    {%- if video_credit %}<span class="video-credit">{{ video_credit }}</span>{% endif %}
+    {%- if video_credit and not (t.games and t.games[0].sets) %}<span class="video-credit">{{ video_credit }}</span>{% endif %}
   </div>
   {%- endif %}
   {%- if t.games %}
   <div class="games" role="list">
     {%- for g in t.games %}
+    {%- if g.sets %}
+    <div class="game-row" role="listitem">
+      <button type="button" class="game{{ ' on' if loop.first }}" data-game="{{ g.embed }}" data-label="Game {{ '%02d' % g.game }} · {{ g.sets[0].label }}">
+        <span class="game-n num">{{ '%02d' % g.game }}</span><span class="game-o">vs {{ g.opponent }}{% if g.round %}<small>{{ g.round }}</small>{% endif %}</span><span class="game-p" aria-hidden="true">{{ ico_play }}</span>
+      </button>
+      {%- if g.sets | length > 1 %}
+      <div class="sets">{% for st in g.sets %}<button type="button" class="set{{ ' hl' if st.label == 'Highlight' }}" data-game="{{ st.embed }}" data-label="Game {{ '%02d' % g.game }} · {{ st.label }}">{{ st.label }}</button>{% endfor %}</div>
+      {%- endif %}
+    </div>
+    {%- else %}
     <button type="button" class="game{{ ' on' if loop.first }}" role="listitem" data-game="{{ g.embed }}">
       <span class="game-n num">{{ '%02d' % g.game }}</span><span class="game-o">vs {{ g.opponent }}</span><span class="game-p" aria-hidden="true">{{ ico_play }}</span>
     </button>
+    {%- endif %}
     {%- endfor %}
   </div>
   {%- endif %}
@@ -484,6 +532,24 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
   </article>
   {%- endif %}
 
+  {%- if updates %}
+  <section class="updates" aria-label="Recent updates">
+    <h2>Recent updates</h2>
+    <ul class="upd">
+      {%- for u in updates %}
+      <li><span class="upd-d num">{{ u.when }}</span><span class="upd-t"><b>{{ u.tour }}</b>{% for l in u.lines %}<span>{{ l }}</span>{% endfor %}</span></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+
+  <section class="vb-cta">
+    <div class="panel vb-panel">
+      <div><b>New to club volleyball?</b><span>Scoring, ref signals, how the day runs, and how to keep score.</span></div>
+      <button type="button" class="btn primary" data-open="vb101">🏐 Volleyball 101</button>
+    </div>
+  </section>
+
   {%- if timeline %}
   <section class="season" aria-label="Season at a glance">
     <h2>Season at a glance</h2>
@@ -595,6 +661,101 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
   </section>
   {%- endif %}
 
+  {%- if archive %}
+  <section class="archive" aria-label="Last season videos">
+    <h2>Last season · 13U 6v6 videos</h2>
+    <p class="lede">2025–26 tournaments from the <a href="{{ archive_src }}" target="_blank" rel="noopener">Force Markham_Rev channel</a>. Last season's TLS videos are in Results above.</p>
+    <div class="arch-list">
+      {%- for e in archive %}
+      <details class="arch">
+        <summary><span class="arch-when num">{{ e.when }}</span><span class="arch-name">{{ e.name }}</span><span class="arch-n">{{ e.games | length }} game{{ 's' if e.games | length != 1 }} · {{ e.n_videos }} videos</span></summary>
+        {{ video_card(e) }}
+      </details>
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endif %}
+{#- ===== Volleyball 101 for parents (static content) ===== #}
+{%- macro sig(title, desc, body) %}
+<figure class="sig"><svg viewBox="0 0 64 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="12" r="7"/><path d="M32 19v26M32 45l-9 22M32 45l9 22"/>{{ body | safe }}</svg><figcaption><b>{{ title }}</b><span>{{ desc }}</span></figcaption></figure>
+{%- endmacro %}
+<dialog class="sheet" id="vb101" aria-labelledby="vb101-h">
+  <div class="sheet-head">
+    <div><div class="label">For parents</div><h3 id="vb101-h">Volleyball 101</h3></div>
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+  </div>
+  <div class="sheet-body vb">
+    <nav class="vb-nav" aria-label="Sections"><a href="#vb-score">Scoring</a><a href="#vb-day">Tournament day</a><a href="#vb-pos">Positions</a><a href="#vb-sig">Ref signals</a><a href="#vb-duty">Scorekeeping</a><a href="#vb-gym">In the gym</a></nav>
+
+    <section id="vb-score"><h4>How scoring works</h4>
+      <ul class="tips">
+        <li><b>Every rally is a point</b>, whoever served. The team that wins the rally serves next.</li>
+        <li><b>Sets go to 25, win by 2</b> (so 26–24, 27–25…). A deciding set goes to 15, also win by 2.</li>
+        <li><b>Three touches max</b> to get the ball over. One player can't touch it twice in a row (a block doesn't count as a touch).</li>
+        <li>When a team wins back the serve, its players <b>rotate one spot clockwise</b>. That's why everyone moves around.</li>
+        <li><b>Format changes by event:</b> pool matches are often 2 sets, while playoffs are usually best of 3. Check the timu schedule for that day.</li>
+      </ul>
+    </section>
+
+    <section id="vb-day"><h4>How a tournament day runs</h4>
+      <ol class="tips">
+        <li><b>Arrive 45–60 min early</b> for check-in and warm-up. The first match is often at 9:00.</li>
+        <li><b>Pool play</b> in the morning: about 3–4 teams per pool play each other.</li>
+        <li><b>Refereeing:</b> when they're not playing, teams often ref or line-judge another match on their court. The girls have to stay for it, even between their own games.</li>
+        <li><b>Playoffs</b> in the afternoon, based on pool results. The day usually ends between 3 and 6 pm, depending on how far the team goes.</li>
+        <li>Tiers like <i>Trillium F</i> group teams of similar level, so matches are competitive.</li>
+      </ol>
+    </section>
+
+    <section id="vb-pos"><h4>Who's who on court</h4>
+      <dl class="pos">
+        <dt>Setter</dt><dd>Takes the 2nd touch and sets up the attack. The team's "quarterback".</dd>
+        <dt>Libero</dt><dd>Defensive specialist in a <b>different-colour jersey</b>. Plays the back row only and can't attack above the net.</dd>
+        <dt>Outside / Right side</dt><dd>Hitters who attack from the edges and also pass.</dd>
+        <dt>Middle</dt><dd>Blocks at the net and hits quick sets in the middle.</dd>
+      </dl>
+    </section>
+
+    <section id="vb-sig"><h4>Common ref signals</h4>
+      <div class="sigs">
+        {{ sig("Point / serve", "Arm out toward the team that won the rally and serves next.", '<path d="M32 26l26-6M32 26l-10 14"/>') }}
+        {{ sig("Ball in", "Arm and fingers point down at the floor.", '<path d="M32 26l18 18M32 26l-10 14"/><path d="M50 50v8" stroke-width="2"/>') }}
+        {{ sig("Ball out", "Both forearms raised, palms facing in.", '<path d="M32 26l-12 4v-16M32 26l12 4v-16"/>') }}
+        {{ sig("Touched (off a player)", "One hand brushes the fingertips of the other, raised hand.", '<path d="M32 26l10-4v-14M32 26l-4 8l12-8"/>') }}
+        {{ sig("Double contact", "Two fingers raised. The same player touched the ball twice.", '<path d="M32 26l-10 14M32 26l12-4v-12M43 10l-2-5M46 10l1-5"/>') }}
+        {{ sig("Four hits", "Four fingers raised. More than 3 team touches.", '<path d="M32 26l-10 14M32 26l12-4v-12M40 10l-2-5M43 10l-1-6M46 10l1-6M49 11l2-5"/>') }}
+        {{ sig("Net touch", "Hand touches the net (top of the net) on the faulting side.", '<path d="M54 4v64" stroke-width="2" stroke-dasharray="3 3"/><path d="M32 26l20-2M32 26l-10 14"/>') }}
+        {{ sig("Rotation fault", "Index finger draws a circle. A player was out of position at the serve.", '<path d="M32 26l14-6v-8M32 26l-10 14"/><path d="M48 6a6 6 0 1 1-6 6" stroke-width="2"/>') }}
+      </div>
+    </section>
+
+    <section id="vb-duty"><h4>Parent duty: scorekeeping</h4>
+      <p>When our team refs, a parent is sometimes asked to help at the score table. Usually that means flipping the scoreboard and helping keep the scoresheet.</p>
+      <ul class="tips">
+        <li>Flip the board as soon as the ref signals the point, and check it matches the sheet at every timeout.</li>
+        <li>Track the <b>serving order</b> from the lineup sheet. Wrong server = rotation fault.</li>
+        <li>Note <b>substitutions</b> (player in/out numbers) and <b>timeouts</b> (usually 2 per team per set).</li>
+        <li>Not sure? Ask the down ref, the one standing on the floor by the table. Nobody expects parents to be experts.</li>
+      </ul>
+      <div class="videocard"><div class="video-frame" data-embed="https://www.youtube-nocookie.com/embed/EyB7ji_LwT0">
+        <button type="button" class="map-ph video-ph" data-loadvideo aria-label="Play scoresheet walkthrough">
+          <span class="map-pin" aria-hidden="true">{{ ico_play }}</span><span class="map-tap">How to complete a volleyball scoresheet (25 min)</span>
+        </button></div>
+        <p class="lede">Walkthrough by M&amp;D Thomas. It uses a Saskatchewan sheet, and the OVA sheet works the same way.</p>
+      </div>
+    </section>
+
+    <section id="vb-gym"><h4>In the gym</h4>
+      <ul class="tips">
+        <li><b>Cheer for good plays</b>, ours and theirs. Leave the coaching and the calls to the coach and refs.</li>
+        <li>No flash photos, and stay off the court edge during play. Walk behind the end lines only between rallies.</li>
+        <li>Bring a water bottle and snacks for the girls. Many gyms have no food, so check the venue tips.</li>
+        <li>Gyms are often cold in the morning and warm by afternoon. Dress in layers.</li>
+      </ul>
+    </section>
+  </div>
+</dialog>
+
   <footer>
     <div>Updated {{ updated }}. Checks the OVA Tourney app (timu.ca) every few hours, and hourly on tournament weekends.</div>
     <div>Unofficial parent-run page. Official schedules: <a href="https://timu.ca/ova/index.php" target="_blank" rel="noopener">timu.ca/ova</a> · <a href="https://www.ontariovolleyball.org/" target="_blank" rel="noopener">ontariovolleyball.org</a></div>
@@ -660,7 +821,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
         frame.dataset.embed = g.dataset.game;
         var old = frame.querySelector("iframe"); if (old) old.remove();
         var b = frame.querySelector("[data-loadvideo]");
-        if (b) { b.hidden = false; b.querySelector(".map-tap").textContent = "Tap to play Game " + g.querySelector(".game-n").textContent; b.click(); }
+        if (b) { b.hidden = false; b.querySelector(".map-tap").textContent = "Tap to play " + (g.dataset.label || ("Game " + g.querySelector(".game-n").textContent)); b.click(); }
       });
     });
   });

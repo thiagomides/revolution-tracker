@@ -31,3 +31,14 @@ def test_scores_and_past_events_do_not_alert():
 def test_old_state_without_division_is_quiet():
     old = {k: v for k, v in BASE.items() if k != "division"}
     assert notify.diff({"x": old}, {"x": {**BASE, "division": "Trillium F"}}, TODAY) == []
+
+
+def test_updates_log(tmp_path, monkeypatch):
+    from tracker import build
+    monkeypatch.setattr(build, "UPDATES", tmp_path / "log.json")
+    monkeypatch.setenv("OFFLINE", "0")
+    a = [{"id": "x", "title": "McGregor Cup – Sun Jan 24", "body": "📍 Venue posted: Huron Heights SS, Newmarket\n🏐 Schedule is out:\n09:00 – vs A"}]
+    out = build.log_updates(a, TODAY)
+    assert out[0]["when"] == "Dec 20" and len(out[0]["lines"]) == 2
+    assert build.log_updates(a, TODAY)[0] == out[0] and len(build.log_updates([], TODAY)) == 1   # no duplicates
+    assert build.log_updates([], date(2027, 2, 1)) == []                                          # expires

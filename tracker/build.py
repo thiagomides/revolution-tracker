@@ -266,7 +266,43 @@ def collect_games(cfg: dict) -> dict:
                 log.info("YouTube: %d new match video(s)", len(new))
                 saved = new + saved
                 cache_p.write_text(json.dumps(saved, indent=2))
-    return youtube.by_date(saved)
+    out = youtube.by_date(saved)
+    for day, gs in load_archive().get("tls", {}).items():   # last season's channel, matched by tournament date
+        out.setdefault(day, youtube.archive_games(gs))
+    return out
+
+
+UPDATES = DATA / "changes_log.json"
+
+
+def log_updates(alerts: list[dict], today: date, keep_days: int = 21, show: int = 8) -> list[dict]:
+    """Keep a short public log of schedule changes (venue/day/tier/schedule) for the "Recent updates" feed."""
+    log_ = json.loads(UPDATES.read_text()) if UPDATES.exists() else []
+    seen = {(e["id"], e["body"]) for e in log_}
+    new = [{"date": today.isoformat(), "id": a["id"], "title": a["title"], "body": a["body"]}
+           for a in alerts if (a["id"], a["body"]) not in seen]
+    cutoff = (today - timedelta(days=keep_days)).isoformat()
+    log_ = [e for e in new[::-1] + log_ if e["date"] >= cutoff]
+    if new and os.environ.get("OFFLINE") != "1":
+        UPDATES.write_text(json.dumps(log_, indent=2, ensure_ascii=False))
+    return [{"when": date.fromisoformat(e["date"]).strftime("%b %-d"), "tour": e["title"],
+             "lines": re.split(r"\n(?=[📍📅🏷🏐⏰])", e["body"])} for e in log_[:show]]
+
+
+def load_archive() -> dict:
+    """data/videos_archive.json – 2025-26 videos from @Force_Markham_Rev, grouped by event/game/set."""
+    p = DATA / "videos_archive.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def archive_events() -> tuple[list[dict], str | None]:
+    a = load_archive()
+    evs = []
+    for i, e in enumerate(a.get("events", []), 1):
+        games = youtube.archive_games(e["games"])
+        evs.append({"name": e["title"], "when": e["when"], "games": games, "_video_embed": games[0]["embed"],
+                    "videos": a.get("source"), "_did": f"arch-{i}", "n_videos": sum(len(g["sets"]) for g in games)})
+    return evs, a.get("source")
 
 
 def load_videos() -> dict:
@@ -695,6 +731,7 @@ def main() -> int:
     rcfg = cfg.get("rankings") or {}
     show_rank = rcfg.get("show_on_main_page", True)
     changes, alerts = detect_changes(ts, today)
+    updates = log_updates(alerts, today)
     changes += rank_changes if show_rank else []
     digest_text = digest(ts, cfg, today, div_events)
     top = next((e for e in rank_data.get("entries", []) if e.get("rank")), None)
@@ -736,6 +773,9 @@ def main() -> int:
         placement_mode=(cfg.get("results") or {}).get("show_placement", "details"),
         ranking=rank_data if show_rank else None,
         ordinal=ordinal,
+        updates=updates,
+        archive=archive_events()[0],
+        archive_src=archive_events()[1],
     )
     tpl = env.get_template("index.html.j2")
     (SITE / "index.html").write_text(tpl.render(standalone=True, **ctx), encoding="utf-8")

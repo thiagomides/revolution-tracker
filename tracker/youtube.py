@@ -66,3 +66,18 @@ def by_date(videos: list[dict]) -> dict[str, list[dict]]:
     for games in out.values():
         games.sort(key=lambda g: g["game"])
     return out
+
+
+def _link(vid: str) -> dict:
+    return {"url": f"https://www.youtube.com/watch?v={vid}", "embed": f"https://www.youtube-nocookie.com/embed/{vid}"}
+
+
+def archive_games(games: list[dict]) -> list[dict]:
+    """Games from data/videos_archive.json (one video per set) -> the shape the page uses."""
+    out = []
+    for g in games:
+        sets = [{"label": ("Highlight" if s["set"] == "highlight" else (f"Set {s['set']}" if s["set"] else "Full game")),
+                 **_link(s["id"])} for s in g["sets"]]
+        out.append({"game": g["game"], "opponent": g["opponent"], "round": g.get("round"), "sets": sets,
+                    "url": sets[0]["url"], "embed": sets[0]["embed"]})
+    return out
