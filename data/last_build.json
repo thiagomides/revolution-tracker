@@ -103,6 +103,50 @@
       }
     ]
   },
+  "timu-3579": {
+    "name": "6v6 Girls Challenge Cup",
+    "division": "Championship E",
+    "start": "2026-01-10",
+    "end": "2026-01-10",
+    "first_match": "09:00",
+    "venue": "Richmond Hill HS",
+    "address": "201 Yorkland St, Richmond Hill, ON L4S 1A2",
+    "placement": "5th (Championship E)",
+    "matches": [
+      {
+        "time": "09:00",
+        "court": "Court 2",
+        "opponent": "Ottawa Fusion Purple Tess",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 2-0"
+      },
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "Toronto Thunderbolts Smash Glow",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "",
+        "court": "Court 2",
+        "opponent": "Durham Attack Blitz",
+        "round": "1/4 Final",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "",
+        "court": "Court 3",
+        "opponent": "Ottawa Fusion Purple Tess",
+        "round": "5th/7th",
+        "role": "play",
+        "result": "W 2-1"
+      }
+    ]
+  },
   "timu-3810": {
     "name": "TLS Girls McGregor Cup",
     "division": "Trillium I",
@@ -171,6 +215,66 @@
       }
     ]
   },
+  "timu-3787": {
+    "name": "6v6 Girls McGregor Cup",
+    "division": "Championship C",
+    "start": "2026-01-31",
+    "end": "2026-01-31",
+    "first_match": "09:00",
+    "venue": "Richmond Hill HS",
+    "address": "201 Yorkland St, Richmond Hill, ON L4S 1A2",
+    "placement": "2nd (Championship C)",
+    "matches": [
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "Markham Revolution Sparks",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "St Thomas Express Sparks",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "",
+        "court": "Court 3",
+        "opponent": "Niagara Athletics Allegiance",
+        "round": "Pre 1/4 Final",
+        "role": "play",
+        "result": "W 2-0"
+      },
+      {
+        "time": "",
+        "court": "Court 1",
+        "opponent": "Georgian Cubs Impact",
+        "round": "1/4 Final",
+        "role": "play",
+        "result": "W 2-1"
+      },
+      {
+        "time": "",
+        "court": "Court 1",
+        "opponent": "Vaughan Legends Eclipse",
+        "round": "Semi-Final A",
+        "role": "play",
+        "result": "W 2-1"
+      },
+      {
+        "time": "",
+        "court": "Court 1",
+        "opponent": "Jr Gryphons Fireballs",
+        "round": "Gold Medal",
+        "role": "play",
+        "result": "L 0-2"
+      }
+    ]
+  },
   "timu-3908": {
     "name": "TLS Girls Bugarski Cup",
     "division": "Trillium I",
@@ -228,6 +332,58 @@
         "round": "5th/7th",
         "role": "play",
         "result": "W 2-0"
+      }
+    ]
+  },
+  "timu-3962": {
+    "name": "6v6 Girls Bugarski Cup",
+    "division": "Select C",
+    "start": "2026-02-28",
+    "end": "2026-02-28",
+    "first_match": "09:00",
+    "venue": "Richmond Hill HS",
+    "address": "201 Yorkland St, Richmond Hill, ON L4S 1A2",
+    "placement": "5th (Select C)",
+    "matches": [
+      {
+        "time": "09:00",
+        "court": "Court 3",
+        "opponent": "Durham Attack Dynamite",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 0-2"
+      },
+      {
+        "time": "then",
+        "court": "Court 3",
+        "opponent": "REACH Destiny",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 0-2"
+      },
+      {
+        "time": "",
+        "court": "Court 3",
+        "opponent": "Titans Panthers",
+        "round": "Pre 1/4 Final",
+        "role": "play",
+        "result": "W 2-0"
+      },
+      {
+        "time": "",
+        "court": "Court 1",
+        "opponent": "Caspian Vortex",
+        "round": "1/4 Final",
+        "role": "play",
+        "result": "L 0-2"
+      },
+      {
+        "time": "",
+        "court": "Court 3",
+        "opponent": "REACH Destiny",
+        "round": "5th/7th",
+        "role": "play",
+        "result": "W 2-1"
       }
     ]
   },

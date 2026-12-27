@@ -1034,5 +1034,245 @@
   "4616": null,
   "4617": null,
   "4618": null,
-  "4619": null
+  "4619": null,
+  "3579": {
+    "id": "timu-3579",
+    "name": "6v6 Girls Challenge Cup",
+    "age_group": "6v6",
+    "division": "Championship E",
+    "start": "2026-01-10",
+    "end": "2026-01-10",
+    "first_match": "09:00",
+    "venue": "Richmond Hill HS",
+    "address": "201 Yorkland St, Richmond Hill, ON L4S 1A2",
+    "team_seed": "Markham Revolution Force",
+    "placement": "5th (Championship E)",
+    "matches": [
+      {
+        "time": "09:00",
+        "court": "Court 2",
+        "opponent": "Ottawa Fusion Purple Tess",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 2-0"
+      },
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "Toronto Thunderbolts Smash Glow",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "",
+        "court": "Court 2",
+        "opponent": "Durham Attack Blitz",
+        "round": "1/4 Final",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "",
+        "court": "Court 3",
+        "opponent": "Ottawa Fusion Purple Tess",
+        "round": "5th/7th",
+        "role": "play",
+        "result": "W 2-1"
+      }
+    ],
+    "links": {
+      "schedule": "https://timu.ca/scoreboards/schedule.php?tid=3579",
+      "results": "https://timu.ca/scoreboards/results.php?tid=3579"
+    },
+    "source": "timu",
+    "venue_notes": [
+      "Doors open at 8:00am",
+      "There is a cafeteria/eating space provided for teams",
+      "There is a water fountain or water bottle refill station at the venue",
+      "Potlucks are allowed",
+      "There are changing rooms available for teams",
+      "There is no public WIFI",
+      "There is spectator seating",
+      "Spectators may not bring their own chairs",
+      "Ample parking, use main entrance",
+      "General OVA Venue Rules",
+      "No plugin appliances allowed",
+      "Respect restricted access areas",
+      "No volleyballs outside of the gym",
+      "Please clean up your bench area after each match",
+      "No food or drink other than water in the gym",
+      "Specific venue rules/additional notes:",
+      "Absolutely no ball handling in the hallways.",
+      "No climbing or sitting on the pushed in stands"
+    ]
+  },
+  "3787": {
+    "id": "timu-3787",
+    "name": "6v6 Girls McGregor Cup",
+    "age_group": "6v6",
+    "division": "Championship C",
+    "start": "2026-01-31",
+    "end": "2026-01-31",
+    "first_match": "09:00",
+    "venue": "Richmond Hill HS",
+    "address": "201 Yorkland St, Richmond Hill, ON L4S 1A2",
+    "team_seed": "Markham Revolution Force",
+    "placement": "2nd (Championship C)",
+    "matches": [
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "Markham Revolution Sparks",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "St Thomas Express Sparks",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "",
+        "court": "Court 3",
+        "opponent": "Niagara Athletics Allegiance",
+        "round": "Pre 1/4 Final",
+        "role": "play",
+        "result": "W 2-0"
+      },
+      {
+        "time": "",
+        "court": "Court 1",
+        "opponent": "Georgian Cubs Impact",
+        "round": "1/4 Final",
+        "role": "play",
+        "result": "W 2-1"
+      },
+      {
+        "time": "",
+        "court": "Court 1",
+        "opponent": "Vaughan Legends Eclipse",
+        "round": "Semi-Final A",
+        "role": "play",
+        "result": "W 2-1"
+      },
+      {
+        "time": "",
+        "court": "Court 1",
+        "opponent": "Jr Gryphons Fireballs",
+        "round": "Gold Medal",
+        "role": "play",
+        "result": "L 0-2"
+      }
+    ],
+    "links": {
+      "schedule": "https://timu.ca/scoreboards/schedule.php?tid=3787",
+      "results": "https://timu.ca/scoreboards/results.php?tid=3787"
+    },
+    "source": "timu",
+    "venue_notes": [
+      "Doors open at 8:00am",
+      "There is a cafeteria/eating space provided for teams",
+      "There is a water fountain or water bottle refill station at the venue",
+      "Potlucks are allowed",
+      "There are changing rooms available for teams",
+      "There is no public WIFI",
+      "There is spectator seating",
+      "Spectators may not bring their own chairs",
+      "Ample parking, use main entrance",
+      "General OVA Venue Rules",
+      "No plugin appliances allowed",
+      "Respect restricted access areas",
+      "No volleyballs outside of the gym",
+      "Please clean up your bench area after each match",
+      "No food or drink other than water in the gym",
+      "Specific venue rules/additional notes:",
+      "Absolutely no ball handling in the hallways.",
+      "No climbing or sitting on the pushed in stands"
+    ]
+  },
+  "3962": {
+    "id": "timu-3962",
+    "name": "6v6 Girls Bugarski Cup",
+    "age_group": "6v6",
+    "division": "Select C",
+    "start": "2026-02-28",
+    "end": "2026-02-28",
+    "first_match": "09:00",
+    "venue": "Richmond Hill HS",
+    "address": "201 Yorkland St, Richmond Hill, ON L4S 1A2",
+    "team_seed": "Markham Revolution Force",
+    "placement": "5th (Select C)",
+    "matches": [
+      {
+        "time": "09:00",
+        "court": "Court 3",
+        "opponent": "Durham Attack Dynamite",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 0-2"
+      },
+      {
+        "time": "then",
+        "court": "Court 3",
+        "opponent": "REACH Destiny",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 0-2"
+      },
+      {
+        "time": "",
+        "court": "Court 3",
+        "opponent": "Titans Panthers",
+        "round": "Pre 1/4 Final",
+        "role": "play",
+        "result": "W 2-0"
+      },
+      {
+        "time": "",
+        "court": "Court 1",
+        "opponent": "Caspian Vortex",
+        "round": "1/4 Final",
+        "role": "play",
+        "result": "L 0-2"
+      },
+      {
+        "time": "",
+        "court": "Court 3",
+        "opponent": "REACH Destiny",
+        "round": "5th/7th",
+        "role": "play",
+        "result": "W 2-1"
+      }
+    ],
+    "links": {
+      "schedule": "https://timu.ca/scoreboards/schedule.php?tid=3962",
+      "results": "https://timu.ca/scoreboards/results.php?tid=3962"
+    },
+    "source": "timu",
+    "venue_notes": [
+      "Doors open at 8:00am",
+      "There is a cafeteria/eating space provided for teams",
+      "There is a water fountain or water bottle refill station at the venue",
+      "Potlucks are allowed",
+      "There are changing rooms available for teams",
+      "There is no public WIFI",
+      "There is spectator seating",
+      "Spectators may not bring their own chairs",
+      "Ample parking, use main entrance",
+      "General OVA Venue Rules",
+      "No plugin appliances allowed",
+      "Respect restricted access areas",
+      "No volleyballs outside of the gym",
+      "Please clean up your bench area after each match",
+      "No food or drink other than water in the gym",
+      "Specific venue rules/additional notes:",
+      "Absolutely no ball handling in the hallways.",
+      "No climbing or sitting on the pushed in stands"
+    ]
+  }
 }
