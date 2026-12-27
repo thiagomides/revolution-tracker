@@ -111,6 +111,10 @@ def collect_timu(cfg: dict, today: date) -> tuple[list[dict], list[str], list[di
         import httpx
         with httpx.Client(follow_redirects=True) as client:
             events = timu.list_tournaments(client, tc.get("divisions") or [])
+            # Older events that have dropped off the timu index (e.g. last season's 6v6 cups):
+            # config timu.extra_events = [{tid, date, title}], fetched once and then cached.
+            events += [{"tid": str(x["tid"]), "date": str(x["date"]), "title": x["title"]}
+                       for x in tc.get("extra_events") or [] if str(x["tid"]) not in cache]
             if not events:
                 warnings.append("Couldn't read the tournament list on timu.ca – showing last saved data")
             recheck_from = (today - timedelta(days=3)).isoformat()
