@@ -272,6 +272,17 @@ def collect_games(cfg: dict) -> dict:
     return out
 
 
+def past_groups(ts: list[dict], cfg: dict) -> list[dict]:
+    """Results split into this season and the previous one (seasons run Sep → Aug)."""
+    start = str((cfg.get("timu") or {}).get("season_start", "1900-09-01"))
+    y = int(start[:4])
+    past = list(reversed([t for t in ts if t["_status"] == "past"]))
+    return [{"title": "Results", "sub": f"{y}–{str(y + 1)[2:]} season", "previous": False,
+             "items": [t for t in past if str(t["start"]) >= start]},
+            {"title": "Previous season", "sub": f"{y - 1}–{str(y)[2:]} season", "previous": True,
+             "items": [t for t in past if str(t["start"]) < start]}]
+
+
 UPDATES = DATA / "changes_log.json"
 
 
@@ -759,6 +770,7 @@ def main() -> int:
             (cfg.get("season") or {}).get("extra") or [], today),
         upcoming=[t for t in ts if t["_status"] != "past"],
         past=list(reversed([t for t in ts if t["_status"] == "past"])),
+        past_groups=past_groups(ts, cfg),
         has_sample=any(t.get("sample") for t in ts),
         warnings=warnings,
         updated=datetime.now(tz).strftime("%b %-d, %Y at %-I:%M %p"),

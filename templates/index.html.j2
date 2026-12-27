@@ -119,6 +119,7 @@ section > h2 { font-size: 24px; }
 .date { text-align: center; border-right: 1px solid var(--line); padding-right: 12px; font-family: var(--display); text-transform: uppercase; }
 .date .m { font-size: 13px; color: var(--accent-text); font-weight: 700; letter-spacing: .06em; }
 .date .d { font-size: 30px; font-weight: 700; line-height: 1; }
+.date .y { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .04em; margin-top: 3px; }
 .item-main { min-width: 0; display: grid; gap: 6px; }
 .item h3 { font-size: 20px; }
 .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 14px; color: var(--muted); align-items: center; }
@@ -616,7 +617,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
     <div class="list">
       {%- for t in upcoming %}
       <article class="item tap" data-open="d-up-{{ loop.index }}">
-        <div class="date num"><div class="m">{{ t._start.strftime('%b') }}</div><div class="d">{{ t._start.day }}</div></div>
+        <div class="date num"><div class="m">{{ t._start.strftime('%b') }}</div><div class="d">{{ t._start.day }}</div><div class="y">{{ t._start.year }}</div></div>
         <div class="item-main">
           <h3><button type="button" class="open" data-open="d-up-{{ loop.index }}">{{ t.name }}</button></h3>
           <div class="meta">
@@ -641,30 +642,31 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
     </div>
   </section>
 
-  {%- if past %}
-  <section>
-    <h2>Results</h2>
+  {%- for g in past_groups if g['items'] %}
+  <section class="results{{ ' prev-season' if g.previous }}">
+    <h2>{{ g.title }}</h2>
+    {%- if g.sub %}<p class="lede">{{ g.sub }}</p>{% endif %}
     <div class="list">
-      {%- for t in past %}
-      <article class="item tap" data-open="d-past-{{ loop.index }}">
-        <div class="date num"><div class="m">{{ t._start.strftime('%b') }}</div><div class="d">{{ t._start.day }}</div></div>
+      {%- for t in g['items'] %}
+      <article class="item tap" data-open="{{ t._did }}">
+        <div class="date num"><div class="m">{{ t._start.strftime('%b') }}</div><div class="d">{{ t._start.day }}</div><div class="y">{{ t._start.year }}</div></div>
         <div class="item-main">
-          <h3><button type="button" class="open" data-open="d-past-{{ loop.index }}">{{ t.name }}</button></h3>
+          <h3><button type="button" class="open" data-open="{{ t._did }}">{{ t.name }}</button></h3>
           <div class="meta"><span class="chip">{{ t.age_group }}</span><span>{{ t._date_label }}</span>{% if t.division %}<span class="chip">{{ t.division }}</span>{% endif %}<span>{{ t.venue }}</span></div>
           {%- if t.placement and placement_mode == 'everywhere' %}<div class="place">{{ t.placement }}</div>{% endif %}
-          <div class="small-btns"><button type="button" class="btn" data-open="d-past-{{ loop.index }}">{{ ico_info }}Matches &amp; details</button>{% if t.videos %}<button type="button" class="btn" data-open="d-past-{{ loop.index }}">{{ ico_play }}Videos</button>{% endif %}{% if t.links.results %}<a class="btn" href="{{ t.links.results }}" target="_blank" rel="noopener">{{ ico_link }}Full results</a>{% endif %}</div>
+          <div class="small-btns"><button type="button" class="btn" data-open="{{ t._did }}">{{ ico_info }}Matches &amp; details</button>{% if t.videos %}<button type="button" class="btn" data-open="{{ t._did }}">{{ ico_play }}Videos</button>{% endif %}{% if t.links.results %}<a class="btn" href="{{ t.links.results }}" target="_blank" rel="noopener">{{ ico_link }}Full results</a>{% endif %}</div>
         </div>
       </article>
-      {{ detail_dialog(t, 'd-past-' ~ loop.index) }}
+      {{ detail_dialog(t, t._did) }}
       {%- endfor %}
     </div>
   </section>
-  {%- endif %}
+  {%- endfor %}
 
   {%- if archive %}
   <section class="archive" aria-label="Last season videos">
-    <h2>Last season · 13U 6v6 videos</h2>
-    <p class="lede">2025–26 tournaments from the <a href="{{ archive_src }}" target="_blank" rel="noopener">Force Markham_Rev channel</a>. Last season's TLS videos are in Results above.</p>
+    <h2>Previous season · 13U 6v6 videos</h2>
+    <p class="lede">2025–26 tournaments from the <a href="{{ archive_src }}" target="_blank" rel="noopener">Force Markham_Rev channel</a>. The TLS videos are under Previous season above.</p>
     <div class="arch-list">
       {%- for e in archive %}
       <details class="arch">
