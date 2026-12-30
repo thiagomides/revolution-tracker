@@ -688,163 +688,150 @@
     ],
     "game": 4
    }
+  ],
+  "2026-04-19-oc-6v6": [
+   {
+    "round": "Day 1 · Game 1",
+    "opponent": "Jr Gryphons Fireballs",
+    "sets": [
+     {
+      "id": "eYD908RJYz4",
+      "set": 1,
+      "title": "Markham Rev Force vs Jr Gryphons Fireballs Day1 Game1 set1",
+      "uploaded": "2026-04-24"
+     },
+     {
+      "id": "cAS35NYt5O8",
+      "set": 2,
+      "title": "Markham Rev Force vs Jr Gryphons Fireballs Day1 Game1 set2",
+      "uploaded": "2026-04-24"
+     },
+     {
+      "id": "d8O1sSZXwbA",
+      "set": 3,
+      "title": "Markham Rev Force vs Jr Gryphons Fireballs Day1 Game1 set3",
+      "uploaded": "2026-04-24"
+     }
+    ],
+    "game": 1
+   },
+   {
+    "round": "Day 1 · Game 2",
+    "opponent": "Waterloo Tigers Vortex",
+    "sets": [
+     {
+      "id": "wCBE824yZCI",
+      "set": 1,
+      "title": "Markham Rev Force vs Waterloo Tigers Vortex Day1 Game2 set1",
+      "uploaded": "2026-04-24"
+     },
+     {
+      "id": "7NlWD_tZuk0",
+      "set": 2,
+      "title": "Markham Rev Force vs Waterloo Tigers Vortex Day1 Game2 set2",
+      "uploaded": "2026-04-24"
+     }
+    ],
+    "game": 2
+   },
+   {
+    "round": "Day 1 · Game 3",
+    "opponent": "Venom Copperheads",
+    "sets": [
+     {
+      "id": "ejbhhYsXd1Q",
+      "set": 1,
+      "title": "Venom Copperheads vs Markham Rev Force Day1 Game3 set1",
+      "uploaded": "2026-04-24"
+     },
+     {
+      "id": "m9tob6RZASs",
+      "set": 2,
+      "title": "Venom Copperheads vs Markham Rev Force Day1 Game3 set2",
+      "uploaded": "2026-04-24"
+     }
+    ],
+    "game": 3
+   },
+   {
+    "round": "Day 2 · Game 1",
+    "opponent": "Maverick Falcons",
+    "sets": [
+     {
+      "id": "GIO6onBpSTM",
+      "set": 1,
+      "title": "Markham Rev Force vs Maverick Falcons Day2 Game1 set1",
+      "uploaded": "2026-04-24"
+     },
+     {
+      "id": "4nmjB_b1p4U",
+      "set": 2,
+      "title": "Markham Rev Force vs Maverick Falcons Day2 Game1 set2",
+      "uploaded": "2026-04-24"
+     }
+    ],
+    "game": 4
+   },
+   {
+    "round": "Day 2 · Game 3",
+    "opponent": "Belleville Ravens Rush",
+    "sets": [
+     {
+      "id": "Qqz23kYO7ZA",
+      "set": 1,
+      "title": "Markham Rev Force vs Belleville Ravens Rush Day2 Game3 set1",
+      "uploaded": "2026-04-24"
+     },
+     {
+      "id": "CHI5gFasBhc",
+      "set": 2,
+      "title": "Markham Rev Force vs Belleville Ravens Rush Day2 Game3 set2",
+      "uploaded": "2026-04-24"
+     }
+    ],
+    "game": 5
+   },
+   {
+    "round": "Day 3 · Game 1",
+    "opponent": "Georgian Cubs Impact",
+    "sets": [
+     {
+      "id": "iijUy-WVJcY",
+      "set": 1,
+      "title": "Georgian Cubs Impact vs Markham Rev Force Day3 Game1 set1",
+      "uploaded": "2026-04-24"
+     },
+     {
+      "id": "Y2T_SCWDpYk",
+      "set": 2,
+      "title": "Georgian Cubs Impact vs Markham Rev Force Day3 Game1 set2",
+      "uploaded": "2026-04-24"
+     }
+    ],
+    "game": 6
+   }
+  ],
+  "2026-04-19-oc-tls": [
+   {
+    "round": "Day 2 · Game 3",
+    "opponent": "Defensa EC",
+    "sets": [
+     {
+      "id": "izZtz9fp5yk",
+      "set": 1,
+      "title": "Defensa EC vs Markham Rev Force - Day 2 game 3 - Set 1",
+      "uploaded": "2026-04-20"
+     },
+     {
+      "id": "HiB7KkSPwYY",
+      "set": 2,
+      "title": "Defensa EC vs Markham Rev Force - Day 2 game 3 - Set 2",
+      "uploaded": "2026-04-20"
+     }
+    ],
+    "game": 1
+   }
   ]
  },
- "events": [
-  {
-   "key": "6-apr",
-   "title": "3-day tournament (Day 1–3)",
-   "when": "Apr 2026",
-   "games": [
-    {
-     "round": "Day 1 · Game 1",
-     "opponent": "Jr Gryphons Fireballs",
-     "sets": [
-      {
-       "id": "eYD908RJYz4",
-       "set": 1,
-       "title": "Markham Rev Force vs Jr Gryphons Fireballs Day1 Game1 set1",
-       "uploaded": "2026-04-24"
-      },
-      {
-       "id": "cAS35NYt5O8",
-       "set": 2,
-       "title": "Markham Rev Force vs Jr Gryphons Fireballs Day1 Game1 set2",
-       "uploaded": "2026-04-24"
-      },
-      {
-       "id": "d8O1sSZXwbA",
-       "set": 3,
-       "title": "Markham Rev Force vs Jr Gryphons Fireballs Day1 Game1 set3",
-       "uploaded": "2026-04-24"
-      }
-     ],
-     "game": 1
-    },
-    {
-     "round": "Day 1 · Game 2",
-     "opponent": "Waterloo Tigers Vortex",
-     "sets": [
-      {
-       "id": "wCBE824yZCI",
-       "set": 1,
-       "title": "Markham Rev Force vs Waterloo Tigers Vortex Day1 Game2 set1",
-       "uploaded": "2026-04-24"
-      },
-      {
-       "id": "7NlWD_tZuk0",
-       "set": 2,
-       "title": "Markham Rev Force vs Waterloo Tigers Vortex Day1 Game2 set2",
-       "uploaded": "2026-04-24"
-      }
-     ],
-     "game": 2
-    },
-    {
-     "round": "Day 1 · Game 3",
-     "opponent": "Venom Copperheads",
-     "sets": [
-      {
-       "id": "ejbhhYsXd1Q",
-       "set": 1,
-       "title": "Venom Copperheads vs Markham Rev Force Day1 Game3 set1",
-       "uploaded": "2026-04-24"
-      },
-      {
-       "id": "m9tob6RZASs",
-       "set": 2,
-       "title": "Venom Copperheads vs Markham Rev Force Day1 Game3 set2",
-       "uploaded": "2026-04-24"
-      }
-     ],
-     "game": 3
-    },
-    {
-     "round": "Day 2 · Game 1",
-     "opponent": "Maverick Falcons",
-     "sets": [
-      {
-       "id": "GIO6onBpSTM",
-       "set": 1,
-       "title": "Markham Rev Force vs Maverick Falcons Day2 Game1 set1",
-       "uploaded": "2026-04-24"
-      },
-      {
-       "id": "4nmjB_b1p4U",
-       "set": 2,
-       "title": "Markham Rev Force vs Maverick Falcons Day2 Game1 set2",
-       "uploaded": "2026-04-24"
-      }
-     ],
-     "game": 4
-    },
-    {
-     "round": "Day 2 · Game 3",
-     "opponent": "Belleville Ravens Rush",
-     "sets": [
-      {
-       "id": "Qqz23kYO7ZA",
-       "set": 1,
-       "title": "Markham Rev Force vs Belleville Ravens Rush Day2 Game3 set1",
-       "uploaded": "2026-04-24"
-      },
-      {
-       "id": "CHI5gFasBhc",
-       "set": 2,
-       "title": "Markham Rev Force vs Belleville Ravens Rush Day2 Game3 set2",
-       "uploaded": "2026-04-24"
-      }
-     ],
-     "game": 5
-    },
-    {
-     "round": "Day 3 · Game 1",
-     "opponent": "Georgian Cubs Impact",
-     "sets": [
-      {
-       "id": "iijUy-WVJcY",
-       "set": 1,
-       "title": "Georgian Cubs Impact vs Markham Rev Force Day3 Game1 set1",
-       "uploaded": "2026-04-24"
-      },
-      {
-       "id": "Y2T_SCWDpYk",
-       "set": 2,
-       "title": "Georgian Cubs Impact vs Markham Rev Force Day3 Game1 set2",
-       "uploaded": "2026-04-24"
-      }
-     ],
-     "game": 6
-    }
-   ],
-   "first_upload": "2026-04-24"
-  },
-  {
-   "key": "6-apr-a",
-   "title": "Tournament: Day 2, Game 3",
-   "when": "Apr 2026",
-   "games": [
-    {
-     "round": "Day 2 · Game 3",
-     "opponent": "Defensa EC",
-     "sets": [
-      {
-       "id": "izZtz9fp5yk",
-       "set": 1,
-       "title": "Defensa EC vs Markham Rev Force - Day 2 game 3 - Set 1",
-       "uploaded": "2026-04-20"
-      },
-      {
-       "id": "HiB7KkSPwYY",
-       "set": 2,
-       "title": "Defensa EC vs Markham Rev Force - Day 2 game 3 - Set 2",
-       "uploaded": "2026-04-20"
-      }
-     ],
-     "game": 1
-    }
-   ],
-   "first_upload": "2026-04-20"
-  }
- ]
+ "events": []
 }

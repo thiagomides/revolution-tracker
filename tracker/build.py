@@ -716,7 +716,7 @@ def main() -> int:
         if v:
             t["videos"] = v
         t["_video_embed"] = youtube_embed(t.get("videos"))
-        day_games = [] if t.get("_status") == "upcoming" else games.get(t["_start"].isoformat(), [])
+        day_games = [] if t.get("_status") == "upcoming" else (games.get(str(t["id"])) or games.get(t["_start"].isoformat(), []))
         if day_games:
             t["games"] = day_games
             t["_video_embed"] = day_games[0]["embed"]

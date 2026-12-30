@@ -75,9 +75,7 @@ weather:
 
 # Season at a glance: events OVA hasn't scheduled yet
 season:
-  extra:
-    - label: "Ontario Champs"
-      when: "April (TBA)"
+  extra: []   # Ontario Championships are now real entries in data/tournaments.yaml
 
 # Final placements (e.g. "10th"): "details" = only inside a tournament's pop-up,
 # "hidden" = never shown, "everywhere" = also on the results list and game-day panel.

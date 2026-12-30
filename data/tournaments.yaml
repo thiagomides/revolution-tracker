@@ -20,3 +20,64 @@ tournaments:
       matches to 25 (possibly 5). Referees provided, unlimited subs, no
       playoffs or awards. Play 9:00 am to about 4–5 pm (morning/afternoon
       waves if needed). Cafeteria on site; 4 courts; 2 min off the 401.
+
+  # ---------------- Ontario Championships (OVA provincials) ----------------
+  # 2025-26: both teams played the 2026 OCs (Event 2: 6v6 Girls & TLS Girls, Enercare Centre).
+  - id: "2026-04-19-oc-6v6"
+    name: "6v6 Girls Ontario Championships"
+    age_group: "6v6"
+    division: "Ontario Championships"
+    start: "2026-04-19"
+    end: "2026-04-21"
+    venue: "Enercare Centre"
+    address: "100 Princes' Blvd, Toronto, ON"
+    links:
+      ova: "https://www.ontariovolleyball.org/ontario-championships"
+    notes: >-
+      OVA Ontario Championships 2026, Event 2 (6v6 Girls & TLS Girls), 3 days at the
+      Enercare Centre, Exhibition Place.
+
+  - id: "2026-04-19-oc-tls"
+    name: "TLS Girls Ontario Championships"
+    age_group: "TLS"
+    division: "Ontario Championships"
+    start: "2026-04-19"
+    end: "2026-04-21"
+    venue: "Enercare Centre"
+    address: "100 Princes' Blvd, Toronto, ON"
+    links:
+      ova: "https://www.ontariovolleyball.org/ontario-championships"
+    notes: >-
+      OVA Ontario Championships 2026, Event 2 (6v6 Girls & TLS Girls), 3 days at the
+      Enercare Centre, Exhibition Place.
+
+  # 2026-27: dates from OVA's draft Ontario Championship splits (may still change).
+  - id: "2027-04-02-oc-tls"
+    name: "TLS Girls D1 Ontario Championships"
+    age_group: "TLS"
+    division: "Ontario Championships"
+    start: "2027-04-02"
+    end: "2027-04-04"
+    venue: "RIM Park"
+    address: "2001 University Ave E, Waterloo, ON"
+    links:
+      ova: "https://www.ontariovolleyball.org/ontario-championships"
+    notes: >-
+      Event 1 of the 2027 Ontario Championships (TLS Girls D1), 3 days at RIM Park, Waterloo.
+      Dates are from OVA's draft splits and may still change. The schedule and tier are
+      posted about a week before the event.
+
+  - id: "2027-04-08-oc-15u"
+    name: "15U Girls D1 Ontario Championships"
+    age_group: "15U"
+    division: "Ontario Championships"
+    start: "2027-04-08"
+    end: "2027-04-10"
+    venue: "Cohere Centre"
+    address: "Ottawa, ON"
+    links:
+      ova: "https://www.ontariovolleyball.org/ontario-championships"
+    notes: >-
+      Event 3 of the 2027 Ontario Championships (15U Girls D1), 3 days at the Cohere Centre,
+      Ottawa. Dates are from OVA's draft splits and may still change. The schedule and tier
+      are posted about a week before the event.
