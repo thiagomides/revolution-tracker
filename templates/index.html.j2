@@ -243,6 +243,12 @@ button.jl-row { cursor: pointer; }
 #journey [id^="opp-"] .jl-row { grid-template-columns: 34px minmax(0, 1fr); }
 .jl-search { width: 100%; box-sizing: border-box; font: 16px var(--body); padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
 .jl-none { padding-bottom: 10px; }
+.jl-v { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 2px; }
+.fun { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fun li { display: grid; grid-template-columns: 26px 64px minmax(0, 1fr); gap: 8px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); font-size: 14px; }
+.fun-i { font-size: 20px; }
+.fun b { font: 800 26px/1 var(--display); color: var(--accent-text); }
+.fun small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
 .jl-n { font-weight: 700; color: var(--accent-text); }
 .jl-t { display: grid; gap: 1px; min-width: 0; } .jl-t span { color: var(--muted); font-size: 13px; }
 .watch { display: inline-block; font-weight: 700; color: var(--accent-text); text-decoration: none; white-space: nowrap; }
@@ -850,12 +856,21 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
         <p class="lede jl-none" hidden>No team by that name yet. We haven't played them.</p>
         <ul class="jl">
           {%- for o in v.opponents %}
-          <li><div class="jl-row"><span class="jl-n num">{{ o.count }}×</span><span class="jl-t"><b>{{ o.name }}</b>{% for e in o.events %}<span>{{ e }}</span>{% endfor %}</span></div></li>
+          <li><div class="jl-row"><span class="jl-n num">{{ o.count }}×</span><span class="jl-t"><b>{{ o.name }}</b>{% for e in o.events %}<span>{{ e }}</span>{% endfor %}{% if o.videos %}<span class="jl-v">{% for w in o.videos %}<a class="watch" href="{{ w.url }}" target="_blank" rel="noopener">▶ Watch {{ w.label }}</a>{% endfor %}</span>{% endif %}</span></div></li>
           {%- endfor %}
         </ul>
       </details>
       <div class="small-btns"><button type="button" class="btn" data-card="{{ v.card }}">{{ ico_share }}Share this as a card</button></div>
 
+      {%- if v.fun %}
+      <section><h4>Fun facts</h4>
+        <ul class="fun">
+          {%- for f in v.fun %}
+          <li><span class="fun-i" aria-hidden="true">{{ f.icon }}</span><b class="num">{{ f.big }}</b><span>{{ f.text }}{% if f.more %}<small>{{ f.more }}</small>{% endif %}</span></li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endif %}
       {%- if v.provincials %}
       <section><h4>Provincials</h4>
         <div class="prov">

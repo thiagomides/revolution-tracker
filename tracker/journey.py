@@ -117,6 +117,60 @@ def _passport(events: list[dict], coords: dict, home: tuple, home_name: str, wit
     return shown, radar
 
 
+THEMES = [("⛈️", "weather", "storm thunder lightning tsunami typhoon blaze surge whirlwind hurricane tornado cyclone frost ice vortex tempest avalanche"),
+          ("🦈", "animal", "sharks shark vipers viper eagles eagle falcons falcon tigers tiger ravens raven cubs panthers panther gryphons copperheads whites wolves hawks bears lions cobras raptors rams bulls stingers hornets"),
+          ("🔥", "fire", "blaze embers ember spark sparks fireballs flares flame flames inferno dynamite heat fire fury"),
+          ("🎨", "colour", "blue purple teal emerald gold black white red green silver orange pink navy")]
+TRIPS = [(540, "Montréal"), (800, "Québec City"), (1400, "Thunder Bay"), (1800, "Halifax"), (2150, "Winnipeg"),
+         (2700, "Florida and back, almost"), (3400, "Calgary"), (4400, "Vancouver")]
+STOP = {"volleyball", "club", "girls", "team", "the", "and", "u13", "u14", "u15"}
+
+
+def fun_facts(events: list[dict], opponents: list[dict], stamps: list[dict], km: float, own: str) -> list[dict]:
+    """Light-hearted numbers from names, gyms and the calendar. Nothing about winning or losing."""
+    out: list[dict] = []
+    names = [o["name"] for o in opponents]
+    words: dict[str, set] = {}
+    for n in names:
+        for w in set(re.findall(r"[a-z]{4,}", n.lower())) - STOP:
+            words.setdefault(w, set()).add(n)
+    if words:
+        w, who = max(words.items(), key=lambda kv: (len(kv[1]), kv[0]))
+        if len(who) >= 3:
+            out.append({"icon": "🌪️" if w in THEMES[0][2].split() else "🔁", "big": str(len(who)),
+                        "text": f"different teams with “{w.title()}” in their name", "more": ", ".join(sorted(who))})
+    for icon, label, vocab in THEMES:
+        vs = set(vocab.split())
+        hit = sorted(n for n in names if set(re.findall(r"[a-z]+", n.lower())) & vs)
+        if len(hit) >= 3:
+            out.append({"icon": icon, "big": str(len(hit)), "text": f"opponents with {'an' if label[0] in 'aeiou' else 'a'} {label} name", "more": ", ".join(hit)})
+    if names:
+        longest = max(names, key=len)
+        out.append({"icon": "📏", "big": str(len(longest)), "text": f"letters in the longest opponent name: {longest}"})
+    club = " ".join(own.split()[:2]).lower()
+    sisters = sorted(n for n in names if club and n.lower().startswith(club))
+    if sisters:
+        out.append({"icon": "👯", "big": str(sum(o["count"] for o in opponents if o["name"] in sisters)),
+                    "text": "matches against our own club: " + ", ".join(sisters)})
+    played = [m for t in events for m in _played(t)]
+    three = sum(1 for m in played if re.search(r"\b(2\s*-\s*1|1\s*-\s*2)\b", m["result"]))
+    if three:
+        out.append({"icon": "😅", "big": str(three), "text": "matches that went the distance to a deciding set"})
+    fav = max((v for v in stamps if not v["upcoming"]), key=lambda v: v["visits"], default=None)
+    if fav and fav["visits"] >= 3:
+        out.append({"icon": "🏠", "big": f"{fav['visits']}×", "text": f"at {fav['name']}, our home away from home"})
+    sat = sum(1 for t in events if t["_start"].weekday() == 5)
+    sun = sum(1 for t in events if t["_start"].weekday() == 6)
+    if sat + sun >= 3:
+        out.append({"icon": "📅", "big": str(sat + sun), "text": f"weekend days given to volleyball ({sat} Saturdays, {sun} Sundays)"})
+    if events:
+        out.append({"icon": "⏰", "big": f"~{len(events) * 8}", "text": "hours spent in gyms, at about 8 per tournament"})
+    trip = max((t for t in TRIPS if t[0] <= km), default=None)
+    if trip:
+        out.append({"icon": "🚗", "big": f"{round(km):,}", "text": f"km driven: farther than Markham to {trip[1]}"})
+    return out
+
+
 def _is_oc(t: dict) -> bool:
     return "ontario championship" in (t.get("name") or "").lower()
 
@@ -207,8 +261,11 @@ def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None
         met: dict[str, dict] = {}
         for t in events:
             for m in _played(t):
-                o = met.setdefault(extras._key(m["opponent"]), {"name": m["opponent"], "count": 0, "events": []})
+                o = met.setdefault(extras._key(m["opponent"]), {"name": m["opponent"], "count": 0, "events": [], "videos": []})
                 o["count"] += 1
+                url = extras.match_video(t, m["opponent"])
+                if url and url not in [x["url"] for x in o["videos"]]:
+                    o["videos"].append({"url": url, "label": t["_start"].strftime("%b %Y")})
                 where = f"{t['_start'].strftime('%b %Y')} · {t.get('name', '')}"
                 if where not in o["events"]:
                     o["events"].append(where)
@@ -224,6 +281,7 @@ def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None
         return {"key": key, "label": label, "current": current, "formats": " · ".join(formats), "totals": totals,
                 "stamps": stamps, "radar": radar, "milestones": [m for m in ms if lo <= m["date"] <= hi],
                 "opponents": opp_list, "events": ev_list,
+                "fun": fun_facts(events, opp_list, stamps, km, (cfg.get("team") or {}).get("name", "")),
                 "provincials": [p for p in provincials if is_all or p["season"] == label],
                 "card": card(title, " · ".join(formats), [(v, l.replace(" visited", "").replace("different ", "")) for v, l in totals])}
 
