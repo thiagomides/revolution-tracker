@@ -17,7 +17,7 @@ def test_journey_counts_and_cards(tmp_path, monkeypatch):
           ev("2027-01-24", "TLS Girls D1 McGregor Cup", "Gym B", "2 B St, Newmarket, ON", [], status="upcoming")]
     j = journey.build(ts, {}, date(2026, 12, 30), tmp_path)
     assert dict((l, v) for v, l in j["views"][0]["totals"])["sets played"] == 7
-    assert [v["label"] for v in j["views"]] == ["All time", "2025–26", "2024–25"]
+    assert [v["label"] for v in j["views"]] == ["All time", "2025–26", "2024–25"] and [y["year"] for y in j["seasons"]] == [2025, 2024]
     assert dict((l, v) for v, l in j["views"][1]["totals"])["new opponents"] == 0
     assert [(v["name"], v["visits"], v["upcoming"]) for v in j["views"][0]["stamps"]] == [("Gym A", 2, False), ("Gym B", 0, True)]
     assert j["views"][0]["milestones"][0]["title"] == "Where it started" and "W 2-0" not in str(j["views"][0]["card"])

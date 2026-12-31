@@ -226,7 +226,8 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .55); }
 .arch[open] { padding-bottom: 14px; }
 .seg { display: flex; gap: 6px; flex-wrap: wrap; }
 .seg button { font: 600 14px var(--body); padding: 7px 14px; min-height: 36px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
-.seg button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.seg button[aria-selected="true"], .seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.seg-hint { margin: -8px 0 0; font-size: 13px; }
 .jview { display: grid; gap: 16px; } .jview[hidden], .list[hidden] { display: none; }
 .prev-season .seg { margin-bottom: 12px; }
 .prov { display: grid; gap: 8px; }
@@ -835,9 +836,11 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
     <button class="x" type="button" data-close aria-label="Close">&times;</button>
   </div>
   <div class="sheet-body jr">
-    <div class="seg" role="tablist" aria-label="Choose a season">
-      {%- for v in journey.views %}<button type="button" role="tab" data-jview="{{ v.key }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ v.label }}</button>{% endfor %}
+    <div class="seg" role="group" aria-label="Choose one or more seasons">
+      <button type="button" data-jall aria-pressed="true">All time</button>
+      {%- for y in journey.seasons %}<button type="button" data-jseason="{{ y.year }}" aria-pressed="false">{{ y.label }}</button>{% endfor %}
     </div>
+    {%- if journey.seasons | length > 2 %}<p class="lede seg-hint">Tap more than one season to combine them.</p>{% endif %}
     {%- for v in journey.views %}
     <div class="jview" data-jview-panel="{{ v.key }}"{% if not loop.first %} hidden{% endif %}>
       {%- if v.formats %}<p class="lede">{{ v.formats }}{% if v.current %} · season in progress{% endif %}</p>{% endif %}
@@ -1034,7 +1037,30 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
     });
   })();
   // ---- Season pickers (journey and previous seasons)
-  [["jview", "jviewPanel"], ["pseason", "pseasonPanel"]].forEach(function (k) {
+  (function () {   // journey: pick one season, several, or all
+    var box = document.querySelector("#journey .sheet-body"); if (!box) return;
+    var all = box.querySelector("[data-jall]"), btns = [].slice.call(box.querySelectorAll("[data-jseason]")), sel = [];
+    function show() {
+      var full = !sel.length || sel.length === btns.length;
+      if (full) sel = [];
+      var key = full ? "all" : sel.slice().sort().join("+");
+      all.setAttribute("aria-pressed", String(full));
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", String(sel.indexOf(b.dataset.jseason) >= 0)); });
+      var found = false;
+      box.querySelectorAll("[data-jview-panel]").forEach(function (p) { p.hidden = p.dataset.jviewPanel !== key; if (!p.hidden) found = true; });
+      if (!found) { sel = sel.slice(-1); show(); return; }   // a mix that wasn't prepared: fall back to the last one tapped
+      box.closest("dialog").scrollTop = 0;
+    }
+    all.addEventListener("click", function () { sel = []; show(); });
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var i = sel.indexOf(b.dataset.jseason);
+        if (i >= 0) sel.splice(i, 1); else sel.push(b.dataset.jseason);
+        show();
+      });
+    });
+  })();
+  [["pseason", "pseasonPanel"]].forEach(function (k) {
     document.querySelectorAll("[data-" + k[0] + "]").forEach(function (b) {
       b.addEventListener("click", function () {
         var box = b.closest(".sheet-body, section");

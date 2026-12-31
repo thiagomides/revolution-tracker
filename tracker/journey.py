@@ -248,7 +248,8 @@ def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None
                    for t in sorted(ts, key=lambda t: t["_start"]) if _is_oc(t)]
 
     # ---- views: all time + one per season
-    def view(key: str, label: str, events: list[dict], extra: list[dict], is_all: bool) -> dict:
+    def view(key: str, label: str, events: list[dict], extra: list[dict], is_all: bool, yrs: tuple = ()) -> dict:
+        multi = is_all or len(yrs) > 1
         played = [m for t in events for m in _played(t)]
         opps = {extras._key(m["opponent"]) for m in played}
         km = sum(trip_km(t) or 0 for t in events)
@@ -274,24 +275,40 @@ def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None
                     "tier": t.get("division") or "", "id": t.get("_did")} for t in reversed(events)]
         current = key == str(this_season)
         totals = [(len(events), "tournaments"), (len(played), "matches"), (sum(_sets(m["result"]) for m in played), "sets played"),
-                  (len(opps), "different opponents") if is_all else (sum(new_by_event[id(t)] for t in events), "new opponents"),
+                  (len(opps), "different opponents") if multi else (sum(new_by_event[id(t)] for t in events), "new opponents"),
                   (gyms, "gyms visited"), (f"{round(km):,}" if km else None, "km on the road")]
-        lo, hi = (date.min, date.max) if is_all else (date(int(key), 9, 1), date(int(key) + 1, 8, 31))
-        title = f"Since {past[0]['_start'].year}" if is_all else f"{label} season" + (" so far" if current else "")
+        labels = {season_label(y) for y in yrs}
+        if is_all:
+            title = f"Since {past[0]['_start'].year}"
+        elif len(yrs) > 1:
+            title = f"{season_label(min(yrs))} to {season_label(max(yrs))}" if max(yrs) - min(yrs) == len(yrs) - 1 else label
+        else:
+            title = f"{label} season" + (" so far" if current else "")
         return {"key": key, "label": label, "current": current, "formats": " · ".join(formats), "totals": totals,
-                "stamps": stamps, "radar": radar, "milestones": [m for m in ms if lo <= m["date"] <= hi],
+                "stamps": stamps, "radar": radar, "single": len(yrs) == 1, "years": list(yrs),
+                "milestones": [m for m in ms if is_all or season_of(m["date"]) in yrs],
                 "opponents": opp_list, "events": ev_list, "_raw": {"km": round(km), "gyms": gyms},
                 "fun": fun_facts(events, opp_list, stamps, km, (cfg.get("team") or {}).get("name", ""), home_name),
-                "provincials": [p for p in provincials if is_all or p["season"] == label],
+                "provincials": [p for p in provincials if is_all or p["season"] in labels],
                 "card": card(title, " · ".join(formats), [(v, l.replace(" visited", "").replace("different ", "")) for v, l in totals])}
 
     years = sorted({season_of(t["_start"]) for t in past}, reverse=True)
     views = [view("all", "All time", past, upcoming, True)]
     for y in years:
         views.append(view(str(y), season_label(y), [t for t in past if season_of(t["_start"]) == y],
-                          [t for t in upcoming if season_of(t["_start"]) == y] if y == this_season else [], False))
+                          [t for t in upcoming if season_of(t["_start"]) == y] if y == this_season else [], False, (y,)))
+    # combinations of seasons (every mix up to 4 seasons; after that only runs of neighbouring seasons)
+    from itertools import combinations
+    asc = sorted(years)
+    for n in range(2, len(asc)):
+        for combo in combinations(asc, n):
+            if len(asc) > 4 and combo[-1] - combo[0] != n - 1:
+                continue
+            views.append(view("+".join(map(str, combo)), " + ".join(season_label(y) for y in combo),
+                              [t for t in past if season_of(t["_start"]) in combo],
+                              [t for t in upcoming if season_of(t["_start"]) in combo] if this_season in combo else [], False, combo))
     # ---- season-vs-season records ("more travel than any other season")
-    seasons = views[1:]
+    seasons = [v for v in views if v["single"]]
     for metric, icon, unit, what in (("km", "🛣️", "km", "on the road"), ("gyms", "🏟️", "gyms", "visited")):
         if len(seasons) < 2:
             break
@@ -305,7 +322,8 @@ def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None
                               "text": f"{unit} {what}: more than any other season{sofar}"})
         views[0]["fun"].append({"icon": icon, "big": top["label"], "more": f"{top['_raw'][metric]:,} {unit}, compared with {versus}.",
                                 "text": f"is the record season for {unit} {what}" + (" (so far)" if top["current"] else "")})
-    return {"since": past[0]["_start"].year, "views": views, "provincials": provincials}
+    return {"since": past[0]["_start"].year, "views": views, "provincials": provincials,
+            "seasons": [{"year": y, "label": season_label(y)} for y in years]}
 
 
 def est_end(t: dict) -> str | None:
