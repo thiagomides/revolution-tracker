@@ -792,27 +792,6 @@
     "game": 5
    },
    {
-    "round": "Day 3 · Game 1",
-    "opponent": "Georgian Cubs Impact",
-    "sets": [
-     {
-      "id": "iijUy-WVJcY",
-      "set": 1,
-      "title": "Georgian Cubs Impact vs Markham Rev Force Day3 Game1 set1",
-      "uploaded": "2026-04-24"
-     },
-     {
-      "id": "Y2T_SCWDpYk",
-      "set": 2,
-      "title": "Georgian Cubs Impact vs Markham Rev Force Day3 Game1 set2",
-      "uploaded": "2026-04-24"
-     }
-    ],
-    "game": 6
-   }
-  ],
-  "2026-04-19-oc-tls": [
-   {
     "round": "Day 2 · Game 3",
     "opponent": "Defensa EC",
     "sets": [
@@ -829,7 +808,26 @@
       "uploaded": "2026-04-20"
      }
     ],
-    "game": 1
+    "game": 6
+   },
+   {
+    "round": "Day 3 · Game 1",
+    "opponent": "Georgian Cubs Impact",
+    "sets": [
+     {
+      "id": "iijUy-WVJcY",
+      "set": 1,
+      "title": "Georgian Cubs Impact vs Markham Rev Force Day3 Game1 set1",
+      "uploaded": "2026-04-24"
+     },
+     {
+      "id": "Y2T_SCWDpYk",
+      "set": 2,
+      "title": "Georgian Cubs Impact vs Markham Rev Force Day3 Game1 set2",
+      "uploaded": "2026-04-24"
+     }
+    ],
+    "game": 7
    }
   ]
  },
