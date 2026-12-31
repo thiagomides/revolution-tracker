@@ -790,6 +790,7 @@ def main() -> int:
         ranking=rank_data if show_rank else None,
         ordinal=ordinal,
         updates=updates,
+        festive=os.environ.get("FESTIVE") == "1" or (today.month == 12) or (today.month == 1 and today.day <= 6),
         archive=archive_events()[0],
         archive_src=archive_events()[1],
     )
