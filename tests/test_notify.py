@@ -42,3 +42,17 @@ def test_updates_log(tmp_path, monkeypatch):
     assert out[0]["when"] == "Dec 20" and len(out[0]["lines"]) == 2
     assert build.log_updates(a, TODAY)[0] == out[0] and len(build.log_updates([], TODAY)) == 1   # no duplicates
     assert build.log_updates([], date(2027, 2, 1)) == []                                          # expires
+
+
+def test_history_scan_resumes(tmp_path, monkeypatch):
+    from tracker import build, timu
+    monkeypatch.setattr(build, "SCAN_STATE", tmp_path / "scan.json")
+    monkeypatch.setattr(build.time, "sleep", lambda s: None)
+    seen = []
+    monkeypatch.setattr(timu, "_get", lambda client, url, retries=3: seen.append(url) or None)
+    tc = {"history_scan": {"from_tid": 10, "to_tid": 14, "per_run": 3}}
+    build.scan_history(None, tc, {"11": None}, ["Markham Revolution Force"])
+    assert [u.split("=")[-1] for u in seen] == ["10", "12"]          # 11 already known
+    build.scan_history(None, tc, {}, ["Markham Revolution Force"])
+    build.scan_history(None, tc, {}, ["Markham Revolution Force"])  # finished: no more requests
+    assert [u.split("=")[-1] for u in seen] == ["10", "12", "13", "14"]

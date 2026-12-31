@@ -29,13 +29,18 @@ timu:
   enabled: true
   divisions: ["15UG", "TLSG"]
   season_start: "2026-09-01"     # ignore older events (keeps the scan fast)
-  show_results_from: "2025-09-01"  # past results shown on the page from this date
+  show_results_from: "2024-09-01"  # past results shown on the page from this date (team started 2024-25)
   # Last season's 13U 6v6 cups (no longer on the timu index) – fetched once, then cached
   extra_events:
     - {tid: 3579, date: "2026-01-10", title: "6v6 Girls Challenge Cup Championship E"}
     - {tid: 3787, date: "2026-01-31", title: "6v6 Girls McGregor Cup Championship C"}
     - {tid: 3962, date: "2026-02-28", title: "6v6 Girls Bugarski Cup Select C"}
   delay_seconds: 0.5             # pause between page requests (be polite)
+  # One-time look through old timu ids for the 2024-25 season (4v4 and 6v6), a few hundred per run.
+  history_scan:
+    from_tid: 2150
+    to_tid: 3330
+    per_run: 350
 
 # ------------------------------------------------------------------
 # OVA events calendar – the tournaments we are registered for.

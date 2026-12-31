@@ -157,6 +157,10 @@ def collect_timu(cfg: dict, today: date) -> tuple[list[dict], list[str], list[di
                     t["start"] = t["start"] or e["date"]
                     t["end"] = t["end"] or e["date"]
                     cache[e["tid"]] = t
+            try:
+                scan_history(client, tc, cache, aliases)
+            except Exception as ex:  # history is a bonus – never break the build
+                log.warning("history scan failed: %s", ex)
         if events:
             cache["_upcoming"] = upcoming
         TIMU_CACHE.write_text(json.dumps(cache, indent=2))
@@ -183,6 +187,55 @@ def collect_timu(cfg: dict, today: date) -> tuple[list[dict], list[str], list[di
                            "label": date.fromisoformat(e["date"]).strftime("%a %b %-d")})
     team = [t for t in team if is_regular(t.get("name", "") + " " + str(t.get("division", "")))]
     return team, warnings, []  # the "other events in our age group" list is no longer shown
+
+
+SCAN_STATE = DATA / "timu_scan.json"
+
+
+def scan_history(client, tc: dict, cache: dict, aliases: list[str]) -> None:
+    """One-time walk over old timu tournament ids (events that have left the index) to find the
+    team's earlier seasons. Runs `per_run` ids per build and remembers where it stopped."""
+    hs = tc.get("history_scan") or {}
+    if not hs:
+        return
+    lo, hi = int(hs["from_tid"]), int(hs["to_tid"])
+    state = json.loads(SCAN_STATE.read_text()) if SCAN_STATE.exists() else {}
+    if state.get("range") != [lo, hi]:
+        state = {"range": [lo, hi], "next": lo, "found": []}
+    if state["next"] > hi:
+        return
+    names = list(aliases) + list(hs.get("aliases") or [])
+    stop = min(hi, state["next"] + int(hs.get("per_run", 300)) - 1)
+    log.info("History scan: timu ids %s–%s", state["next"], stop)
+    for tid in range(state["next"], stop + 1):
+        key = str(tid)
+        if key in cache:
+            continue
+        page = timu._get(client, f"{timu.BASE}/scoreboards/schedule.php?tid={tid}", retries=1)
+        time.sleep(float(hs.get("delay_seconds", 0.25)))
+        if not page or "Revolution" not in page:
+            continue
+        try:
+            sched = timu.parse_schedule(page)
+        except Exception:
+            continue
+        title = " ".join(x for x in (sched.get("division"), sched.get("gender"), sched.get("tournament"), sched.get("tier")) if x)
+        if not timu.find_team(sched["seeds"], names) or not is_regular(title):
+            continue
+        res_page = timu._get(client, f"{timu.BASE}/scoreboards/results.php?tid={tid}") or ""
+        try:
+            results = timu.parse_results(res_page) if res_page else []
+        except Exception:
+            results = []
+        t = timu.team_view(key, sched, results, names)
+        if t:
+            t["start"] = t["start"] or sched.get("date")
+            t["end"] = t["end"] or sched.get("date")
+            cache[key] = t
+            state["found"].append({"tid": tid, "date": t["start"], "name": t.get("name"), "tier": t.get("division")})
+            log.info("History scan found %s %s %s", tid, t["start"], t.get("name"))
+    state["next"] = stop + 1
+    SCAN_STATE.write_text(json.dumps(state, indent=1))
 
 
 def skip_full_refresh() -> bool:
@@ -277,14 +330,22 @@ def collect_games(cfg: dict) -> dict:
 
 
 def past_groups(ts: list[dict], cfg: dict) -> list[dict]:
-    """Results split into this season and the previous one (seasons run Sep → Aug)."""
+    """Results grouped by season (Sep → Aug): this season first, then each earlier one."""
     start = str((cfg.get("timu") or {}).get("season_start", "1900-09-01"))
-    y = int(start[:4])
+    y0 = int(start[:4])
+    season = lambda d: d.year if d.month >= 9 else d.year - 1
     past = list(reversed([t for t in ts if t["_status"] == "past"]))
-    return [{"title": "Results", "sub": f"{y}–{str(y + 1)[2:]} season", "previous": False,
-             "items": [t for t in past if str(t["start"]) >= start]},
-            {"title": "Previous season", "sub": f"{y - 1}–{str(y)[2:]} season", "previous": True,
-             "items": [t for t in past if str(t["start"]) < start]}]
+    years = sorted({season(t["_start"]) for t in past} | {y0}, reverse=True)
+    out = []
+    for y in years:
+        label = f"{y}–{str(y + 1)[2:]} season"
+        items = [t for t in past if season(t["_start"]) == y]
+        if y >= y0:
+            out.append({"title": "Results", "sub": label, "previous": False, "items": items})
+        else:
+            out.append({"title": "Previous season" if y == y0 - 1 else label,
+                        "sub": label if y == y0 - 1 else "Where it started: 4v4 and 6v6", "previous": True, "items": items})
+    return out
 
 
 UPDATES = DATA / "changes_log.json"
