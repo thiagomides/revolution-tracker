@@ -280,7 +280,7 @@ def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None
         title = f"Since {past[0]['_start'].year}" if is_all else f"{label} season" + (" so far" if current else "")
         return {"key": key, "label": label, "current": current, "formats": " · ".join(formats), "totals": totals,
                 "stamps": stamps, "radar": radar, "milestones": [m for m in ms if lo <= m["date"] <= hi],
-                "opponents": opp_list, "events": ev_list,
+                "opponents": opp_list, "events": ev_list, "_raw": {"km": round(km), "gyms": gyms},
                 "fun": fun_facts(events, opp_list, stamps, km, (cfg.get("team") or {}).get("name", "")),
                 "provincials": [p for p in provincials if is_all or p["season"] == label],
                 "card": card(title, " · ".join(formats), [(v, l.replace(" visited", "").replace("different ", "")) for v, l in totals])}
@@ -290,6 +290,21 @@ def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None
     for y in years:
         views.append(view(str(y), season_label(y), [t for t in past if season_of(t["_start"]) == y],
                           [t for t in upcoming if season_of(t["_start"]) == y] if y == this_season else [], False))
+    # ---- season-vs-season records ("more travel than any other season")
+    seasons = views[1:]
+    for metric, icon, unit, what in (("km", "🛣️", "km", "on the road"), ("gyms", "🏟️", "gyms", "visited")):
+        if len(seasons) < 2:
+            break
+        top = max(seasons, key=lambda v: v["_raw"][metric])
+        others = [v for v in seasons if v is not top]
+        if not top["_raw"][metric] or top["_raw"][metric] <= max(v["_raw"][metric] for v in others):
+            continue
+        versus = ", ".join(f"{v['_raw'][metric]:,} in {v['label']}" for v in others)
+        sofar = " already, and the season isn't over" if top["current"] else ""
+        top["fun"].insert(0, {"icon": icon, "big": f"{top['_raw'][metric]:,}", "more": f"Compared with {versus}.",
+                              "text": f"{unit} {what}: more than any other season{sofar}"})
+        views[0]["fun"].append({"icon": icon, "big": top["label"], "more": f"{top['_raw'][metric]:,} {unit}, compared with {versus}.",
+                                "text": f"is the record season for {unit} {what}" + (" (so far)" if top["current"] else "")})
     return {"since": past[0]["_start"].year, "views": views, "provincials": provincials}
 
 
