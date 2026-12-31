@@ -230,6 +230,16 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .55); }
 .prov-row.future { border-left-style: dashed; }
 .prov-y { font: 800 26px/1 var(--display); color: var(--accent-text); }
 .prov-t { display: grid; gap: 1px; font-size: 13px; min-width: 0; } .prov-t b { font-size: 16px; } .prov-t span { color: var(--muted); }
+button.tile { font: inherit; color: inherit; cursor: pointer; }
+.tile.tap { border-color: var(--accent-text); }
+.jlist { border: 1px solid var(--line); border-radius: var(--radius); padding: 0 12px; background: var(--bg); }
+.jlist summary { padding: 11px 0; }
+.jl { list-style: none; margin: 0; padding: 0 0 8px; display: grid; }
+.jl-row { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+button.jl-row { cursor: pointer; }
+#journey [id^="opp-"] .jl-row { grid-template-columns: 34px minmax(0, 1fr); }
+.jl-n { font-weight: 700; color: var(--accent-text); }
+.jl-t { display: grid; gap: 1px; min-width: 0; } .jl-t span { color: var(--muted); font-size: 13px; }
 .watch { display: inline-block; font-weight: 700; color: var(--accent-text); text-decoration: none; white-space: nowrap; }
 .jr h4 { font-family: var(--display); text-transform: var(--display-case); font-size: 20px; margin: 0 0 8px; }
 .jr section { display: grid; gap: 10px; }
@@ -819,8 +829,24 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
     <div class="jview" data-jview-panel="{{ v.key }}"{% if not loop.first %} hidden{% endif %}>
       {%- if v.formats %}<p class="lede">{{ v.formats }}{% if v.current %} · season in progress{% endif %}</p>{% endif %}
       <div class="tiles">
-        {%- for val, l in v.totals if val %}<div class="tile"><b class="num">{{ val }}</b><span>{{ l }}</span></div>{% endfor %}
+        {%- for val, l in v.totals if val %}{% if 'opponents' in l or l == 'tournaments' %}<button type="button" class="tile tap" data-jlist="{{ 'opp' if 'opponents' in l else 'ev' }}-{{ v.key }}"><b class="num">{{ val }}</b><span>{{ l }} ›</span></button>{% else %}<div class="tile"><b class="num">{{ val }}</b><span>{{ l }}</span></div>{% endif %}{% endfor %}
       </div>
+      <details class="jlist" id="ev-{{ v.key }}">
+        <summary>All {{ v.events | length }} tournaments</summary>
+        <ul class="jl">
+          {%- for e in v.events %}
+          <li><button type="button" class="jl-row" {% if e.id %}data-open="{{ e.id }}"{% endif %}><span class="jl-n num">{{ e.when }}</span><span class="jl-t"><b>{{ e.name }}</b><span>{{ e.tier }}{% if e.tier and e.venue %} · {% endif %}{{ e.venue }}</span></span></button></li>
+          {%- endfor %}
+        </ul>
+      </details>
+      <details class="jlist" id="opp-{{ v.key }}">
+        <summary>All {{ v.opponents | length }} opponents{{ '' if loop.first else ' this season' }}, by times played</summary>
+        <ul class="jl">
+          {%- for o in v.opponents %}
+          <li><div class="jl-row"><span class="jl-n num">{{ o.count }}×</span><span class="jl-t"><b>{{ o.name }}</b>{% for e in o.events %}<span>{{ e }}</span>{% endfor %}</span></div></li>
+          {%- endfor %}
+        </ul>
+      </details>
       <div class="small-btns"><button type="button" class="btn" data-card="{{ v.card }}">{{ ico_share }}Share this as a card</button></div>
 
       {%- if v.provincials %}
@@ -984,6 +1010,9 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
         box.querySelectorAll("[data-" + k[0] + "-panel]").forEach(function (p) { p.hidden = p.dataset[k[1]] !== b.dataset[k[0]]; });
       });
     });
+  });
+  document.querySelectorAll("[data-jlist]").forEach(function (b) {
+    b.addEventListener("click", function () { var d = document.getElementById(b.dataset.jlist); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } });
   });
   // ---- Share cards (season / tournament): drawn on a canvas, shared as an image
   (function () {

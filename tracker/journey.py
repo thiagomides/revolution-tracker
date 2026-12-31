@@ -204,6 +204,17 @@ def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None
         for t in events:
             if t.get("age_group") and t["age_group"] not in formats:
                 formats.append(t["age_group"])
+        met: dict[str, dict] = {}
+        for t in events:
+            for m in _played(t):
+                o = met.setdefault(extras._key(m["opponent"]), {"name": m["opponent"], "count": 0, "events": []})
+                o["count"] += 1
+                where = f"{t['_start'].strftime('%b %Y')} · {t.get('name', '')}"
+                if where not in o["events"]:
+                    o["events"].append(where)
+        opp_list = sorted(met.values(), key=lambda o: (-o["count"], o["name"].lower()))
+        ev_list = [{"when": t["_start"].strftime("%b %-d, %Y"), "name": t.get("name", ""), "venue": t.get("venue") or "",
+                    "tier": t.get("division") or "", "id": t.get("_did")} for t in reversed(events)]
         current = key == str(this_season)
         totals = [(len(events), "tournaments"), (len(played), "matches"), (sum(_sets(m["result"]) for m in played), "sets played"),
                   (len(opps), "different opponents") if is_all else (sum(new_by_event[id(t)] for t in events), "new opponents"),
@@ -212,6 +223,7 @@ def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None
         title = f"Since {past[0]['_start'].year}" if is_all else f"{label} season" + (" so far" if current else "")
         return {"key": key, "label": label, "current": current, "formats": " · ".join(formats), "totals": totals,
                 "stamps": stamps, "radar": radar, "milestones": [m for m in ms if lo <= m["date"] <= hi],
+                "opponents": opp_list, "events": ev_list,
                 "provincials": [p for p in provincials if is_all or p["season"] == label],
                 "card": card(title, " · ".join(formats), [(v, l.replace(" visited", "").replace("different ", "")) for v, l in totals])}
 
