@@ -145,7 +145,7 @@ def history(events: list[dict]) -> dict[str, list[dict]]:
         for m in e.get("matches") or []:
             if m.get("opponent") and m.get("result") and not m["result"].lower().startswith("split 0"):
                 h.setdefault(_key(m["opponent"]), []).append(
-                    {"date": e["_start"], "result": m["result"], "event": e.get("name", "")})
+                    {"date": e["_start"], "result": m["result"], "event": e.get("name", ""), "ev": e})
     return h
 
 
@@ -154,8 +154,18 @@ def last_meeting(hist: dict, opponent: str, before: date) -> dict | None:
     if not prior:
         return None
     x = max(prior, key=lambda r: r["date"])
-    return {"label": x["date"].strftime("%b %-d"), "result": x["result"], "event": x["event"],
-            "count": len(prior)}
+    return {"label": x["date"].strftime("%b %-d" if (before - x["date"]).days < 240 else "%b %-d, %Y"),
+            "result": x["result"], "event": x["event"], "count": len(prior), "video": match_video(x.get("ev"), opponent)}
+
+
+def match_video(ev: dict | None, opponent: str) -> str | None:
+    """YouTube link for our recorded game against this opponent at that tournament, if there is one."""
+    k = _key(opponent)
+    for g in (ev or {}).get("games") or []:
+        gk = _key(g.get("opponent"))
+        if gk and k and (gk == k or gk in k or k in gk):
+            return g.get("url")
+    return None
 
 
 # ------------------------------------------------------------------ season timeline

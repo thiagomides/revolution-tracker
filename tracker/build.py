@@ -22,7 +22,7 @@ import yaml
 from icalendar import Alarm, Calendar, Event
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from tracker import aes, extras, notify, ova_events, rankings, timu, youtube
+from tracker import aes, extras, journey, notify, ova_events, rankings, timu, youtube
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -786,6 +786,15 @@ def main() -> int:
 
     live_count = add_live(ts, cfg, today)
     add_extras(ts, cfg, today)
+    try:
+        story = journey.build(ts, cfg, today, DATA)
+        for t in ts:
+            if t.get("live"):
+                t["live"]["est_end"] = journey.est_end(t)
+                t["live"]["duties"] = [m for m in t.get("matches") or [] if m.get("role") == "work"]
+    except Exception as ex:  # the story page is a bonus – never break the schedule
+        log.warning("journey skipped: %s", ex)
+        story = None
     if os.environ.get("LIVE_ONLY") == "1" and not live_count:
         log.info("Game-day run: no tournament today – nothing to publish.")
         if os.environ.get("GITHUB_OUTPUT"):
@@ -851,6 +860,7 @@ def main() -> int:
         ranking=rank_data if show_rank else None,
         ordinal=ordinal,
         updates=updates,
+        journey=story,
         festive=os.environ.get("FESTIVE") == "1" or (today.month == 12) or (today.month == 1 and today.day <= 6),
         archive=archive_events()[0],
         archive_src=archive_events()[1],

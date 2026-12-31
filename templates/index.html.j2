@@ -207,6 +207,7 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .55); }
 .upd-d { font-size: 13px; font-weight: 700; color: var(--accent-text); padding-top: 1px; }
 .upd-t { display: grid; gap: 2px; font-size: 14px; min-width: 0; }
 .upd-t span { color: var(--ink); white-space: pre-line; }
+.vb-cta { display: grid; gap: 10px; }
 .vb-panel { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .vb-panel b { display: block; font-size: 16px; }
 .vb-panel span { color: var(--muted); font-size: 14px; }
@@ -219,6 +220,54 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .55); }
 .arch-name { font-weight: 700; }
 .arch-n { font-size: 13px; color: var(--muted); }
 .arch[open] { padding-bottom: 14px; }
+.watch { display: inline-block; font-weight: 700; color: var(--accent-text); text-decoration: none; white-space: nowrap; }
+.jr h4 { font-family: var(--display); text-transform: var(--display-case); font-size: 20px; margin: 0 0 8px; }
+.jr section { display: grid; gap: 10px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tile { border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 8px; text-align: center; background: var(--bg); display: grid; gap: 2px; }
+.tile b { font-family: var(--display); font-size: 30px; line-height: 1; color: var(--accent-text); }
+.tile span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+.radar { width: 100%; max-width: 340px; justify-self: center; height: auto; }
+.radar .ring { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.radar .ring-t, .radar .compass { font: 600 9px var(--body); fill: var(--muted); text-anchor: middle; }
+.radar .ray { stroke: var(--accent-text); stroke-width: 1; opacity: .35; }
+.radar .ray.next { stroke-dasharray: 3 3; }
+.radar .home { fill: var(--ink); }
+.radar .home-t { font: 700 10px var(--body); fill: var(--ink); text-anchor: middle; }
+.radar .pin circle { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.radar .pin text { font: 700 10px var(--body); fill: var(--accent-ink); text-anchor: middle; }
+.radar .pin.next circle { fill: var(--surface); stroke: var(--accent-text); stroke-dasharray: 3 2; }
+.radar .pin.next text { fill: var(--accent-text); }
+.stamps { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.stamp { position: relative; display: grid; gap: 2px; padding: 12px 12px 12px 40px; border: 2px dashed var(--accent-text); border-radius: 14px; color: var(--ink); text-decoration: none; font-size: 13px; background: var(--bg); min-width: 0; }
+.stamp:nth-child(odd) { transform: rotate(-1.2deg); } .stamp:nth-child(even) { transform: rotate(1deg); }
+.stamp b { font-size: 14px; line-height: 1.2; }
+.stamp span { color: var(--muted); }
+.stamp-n { position: absolute; left: 10px; top: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--accent-ink) !important; font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+.stamp-d { font-weight: 700; color: var(--accent-text) !important; text-transform: uppercase; letter-spacing: .04em; font-size: 12px; }
+.stamp.next { border-color: var(--line); opacity: .8; } .stamp.next .stamp-n { background: none; border: 1px dashed var(--accent-text); color: var(--accent-text) !important; }
+.ms { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 2px solid var(--line); display: grid; gap: 14px; }
+.ms li { position: relative; display: grid; gap: 1px; font-size: 14px; }
+.ms li::before { content: ""; position: absolute; left: -22px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.ms li.future::before { background: var(--surface); border: 2px solid var(--accent-text); box-sizing: border-box; }
+.ms-d { font-size: 12px; font-weight: 700; color: var(--accent-text); text-transform: uppercase; letter-spacing: .05em; }
+.ms li span:last-child { color: var(--muted); }
+.seasons { display: grid; gap: 8px; }
+.season-row { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; display: grid; gap: 8px; background: var(--bg); }
+.season-row > div { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.season-row > div span { color: var(--muted); font-size: 13px; }
+.season-row p { margin: 0; font-size: 14px; color: var(--muted); }
+.season-row .btn { justify-self: start; }
+.cardimg { width: 100%; max-width: 360px; justify-self: center; border-radius: 10px; border: 1px solid var(--line); }
+dialog.big { border: 0; padding: max(18px, env(safe-area-inset-top)) 22px max(18px, env(safe-area-inset-bottom)); width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; background: #0E0E0F; color: #F4F4F4; overflow: auto; }
+dialog.big[open] { display: grid; align-content: start; gap: 22px; }
+dialog.big .x { position: fixed; right: 14px; top: max(10px, env(safe-area-inset-top)); color: #F4F4F4; background: #2B2B2E; }
+.big-top { font-size: 14px; color: #A6A6A6; display: flex; align-items: center; gap: 8px; padding-right: 48px; }
+.big-block { display: grid; gap: 4px; border-top: 1px solid #2B2B2E; padding-top: 16px; }
+.big-l { font: 700 14px var(--body); letter-spacing: .1em; text-transform: uppercase; color: #FF5468; }
+.big-xl { font: 800 clamp(44px, 13vw, 92px)/.95 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
+.big-m { font: 700 clamp(24px, 7vw, 44px)/1.1 var(--display); }
+.big-s { font-size: 14px; color: #A6A6A6; }
 .vb h4 { font-family: var(--display); text-transform: var(--display-case); font-size: 20px; margin: 0 0 8px; }
 .vb section { scroll-margin-top: 90px; }
 .vb-nav { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -277,6 +326,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
 {%- set ico_pin %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>{% endset %}
 {%- set ico_info %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>{% endset %}
 {%- set ico_play %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>{% endset %}
+{%- set ico_share %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>{% endset %}
 {%- set ico_link %}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>{% endset %}
 {%- macro map_card(t, autoload=false) %}
 {%- if t._mapq %}
@@ -389,6 +439,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
       <a class="btn" href="{{ t._ics }}">{{ ico_cal }}Apple / Outlook</a>
       {%- endif %}
       {%- if t._status == 'past' and t._map %}<a class="btn" href="{{ t._map }}" target="_blank" rel="noopener">{{ ico_pin }}Map</a>{% endif %}
+      {%- if t._status == 'past' and t._card %}<button type="button" class="btn" data-card="{{ t._card }}">{{ ico_share }}Share card</button>{% endif %}
       {%- for label, url in t.links.items() if url %}<a class="btn" href="{{ url }}" target="_blank" rel="noopener">{{ ico_link }}{{ {'ova': 'OVA event page', 'schedule': 'Schedule', 'results': 'Results', 'playoffs': 'Playoffs', 'pools': 'Pools', 'aes': 'Live scores (AES)'}.get(label, label | upper) }}</a>{% endfor %}
     </div>
   </div>
@@ -398,7 +449,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
   {%- if t.matches %}
   <table class="matches num">
     {%- for m in t.matches %}
-    <tr class="{{ 'work' if m.role == 'work' }}"><td>{{ m.time or ('—' if m.round == 'Pool play' else '') }}</td><td>{{ m.court }}</td><td>{% if m.round and m.round != 'Pool play' and m.opponent %}<span class="rnd">{{ m.round }}</span> {% endif %}{{ ('vs ' ~ m.opponent) if m.opponent else m.round }}{% if m._prev %}<span class="prev">Last met {{ m._prev.label }}: {{ m._prev.result }}{% if m._prev.count > 1 %} · {{ m._prev.count }} meetings{% endif %}</span>{% endif %}</td>{% if m.result %}<td class="res {{ 'w' if m.result.startswith('W') }}">{{ m.result }}</td>{% endif %}</tr>
+    <tr class="{{ 'work' if m.role == 'work' }}"><td>{{ m.time or ('—' if m.round == 'Pool play' else '') }}</td><td>{{ m.court }}</td><td>{% if m.round and m.round != 'Pool play' and m.opponent %}<span class="rnd">{{ m.round }}</span> {% endif %}{{ ('vs ' ~ m.opponent) if m.opponent else m.round }}{% if m._prev %}<span class="prev">Last met {{ m._prev.label }}: {{ m._prev.result }}{% if m._prev.count > 1 %} · {{ m._prev.count }} meetings{% endif %}{% if m._prev.video and not m.result %} <a class="watch" href="{{ m._prev.video }}" target="_blank" rel="noopener">▶ Watch that match</a>{% endif %}</span>{% endif %}</td>{% if m.result %}<td class="res {{ 'w' if m.result.startswith('W') }}">{{ m.result }}</td>{% endif %}</tr>
     {%- endfor %}
   </table>
   {%- endif %}
@@ -458,7 +509,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
         <div class="live-next">
           <div class="label">Next match</div>
           <div class="live-big">vs {{ n.live.next.opponent }}</div>
-          {%- if n.live.next._prev %}<div class="prev">Last met {{ n.live.next._prev.label }}: {{ n.live.next._prev.result }}</div>{% endif %}
+          {%- if n.live.next._prev %}<div class="prev">Last met {{ n.live.next._prev.label }}: {{ n.live.next._prev.result }}{% if n.live.next._prev.video %} <a class="watch" href="{{ n.live.next._prev.video }}" target="_blank" rel="noopener">▶ Watch that match</a>{% endif %}</div>{% endif %}
           <div class="meta">{% if n.live.next.time %}<span class="num">{{ n.live.next.time }}</span>{% endif %}{% if n.live.next.court and n.live.next.court not in (n.live.next.time or '') %}<span>{{ n.live.next.court }}</span>{% endif %}<span>{{ n.live.next.round }}</span></div>
         </div>
         {%- elif n.live.finished %}
@@ -498,6 +549,29 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
           </table>
         </div>
         {%- endif %}
+        <div class="small-btns"><button type="button" class="btn primary" data-open="bigscreen">⛶ Big screen: Now / Next</button></div>
+        <dialog class="big" id="bigscreen" aria-label="Now and next">
+          <button class="x" type="button" data-close aria-label="Close">&times;</button>
+          <div class="big-top"><span class="dot" aria-hidden="true"></span>{{ n.name }} · updated {{ n.live_checked }}</div>
+          {%- if n.live.next %}
+          <div class="big-block"><div class="big-l">Next</div><div class="big-xl">vs {{ n.live.next.opponent }}</div>
+            <div class="big-m">{% if n.live.next.court and n.live.next.court not in (n.live.next.time or '') %}{{ n.live.next.court }}{% endif %}{% if n.live.next.time %}{% if n.live.next.court and n.live.next.court not in n.live.next.time %} · {% endif %}{{ n.live.next.time }}{% endif %}{% if not n.live.next.court and not n.live.next.time %}{{ n.live.next.round }}{% endif %}</div></div>
+          {%- elif n.live.finished %}
+          <div class="big-block"><div class="big-l">Today</div><div class="big-xl">All done</div><div class="big-m">Great effort, team!</div></div>
+          {%- elif n.live.waiting_playoffs %}
+          <div class="big-block"><div class="big-l">Next</div><div class="big-xl">Playoffs</div><div class="big-m">Waiting for the bracket</div></div>
+          {%- endif %}
+          {%- if n.live.last %}
+          <div class="big-block"><div class="big-l">Last</div><div class="big-m"><b>{{ n.live.last.label }} {{ n.live.last.score }}</b> vs {{ n.live.last.opponent }}</div></div>
+          {%- endif %}
+          {%- if n.live.duties and not n.live.finished %}
+          <div class="big-block"><div class="big-l">Team duty: ref / score</div>{% for d in n.live.duties %}<div class="big-m">{{ d.court }}{% if d.time %} · {{ d.time }}{% endif %}</div>{% endfor %}<div class="big-s">The girls stay for this, even between their own matches.</div></div>
+          {%- endif %}
+          {%- if not n.live.finished %}
+          <div class="big-block"><div class="big-l">Day ends</div><div class="big-m">{% if n.live.est_end and not n.live.waiting_playoffs %}Around {{ n.live.est_end }}{% else %}Usually 3–6 pm{% endif %}</div><div class="big-s">Rough estimate. It depends on how far the team goes in playoffs.</div></div>
+          {%- endif %}
+          <div class="big-s">Screen stays on while this is open. Refreshes every 5 minutes.</div>
+        </dialog>
         <div class="small-btns">
           {%- if n.links.playoffs %}<a class="btn" href="{{ n.links.playoffs }}" target="_blank" rel="noopener">{{ ico_link }}Playoff bracket</a>{% endif %}
           {%- if n.links.results %}<a class="btn" href="{{ n.links.results }}" target="_blank" rel="noopener">{{ ico_link }}Live scores</a>{% endif %}
@@ -557,6 +631,12 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
   {%- endif %}
 
   <section class="vb-cta">
+    {%- if journey %}
+    <div class="panel vb-panel">
+      <div><b>Our journey since {{ journey.since }}</b><span>{{ journey.totals[0][0] }} tournaments, {{ journey.totals[4][0] }} gyms, and counting. Milestones, gym passport and season cards.</span></div>
+      <button type="button" class="btn primary" data-open="journey">{{ ico_pin }}Our journey</button>
+    </div>
+    {%- endif %}
     <div class="panel vb-panel">
       <div><b>New to club volleyball?</b><span>Scoring, ref signals, how the day runs, and how to keep score.</span></div>
       <button type="button" class="btn primary" data-open="vb101">🏐 Volleyball 101</button>
@@ -689,6 +769,76 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
     </div>
   </section>
   {%- endif %}
+{#- ===== Our journey: totals, gym passport, milestones, season cards ===== #}
+{%- if journey %}
+<dialog class="sheet" id="journey" aria-labelledby="journey-h">
+  <div class="sheet-head">
+    <div><div class="label">Since {{ journey.since }}</div><h3 id="journey-h">Our journey</h3></div>
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+  </div>
+  <div class="sheet-body jr">
+    <div class="tiles">
+      {%- for v, l in journey.totals if v %}<div class="tile"><b class="num">{{ v }}</b><span>{{ l }}</span></div>{% endfor %}
+    </div>
+    <div class="small-btns"><button type="button" class="btn" data-card="{{ journey.card }}">{{ ico_share }}Share this as a card</button></div>
+
+    <section><h4>Gym passport</h4>
+      <p class="lede">Every gym the team has played in. Distances are rough driving estimates from {{ journey.radar.home }}.</p>
+      {%- if journey.radar.pins %}
+      <svg class="radar" viewBox="0 0 320 320" role="img" aria-label="Where the gyms are, relative to {{ journey.radar.home }}">
+        {%- for r in journey.radar.rings %}<circle cx="160" cy="160" r="{{ r.r }}" class="ring"/><text x="160" y="{{ 160 - r.r - 3 }}" class="ring-t">{{ r.km }} km</text>{% endfor %}
+        <text x="160" y="16" class="compass">N</text>
+        {%- for v in journey.radar.pins %}<line x1="160" y1="160" x2="{{ v.x }}" y2="{{ v.y }}" class="ray{{ ' next' if v.upcoming }}"/>{% endfor %}
+        <circle cx="160" cy="160" r="5" class="home"/><text x="160" y="178" class="home-t">{{ journey.radar.home }}</text>
+        {%- for v in journey.radar.pins %}<g class="pin{{ ' next' if v.upcoming }}"><circle cx="{{ v.x }}" cy="{{ v.y }}" r="10"/><text x="{{ v.x }}" y="{{ v.y + 4 }}">{{ v.n }}</text></g>{% endfor %}
+      </svg>
+      {%- endif %}
+      <div class="stamps">
+        {%- for v in journey.stamps %}
+        <a class="stamp{{ ' next' if v.upcoming }}" {% if v.map %}href="{{ v.map }}" target="_blank" rel="noopener"{% endif %}>
+          <span class="stamp-n num">{{ v.n }}</span>
+          <b>{{ v.name }}</b>
+          <span>{{ v.city }}{% if v.km %} · {{ v.km }} km{% endif %}</span>
+          <span class="stamp-d">{{ v.first_label }}{% if v.visits > 1 %} · {{ v.visits }} visits{% endif %}</span>
+        </a>
+        {%- endfor %}
+      </div>
+    </section>
+
+    <section><h4>Milestones</h4>
+      <ol class="ms">
+        {%- for m in journey.milestones %}
+        <li class="{{ 'future' if m.future }}"><span class="ms-d num">{{ m.when }}</span><b>{{ m.title }}</b><span>{{ m.text }}</span></li>
+        {%- endfor %}
+      </ol>
+    </section>
+
+    <section><h4>Season by season</h4>
+      <div class="seasons">
+        {%- for s in journey.seasons %}
+        <div class="season-row">
+          <div><b>{{ s.label }}{% if s.current %} · so far{% endif %}</b><span>{{ s.formats }}</span></div>
+          <p class="num">{{ s.tournaments }} tournaments · {{ s.matches }} matches · {{ s.sets }} sets · {{ s.new_opponents }} new opponents · {{ s.gyms }} gyms{% if s.km %} · {{ s.km }} km{% endif %}</p>
+          <button type="button" class="btn" data-card="{{ s.card }}">{{ ico_share }}Season card</button>
+        </div>
+        {%- endfor %}
+      </div>
+    </section>
+  </div>
+</dialog>
+{%- endif %}
+
+<dialog class="sheet" id="cardsheet" aria-label="Share card">
+  <div class="sheet-head">
+    <div><div class="label">Share</div><h3>Team card</h3></div>
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+  </div>
+  <div class="sheet-body">
+    <img id="cardimg" alt="Team card preview" class="cardimg">
+    <div class="btns"><button type="button" class="btn primary" id="cardshare">{{ ico_share }}Share</button><a class="btn" id="cardsave" download="revolution-force.png">Save image</a></div>
+  </div>
+</dialog>
+
 {#- ===== Volleyball 101 for parents (static content) ===== #}
 {%- macro sig(title, desc, body) %}
 <figure class="sig"><svg viewBox="0 0 64 72" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="12" r="7"/><path d="M32 19v26M32 45l-9 22M32 45l9 22"/>{{ body | safe }}</svg><figcaption><b>{{ title }}</b><span>{{ desc }}</span></figcaption></figure>
@@ -780,6 +930,64 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
 <script>
 (function () {
   var root = document.documentElement;
+  // ---- Share cards (season / tournament): drawn on a canvas, shared as an image
+  (function () {
+    var sheet = document.getElementById("cardsheet"), img = document.getElementById("cardimg"), cv = null, title = "";
+    if (!sheet) return;
+    function wrap(ctx, text, max) {
+      var words = text.split(" "), lines = [], line = "";
+      words.forEach(function (w) { var t = line ? line + " " + w : w; if (ctx.measureText(t).width > max && line) { lines.push(line); line = w; } else line = t; });
+      if (line) lines.push(line); return lines;
+    }
+    function draw(d) {
+      var c = document.createElement("canvas"), W = 1080, H = 1350, x = c.getContext("2d"), F = '"Barlow Condensed", "Arial Narrow", sans-serif';
+      c.width = W; c.height = H;
+      x.fillStyle = "#0E0E0F"; x.fillRect(0, 0, W, H);
+      x.fillStyle = "#C8102E"; x.fillRect(0, 0, W, 170);
+      x.fillStyle = "#FFFFFF"; x.font = "700 58px " + F; x.textBaseline = "middle"; x.fillText("MARKHAM REVOLUTION FORCE", 70, 88);
+      x.textBaseline = "alphabetic"; x.font = "800 104px " + F;
+      var y = 330; wrap(x, d.title.toUpperCase(), W - 140).slice(0, 3).forEach(function (l) { x.fillText(l, 70, y); y += 106; });
+      x.fillStyle = "#A6A6A6"; x.font = "600 40px " + F; wrap(x, d.sub || "", W - 140).slice(0, 2).forEach(function (l) { x.fillText(l, 70, y - 30); y += 48; });
+      var top = Math.max(y + 30, 560), rows = Math.ceil(d.stats.length / 2), rh = Math.min(230, (H - 150 - top) / Math.max(rows, 1));
+      d.stats.forEach(function (s, i) {
+        var cx = 70 + (i % 2) * 500, cy = top + Math.floor(i / 2) * rh;
+        x.fillStyle = "#FF5468"; x.font = "800 " + Math.round(rh * 0.6) + "px " + F; x.fillText(s[0], cx, cy + rh * 0.55);
+        x.fillStyle = "#F4F4F4"; x.font = "600 38px " + F; x.fillText(s[1].toUpperCase(), cx, cy + rh * 0.55 + 50);
+      });
+      x.fillStyle = "#C8102E"; x.fillRect(70, H - 118, 120, 8);
+      x.fillStyle = "#A6A6A6"; x.font = "600 32px " + F; x.fillText("{{ cfg.site.base_url | replace('https://', '') | trim('/') }}", 70, H - 60);
+      return c;
+    }
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-card]"); if (!b) return;
+      var d = JSON.parse(b.dataset.card); title = d.title;
+      var go = function () { cv = draw(d); var u = cv.toDataURL("image/png"); img.src = u; document.getElementById("cardsave").href = u; if (!sheet.open) sheet.showModal(); };
+      (document.fonts && document.fonts.load ? document.fonts.load('800 104px "Barlow Condensed"').then(go, go) : go());
+    });
+    document.getElementById("cardshare").addEventListener("click", function () {
+      if (!cv) return;
+      cv.toBlob(function (blob) {
+        var f = new File([blob], "revolution-force.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: "Markham Revolution Force: " + title }).catch(function () {});
+        else document.getElementById("cardsave").click();
+      });
+    });
+    window.__drawCard = draw;
+  })();
+  // ---- Game-day big screen: keep the phone awake, refresh every 5 minutes, reopen after refresh
+  (function () {
+    var big = document.getElementById("bigscreen"), lock = null, timer = null;
+    if (!big) { try { sessionStorage.removeItem("rf-big"); } catch (e) {} return; }
+    function on() {
+      try { sessionStorage.setItem("rf-big", "1"); } catch (e) {}
+      if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (l) { lock = l; }, function () {});
+      timer = setInterval(function () { location.reload(); }, 300000);
+    }
+    function off() { try { sessionStorage.removeItem("rf-big"); } catch (e) {} if (lock) lock.release(); clearInterval(timer); }
+    big.addEventListener("close", off);
+    document.querySelector('[data-open="bigscreen"]').addEventListener("click", on);
+    try { if (sessionStorage.getItem("rf-big") === "1") { big.showModal(); on(); } } catch (e) {}
+  })();
   // Season at a glance: start the strip at the upcoming tournament (scroll left for past ones).
   (function () {
     var tl = document.querySelector(".tl"), nx = tl && tl.querySelector(".tl-next");

@@ -1,0 +1,231 @@
+"""The team's story: milestones, a "gym passport" of every venue, and shareable season cards.
+
+Everything here is celebratory and built from the schedule only – no rankings, placements,
+win/loss records or player stats.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import math
+import os
+import re
+from datetime import date
+from pathlib import Path
+
+from tracker import extras
+
+log = logging.getLogger("journey")
+ROAD = 1.3   # straight-line km -> rough driving km
+
+
+def season_of(d: date) -> int:
+    return d.year if d.month >= 9 else d.year - 1
+
+
+def season_label(y: int) -> str:
+    return f"{y}–{str(y + 1)[2:]}"
+
+
+def _km(a: tuple[float, float], b: tuple[float, float]) -> float:
+    la1, lo1, la2, lo2 = map(math.radians, (*a, *b))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(h))
+
+
+def _bearing(a: tuple[float, float], b: tuple[float, float]) -> float:
+    la1, lo1, la2, lo2 = map(math.radians, (*a, *b))
+    y = math.sin(lo2 - lo1) * math.cos(la2)
+    x = math.cos(la1) * math.sin(la2) - math.sin(la1) * math.cos(la2) * math.cos(lo2 - lo1)
+    return math.atan2(y, x)   # 0 = north, clockwise
+
+
+def _sets(result: str | None) -> int:
+    m = re.search(r"(\d+)\s*-\s*(\d+)", result or "")
+    return int(m.group(1)) + int(m.group(2)) if m else 0
+
+
+def _played(t: dict) -> list[dict]:
+    return [m for m in t.get("matches") or [] if m.get("role", "play") == "play" and m.get("opponent")
+            and m.get("result") and _sets(m["result"]) > 0]
+
+
+def locate(events: list[dict], data_dir: Path) -> dict[str, tuple[float, float]]:
+    """{city: (lat, lon)} for every venue city, using the shared geocode cache (filled online)."""
+    geo_p = data_dir / "geo_cache.json"
+    geo = json.loads(geo_p.read_text()) if geo_p.exists() else {}
+    cities = {extras.city_of(e.get("address")) for e in events} - {None}
+    missing = [c for c in cities if c not in geo]
+    if missing and os.environ.get("OFFLINE") != "1":
+        try:
+            import httpx
+            with httpx.Client(follow_redirects=True) as client:
+                for c in missing:
+                    extras.geocode(client, c, geo)
+            geo_p.write_text(json.dumps(geo, indent=2))
+        except Exception as ex:  # noqa: BLE001
+            log.warning("geocoding skipped: %s", ex)
+    return {c: tuple(geo[c]) for c in cities if geo.get(c)}
+
+
+def trip_stats(t: dict, seen_opps: set[str], km: float | None) -> dict:
+    played = _played(t)
+    opps = {extras._key(m["opponent"]) for m in played}
+    return {"matches": len(played), "sets": sum(_sets(m["result"]) for m in played),
+            "opponents": len(opps), "new_opponents": len(opps - seen_opps), "km": round(km) if km else None}
+
+
+def card(title: str, sub: str, stats: list[tuple]) -> str:
+    """JSON for the share-card canvas: only non-empty numbers."""
+    return json.dumps({"title": title, "sub": sub, "stats": [[str(v), l] for v, l in stats if v]}, ensure_ascii=False)
+
+
+def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None:
+    home_cfg = (cfg.get("journey") or {}).get("home") or {}
+    home = (float(home_cfg.get("lat", 43.8561)), float(home_cfg.get("lon", -79.3370)))
+    home_name = home_cfg.get("name", "Markham")
+    past = sorted([t for t in ts if t["_status"] == "past"], key=lambda t: t["_start"])
+    if not past:
+        return None
+    coords = locate(ts, data_dir)
+
+    def trip_km(t: dict) -> float | None:
+        ll = coords.get(extras.city_of(t.get("address")))
+        return _km(home, ll) * ROAD * 2 if ll else None
+
+    # ---- venues ("passport stamps"), in order of first visit
+    venues: dict[str, dict] = {}
+    for t in sorted(ts, key=lambda t: t["_start"]):
+        if not t.get("venue") or t["venue"] == "TBA":
+            continue
+        k = extras._key(t["venue"])
+        v = venues.setdefault(k, {"name": t["venue"], "city": extras.city_of(t.get("address")) or "",
+                                  "visits": 0, "first": None, "map": t.get("_map"), "upcoming": True})
+        if t["_status"] == "past":
+            v["visits"] += 1
+            v["first"] = v["first"] or t["_start"]
+            v["upcoming"] = False
+    stamps = [v for v in venues.values() if not v["upcoming"]]
+    nxt = next((v for v in venues.values() if v["upcoming"]), None)
+    shown = stamps + ([nxt] if nxt else [])
+    by_city: dict[str, int] = {}
+    far = max([_km(home, coords[v["city"]]) for v in shown if v["city"] in coords] or [60]) * 1.12
+    rings = [r for r in (25, 50, 100, 200, 400) if r < far] or [25]
+    R = 138
+    for i, v in enumerate(shown, 1):
+        v["n"] = i
+        v["first_label"] = v["first"].strftime("%b %Y") if v["first"] else "Next stop"
+        ll = coords.get(v["city"])
+        if not ll:
+            continue
+        j = by_city.get(v["city"], 0)
+        by_city[v["city"]] = j + 1
+        d, b = _km(home, ll), _bearing(home, ll) + j * 0.42
+        r = R * math.sqrt(d / far) + j * 6
+        v["km"] = round(d * ROAD)
+        v["x"], v["y"] = round(160 + r * math.sin(b), 1), round(160 - r * math.cos(b), 1)
+    radar = {"rings": [{"km": k, "r": round(R * math.sqrt(k / far), 1)} for k in rings], "home": home_name,
+             "pins": [v for v in shown if "x" in v]}
+
+    # ---- totals, seasons, per-tournament cards
+    seen: set[str] = set()
+    seasons: dict[int, dict] = {}
+    total = {"tournaments": 0, "matches": 0, "sets": 0, "km": 0.0}
+    for t in past:
+        km = trip_km(t)
+        st = trip_stats(t, seen, km)
+        y = season_of(t["_start"])
+        s = seasons.setdefault(y, {"label": season_label(y), "tournaments": 0, "matches": 0, "sets": 0,
+                                   "new_opponents": 0, "km": 0.0, "gyms": set(), "formats": []})
+        s["tournaments"] += 1
+        total["tournaments"] += 1
+        for k in ("matches", "sets"):
+            s[k] += st[k]
+            total[k] += st[k]
+        s["new_opponents"] += st["new_opponents"]
+        s["km"] += km or 0
+        total["km"] += km or 0
+        s["gyms"].add(extras._key(t.get("venue") or ""))
+        if t.get("age_group") and t["age_group"] not in s["formats"]:
+            s["formats"].append(t["age_group"])
+        seen |= {extras._key(m["opponent"]) for m in _played(t)}
+        if st["matches"]:
+            t["_card"] = card(t.get("name", ""), f"{t['_date_label']} · {t.get('venue') or ''}",
+                              [(st["matches"], "matches"), (st["sets"], "sets played"),
+                               (st["new_opponents"], "new opponents"), (st["km"], "km round trip")])
+    season_list = []
+    for y in sorted(seasons, reverse=True):
+        s = seasons[y]
+        s["gyms"] = len(s["gyms"] - {""})
+        s["km"] = round(s["km"])
+        s["formats"] = " · ".join(s["formats"])
+        s["current"] = y == season_of(today)
+        s["card"] = card(f"{s['label']} season" + (" so far" if s["current"] else ""), s["formats"],
+                         [(s["tournaments"], "tournaments"), (s["matches"], "matches"), (s["sets"], "sets played"),
+                          (s["new_opponents"], "new opponents"), (s["gyms"], "gyms"), (s["km"], "km on the road")])
+        season_list.append(s)
+
+    # ---- milestones
+    ms: list[dict] = []
+
+    def add(t: dict, title: str, text: str = "") -> None:
+        ms.append({"date": t["_start"], "when": t["_start"].strftime("%b %-d, %Y"), "title": title,
+                   "text": text or f"{t.get('name', '')} · {t.get('venue') or ''}", "id": t.get("_did")})
+
+    first_fmt: set[str] = set()
+    d1 = False
+    names = {"4v4": "4v4", "6v6": "6v6", "15U": "15U"}
+    for i, t in enumerate(past, 1):
+        ag = t.get("age_group") or ""
+        oc = "ontario championship" in (t.get("name") or "").lower()
+        exhibition = "exhibition" in ((t.get("division") or "") + (t.get("name") or "")).lower()
+        if i == 1:
+            add(t, "Where it started", f"First OVA tournament: {t.get('name', '')} at {t.get('venue') or ''}")
+            first_fmt.add(ag)
+        elif oc:
+            add(t, "Ontario Championships", f"{t.get('name', '')} · {t.get('venue') or ''}")
+        elif ag and ag not in first_fmt and not exhibition:
+            add(t, f"First {names.get(ag, ag)} tournament")
+        if ag and not exhibition:
+            first_fmt.add(ag)
+        if not d1 and " D1 " in f" {t.get('name', '')} " and not oc:
+            d1 = True
+            if ms[-1]["date"] != t["_start"]:
+                add(t, "Playing in Division 1")
+            else:
+                ms[-1]["title"] += " · Division 1"
+        if i in (10, 25, 50):
+            add(t, f"{i}th tournament")
+    far_t = max((t for t in past if trip_km(t)), key=trip_km, default=None)
+    if far_t and trip_km(far_t) > 120:
+        add(far_t, "Longest road trip so far", f"{extras.city_of(far_t.get('address'))} · about {round(trip_km(far_t))} km there and back")
+    ms.sort(key=lambda m: m["date"])
+    upcoming = sorted([t for t in ts if t["_status"] != "past"], key=lambda t: t["_start"])
+    oc_next = next((t for t in upcoming if "ontario championship" in (t.get("name") or "").lower()), None)
+    if oc_next:
+        ms.append({"date": oc_next["_start"], "when": oc_next["_start"].strftime("%b %-d, %Y"), "title": "Next big one",
+                   "text": f"{oc_next['name']} · {oc_next.get('venue') or ''}", "id": oc_next.get("_did"), "future": True})
+
+    return {"since": past[0]["_start"].year, "seasons": season_list, "milestones": ms, "stamps": shown, "radar": radar,
+            "totals": [(total["tournaments"], "tournaments"), (total["matches"], "matches"), (total["sets"], "sets played"),
+                       (len(seen), "different opponents"), (len(stamps), "gyms visited"),
+                       (f"{round(total['km']):,}" if total["km"] else None, "km on the road")],
+            "card": card(f"Since {past[0]['_start'].year}", f"{len(season_list)} seasons",
+                         [(total["tournaments"], "tournaments"), (total["matches"], "matches"), (total["sets"], "sets played"),
+                          (len(seen), "opponents"), (len(stamps), "gyms"), (round(total["km"]), "km on the road")])}
+
+
+def est_end(t: dict) -> str | None:
+    """Rough finish time on game day from the latest known start (pool grid or playoff box)."""
+    times = [m.get("time") for m in t.get("matches") or []] + [b.get("when") for b in (t.get("live") or {}).get("bracket") or []]
+    mins = []
+    for s in times:
+        m = re.search(r"(\d{1,2}):(\d{2})\s*(am|pm)?", str(s or ""), re.I)
+        if m:
+            h = int(m.group(1)) % 12 + 12 if (m.group(3) or "").lower() == "pm" else int(m.group(1))
+            mins.append(h * 60 + int(m.group(2)))
+    if not mins:
+        return None
+    end = max(mins) + 75
+    end = round(end / 15) * 15
+    return f"{(end // 60 - 1) % 12 + 1}:{end % 60:02d} {'pm' if end >= 720 else 'am'}"
