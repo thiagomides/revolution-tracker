@@ -1167,6 +1167,8 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
   // Tournament pop-ups: tap a card (or its Details button) to open, tap outside / × / Esc to close
   function openSheet(id) {
     var d = document.getElementById(id);
+    // A pop-up that sits inside a hidden season list can't be shown, so lift it to the page first.
+    if (d && d.closest("[hidden]")) document.body.appendChild(d);
     if (d && d.showModal && !d.open) { d.showModal(); loadMap(d.querySelector(".map-frame")); }
   }
   document.querySelectorAll("[data-open]").forEach(function (el) {
