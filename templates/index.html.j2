@@ -162,6 +162,9 @@ details summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var
 .open { all: unset; cursor: pointer; font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit; }
 .open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 dialog.sheet { width: min(600px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--line); border-radius: calc(var(--radius) + 4px); background: var(--surface); color: var(--ink); overflow: auto; }
+/* While a pop-up is open the page behind must not scroll (iPhone passed swipes through) */
+dialog { overscroll-behavior: contain; }
+html.modal-open, html.modal-open body { overflow: hidden; }
 dialog.sheet::backdrop { background: rgb(0 0 0 / .55); }
 .sheet-head { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 18px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .sheet-head h3 { font-size: 24px; margin: 4px 0 8px; }
@@ -1001,6 +1004,14 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
 <script>
 (function () {
   var root = document.documentElement;
+  // ---- Lock the page behind any open pop-up
+  (function () {
+    function sync() { root.classList.toggle("modal-open", !!document.querySelector("dialog[open]")); }
+    document.querySelectorAll("dialog").forEach(function (d) {
+      d.addEventListener("close", sync);
+      new MutationObserver(sync).observe(d, { attributes: true, attributeFilter: ["open"] });
+    });
+  })();
   // ---- Season pickers (journey and previous seasons)
   [["jview", "jviewPanel"], ["pseason", "pseasonPanel"]].forEach(function (k) {
     document.querySelectorAll("[data-" + k[0] + "]").forEach(function (b) {
@@ -1008,11 +1019,12 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
         var box = b.closest(".sheet-body, section");
         box.querySelectorAll("[data-" + k[0] + "]").forEach(function (x) { x.setAttribute("aria-selected", String(x === b)); });
         box.querySelectorAll("[data-" + k[0] + "-panel]").forEach(function (p) { p.hidden = p.dataset[k[1]] !== b.dataset[k[0]]; });
+        var sh = b.closest("dialog"); if (sh) sh.scrollTop = 0;
       });
     });
   });
   document.querySelectorAll("[data-jlist]").forEach(function (b) {
-    b.addEventListener("click", function () { var d = document.getElementById(b.dataset.jlist); if (d) { d.open = true; d.scrollIntoView({ behavior: "smooth", block: "start" }); } });
+    b.addEventListener("click", function () { var d = document.getElementById(b.dataset.jlist); if (d) { d.open = true; var sh = d.closest("dialog"); if (sh) sh.scrollTo({ top: d.getBoundingClientRect().top - sh.getBoundingClientRect().top + sh.scrollTop - 80, behavior: "smooth" }); } });
   });
   // ---- Share cards (season / tournament): drawn on a canvas, shared as an image
   (function () {
