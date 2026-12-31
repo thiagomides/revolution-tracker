@@ -43,6 +43,138 @@
       }
     ]
   },
+  "timu-2559": {
+    "name": "4v4 Girls Challenge Cup",
+    "division": "Trillium E",
+    "start": "2024-12-15",
+    "end": "2024-12-15",
+    "first_match": "09:00",
+    "venue": "Our Lady Queen Of The World Catholic Academy",
+    "address": "10475 Bayview Ave, Richmond Hill, Ontario, L4C 3P2",
+    "placement": null,
+    "matches": [
+      {
+        "time": "then",
+        "court": "Court 3",
+        "opponent": "Toronto Thunderbolts Smash Peter",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "then",
+        "court": "Court 3",
+        "opponent": "Georgetown Impact Crackle",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 3-0"
+      },
+      {
+        "time": "then",
+        "court": "Court 1",
+        "opponent": "Toronto Thunderbolts Flash - Shihua",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 2-1"
+      },
+      {
+        "time": "then",
+        "court": "Court 1",
+        "opponent": "E381 Blue",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 1-2"
+      }
+    ]
+  },
+  "timu-2743": {
+    "name": "4v4 Girls McGregor Cup",
+    "division": "Trillium B",
+    "start": "2025-01-25",
+    "end": "2025-01-25",
+    "first_match": "09:00",
+    "venue": "Holy Cross Catholic Academy",
+    "address": "7501 Martin Grove Rd, Woodbridge, ON L4L 1A5",
+    "placement": null,
+    "matches": [
+      {
+        "time": "then",
+        "court": "Court 1",
+        "opponent": "Norfolk Chaos Ignite",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 3-0"
+      },
+      {
+        "time": "then",
+        "court": "Court 1",
+        "opponent": "Caspian Blue",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 0-3"
+      },
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "Stratford Rush",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 3-0"
+      },
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "Caspian Yellow",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 0-3"
+      }
+    ]
+  },
+  "timu-2825": {
+    "name": "6v6 Girls McGregor Cup",
+    "division": "Trillium F",
+    "start": "2025-02-01",
+    "end": "2025-02-01",
+    "first_match": "09:00",
+    "venue": "St. Joan of Arc CHS",
+    "address": "1 St Joan of Arc Ave, Maple, ON L6A 1W9",
+    "placement": "6th/7th (Trillium F)",
+    "matches": [
+      {
+        "time": "09:00",
+        "court": "Court 3",
+        "opponent": "Thundercats Elite",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 0-2"
+      },
+      {
+        "time": "then",
+        "court": "Court 3",
+        "opponent": "PVC Surge",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 2-0"
+      },
+      {
+        "time": "",
+        "court": "Court 2",
+        "opponent": "Storm Surge",
+        "round": "1/4 Final",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "",
+        "court": "Court 3",
+        "opponent": "Hummingbird Harmony",
+        "round": "5th/7th",
+        "role": "play",
+        "result": "L 0-2"
+      }
+    ]
+  },
   "timu-3319": {
     "name": "TLS Girls Provincial Cup",
     "division": "Trillium I",

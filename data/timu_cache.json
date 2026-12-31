@@ -1346,5 +1346,210 @@
       "Absolutely no ball handling in the hallways.",
       "No climbing or sitting on the pushed in stands"
     ]
+  },
+  "2559": {
+    "id": "timu-2559",
+    "name": "4v4 Girls Challenge Cup",
+    "age_group": "4v4",
+    "division": "Trillium E",
+    "start": "2024-12-15",
+    "end": "2024-12-15",
+    "first_match": "09:00",
+    "venue": "Our Lady Queen Of The World Catholic Academy",
+    "address": "10475 Bayview Ave, Richmond Hill, Ontario, L4C 3P2",
+    "team_seed": "Markham Revolution Force",
+    "placement": null,
+    "matches": [
+      {
+        "time": "then",
+        "court": "Court 3",
+        "opponent": "Toronto Thunderbolts Smash Peter",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "then",
+        "court": "Court 3",
+        "opponent": "Georgetown Impact Crackle",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 3-0"
+      },
+      {
+        "time": "then",
+        "court": "Court 1",
+        "opponent": "Toronto Thunderbolts Flash - Shihua",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 2-1"
+      },
+      {
+        "time": "then",
+        "court": "Court 1",
+        "opponent": "E381 Blue",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 1-2"
+      }
+    ],
+    "links": {
+      "schedule": "https://timu.ca/scoreboards/schedule.php?tid=2559",
+      "results": "https://timu.ca/scoreboards/results.php?tid=2559"
+    },
+    "source": "timu",
+    "venue_notes": [
+      "Doors open at 8am",
+      "There is a cafeteria/eating space provided for teams",
+      "There is a water fountain or water bottle refill station at the venue",
+      "Potlucks are allowed",
+      "There are changerooms available",
+      "There is no WIFI available",
+      "There is spectator seating available",
+      "Spectators can bring their own gym friendly chairs if they like",
+      "Entrance can be found by the side doors of the school",
+      "General OVA Venue Rules:",
+      "No plugin appliances allowed",
+      "Respect restricted access areas",
+      "No volleyballs outside of the gym",
+      "Please clean up your bench area after each match",
+      "No food or drink other then water in the gym",
+      "Specific venue rules/additional notes:",
+      "No athletes are to go on the stage or the area behind the stage."
+    ]
+  },
+  "2743": {
+    "id": "timu-2743",
+    "name": "4v4 Girls McGregor Cup",
+    "age_group": "4v4",
+    "division": "Trillium B",
+    "start": "2025-01-25",
+    "end": "2025-01-25",
+    "first_match": "09:00",
+    "venue": "Holy Cross Catholic Academy",
+    "address": "7501 Martin Grove Rd, Woodbridge, ON L4L 1A5",
+    "team_seed": "Markham Revolution Force",
+    "placement": null,
+    "matches": [
+      {
+        "time": "then",
+        "court": "Court 1",
+        "opponent": "Norfolk Chaos Ignite",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 3-0"
+      },
+      {
+        "time": "then",
+        "court": "Court 1",
+        "opponent": "Caspian Blue",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 0-3"
+      },
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "Stratford Rush",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 3-0"
+      },
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "Caspian Yellow",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 0-3"
+      }
+    ],
+    "links": {
+      "schedule": "https://timu.ca/scoreboards/schedule.php?tid=2743",
+      "results": "https://timu.ca/scoreboards/results.php?tid=2743"
+    },
+    "source": "timu",
+    "venue_notes": [
+      "Doors open at 8:30 amfing",
+      "There is an eating space provided for teams",
+      "NO POTLUCKS / personal lunches onlyia",
+      "No food or drink in gym",
+      "No Pom Poms allowed",
+      "No outdoor shoes in gym, this applies to players, coaches, and parents.",
+      "Bring your own gym friendly chair",
+      "Chairs not to be removed from the cafeteria",
+      "No ball playing outside of the gyms",
+      "RESPECT ALL OUT OF BOUNDS AREAS",
+      "Can\u2019t use the main entrance of the school",
+      "Limited Spectator seating is available",
+      "No Wifi available"
+    ]
+  },
+  "2825": {
+    "id": "timu-2825",
+    "name": "6v6 Girls McGregor Cup",
+    "age_group": "6v6",
+    "division": "Trillium F",
+    "start": "2025-02-01",
+    "end": "2025-02-01",
+    "first_match": "09:00",
+    "venue": "St. Joan of Arc CHS",
+    "address": "1 St Joan of Arc Ave, Maple, ON L6A 1W9",
+    "team_seed": "Markham Revolution Force",
+    "placement": "6th/7th (Trillium F)",
+    "matches": [
+      {
+        "time": "09:00",
+        "court": "Court 3",
+        "opponent": "Thundercats Elite",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 0-2"
+      },
+      {
+        "time": "then",
+        "court": "Court 3",
+        "opponent": "PVC Surge",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 2-0"
+      },
+      {
+        "time": "",
+        "court": "Court 2",
+        "opponent": "Storm Surge",
+        "round": "1/4 Final",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "",
+        "court": "Court 3",
+        "opponent": "Hummingbird Harmony",
+        "round": "5th/7th",
+        "role": "play",
+        "result": "L 0-2"
+      }
+    ],
+    "links": {
+      "schedule": "https://timu.ca/scoreboards/schedule.php?tid=2825",
+      "results": "https://timu.ca/scoreboards/results.php?tid=2825"
+    },
+    "source": "timu",
+    "venue_notes": [
+      "Doors open at 8:30 am",
+      "There is an eating space provided for teams",
+      "NO POTLUCKS / personal lunches only",
+      "No food or drink in gym",
+      "No Pom Poms allowed",
+      "No outdoor shoes in gym, this applies to players, coaches, and parents.",
+      "Bring your own gym friendly chair",
+      "Chairs not to be removed from the cafeteria",
+      "No ball playing outside of the gyms",
+      "RESPECT ALL OUT OF BOUNDS AREAS",
+      "Can\u2019t use the main entrance of the school",
+      "Limited Spectator seating is available",
+      "No Wifi available"
+    ]
   }
 }

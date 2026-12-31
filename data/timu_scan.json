@@ -3,13 +3,31 @@
   2150,
   3330
  ],
- "next": 2500,
+ "next": 2850,
  "found": [
   {
    "tid": 2365,
    "date": "2024-11-16",
    "name": "4v4 Girls Provincial Cup",
    "tier": "Trillium E"
+  },
+  {
+   "tid": 2559,
+   "date": "2024-12-15",
+   "name": "4v4 Girls Challenge Cup",
+   "tier": "Trillium E"
+  },
+  {
+   "tid": 2743,
+   "date": "2025-01-25",
+   "name": "4v4 Girls McGregor Cup",
+   "tier": "Trillium B"
+  },
+  {
+   "tid": 2825,
+   "date": "2025-02-01",
+   "name": "6v6 Girls McGregor Cup",
+   "tier": "Trillium F"
   }
  ]
 }
