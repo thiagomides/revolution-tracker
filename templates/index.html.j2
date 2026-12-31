@@ -220,6 +220,16 @@ dialog.sheet::backdrop { background: rgb(0 0 0 / .55); }
 .arch-name { font-weight: 700; }
 .arch-n { font-size: 13px; color: var(--muted); }
 .arch[open] { padding-bottom: 14px; }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { font: 600 14px var(--body); padding: 7px 14px; min-height: 36px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.seg button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.jview { display: grid; gap: 16px; } .jview[hidden], .list[hidden] { display: none; }
+.prev-season .seg { margin-bottom: 12px; }
+.prov { display: grid; gap: 8px; }
+.prov-row { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--bg); width: 100%; }
+.prov-row.future { border-left-style: dashed; }
+.prov-y { font: 800 26px/1 var(--display); color: var(--accent-text); }
+.prov-t { display: grid; gap: 1px; font-size: 13px; min-width: 0; } .prov-t b { font-size: 16px; } .prov-t span { color: var(--muted); }
 .watch { display: inline-block; font-weight: 700; color: var(--accent-text); text-decoration: none; white-space: nowrap; }
 .jr h4 { font-family: var(--display); text-transform: var(--display-case); font-size: 20px; margin: 0 0 8px; }
 .jr section { display: grid; gap: 10px; }
@@ -633,7 +643,7 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
   <section class="vb-cta">
     {%- if journey %}
     <div class="panel vb-panel">
-      <div><b>Our journey since {{ journey.since }}</b><span>{{ journey.totals[0][0] }} tournaments, {{ journey.totals[4][0] }} gyms, and counting. Milestones, gym passport and season cards.</span></div>
+      <div><b>Our journey since {{ journey.since }}</b><span>{{ journey.views[0].totals[0][0] }} tournaments, {{ journey.views[0].totals[4][0] }} gyms, and counting. Browse it season by season.</span></div>
       <button type="button" class="btn primary" data-open="journey">{{ ico_pin }}Our journey</button>
     </div>
     {%- endif %}
@@ -734,8 +744,8 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
     </div>
   </section>
 
-  {%- for g in past_groups if g['items'] %}
-  <section class="results{{ ' prev-season' if g.previous }}">
+  {%- for g in past_groups if g['items'] and not g.previous %}
+  <section class="results">
     <h2>{{ g.title }}</h2>
     {%- if g.sub %}<p class="lede">{{ g.sub }}</p>{% endif %}
     <div class="list">
@@ -754,6 +764,31 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
     </div>
   </section>
   {%- endfor %}
+  {%- set prev = past_groups | selectattr('previous') | selectattr('items') | list %}
+  {%- if prev %}
+  <section class="results prev-season">
+    <h2>Previous seasons</h2>
+    <div class="seg" role="tablist" aria-label="Choose a season">
+      {%- for g in prev %}<button type="button" role="tab" data-pseason="{{ loop.index }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ g.season }}</button>{% endfor %}
+    </div>
+    {%- for g in prev %}
+    <div class="list" data-pseason-panel="{{ loop.index }}"{% if not loop.first %} hidden{% endif %}>
+      {%- for t in g['items'] %}
+      <article class="item tap" data-open="{{ t._did }}">
+        <div class="date num"><div class="m">{{ t._start.strftime('%b') }}</div><div class="d">{{ t._start.day }}</div><div class="y">{{ t._start.year }}</div></div>
+        <div class="item-main">
+          <h3><button type="button" class="open" data-open="{{ t._did }}">{{ t.name }}</button></h3>
+          <div class="meta"><span class="chip">{{ t.age_group }}</span><span>{{ t._date_label }}</span>{% if t.division %}<span class="chip">{{ t.division }}</span>{% endif %}<span>{{ t.venue }}</span></div>
+          {%- if t.placement and placement_mode == 'everywhere' %}<div class="place">{{ t.placement }}</div>{% endif %}
+          <div class="small-btns"><button type="button" class="btn" data-open="{{ t._did }}">{{ ico_info }}Matches &amp; details</button>{% if t.videos %}<button type="button" class="btn" data-open="{{ t._did }}">{{ ico_play }}Videos</button>{% endif %}{% if t.links.results %}<a class="btn" href="{{ t.links.results }}" target="_blank" rel="noopener">{{ ico_link }}Full results</a>{% endif %}</div>
+        </div>
+      </article>
+      {{ detail_dialog(t, t._did) }}
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+  </section>
+  {%- endif %}
 
   {%- if archive %}
   <section class="archive" aria-label="Last season videos">
@@ -777,53 +812,63 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
     <button class="x" type="button" data-close aria-label="Close">&times;</button>
   </div>
   <div class="sheet-body jr">
-    <div class="tiles">
-      {%- for v, l in journey.totals if v %}<div class="tile"><b class="num">{{ v }}</b><span>{{ l }}</span></div>{% endfor %}
+    <div class="seg" role="tablist" aria-label="Choose a season">
+      {%- for v in journey.views %}<button type="button" role="tab" data-jview="{{ v.key }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ v.label }}</button>{% endfor %}
     </div>
-    <div class="small-btns"><button type="button" class="btn" data-card="{{ journey.card }}">{{ ico_share }}Share this as a card</button></div>
-
-    <section><h4>Gym passport</h4>
-      <p class="lede">Every gym the team has played in. Distances are rough driving estimates from {{ journey.radar.home }}.</p>
-      {%- if journey.radar.pins %}
-      <svg class="radar" viewBox="0 0 320 320" role="img" aria-label="Where the gyms are, relative to {{ journey.radar.home }}">
-        {%- for r in journey.radar.rings %}<circle cx="160" cy="160" r="{{ r.r }}" class="ring"/><text x="160" y="{{ 160 - r.r - 3 }}" class="ring-t">{{ r.km }} km</text>{% endfor %}
-        <text x="160" y="16" class="compass">N</text>
-        {%- for v in journey.radar.pins %}<line x1="160" y1="160" x2="{{ v.x }}" y2="{{ v.y }}" class="ray{{ ' next' if v.upcoming }}"/>{% endfor %}
-        <circle cx="160" cy="160" r="5" class="home"/><text x="160" y="178" class="home-t">{{ journey.radar.home }}</text>
-        {%- for v in journey.radar.pins %}<g class="pin{{ ' next' if v.upcoming }}"><circle cx="{{ v.x }}" cy="{{ v.y }}" r="10"/><text x="{{ v.x }}" y="{{ v.y + 4 }}">{{ v.n }}</text></g>{% endfor %}
-      </svg>
-      {%- endif %}
-      <div class="stamps">
-        {%- for v in journey.stamps %}
-        <a class="stamp{{ ' next' if v.upcoming }}" {% if v.map %}href="{{ v.map }}" target="_blank" rel="noopener"{% endif %}>
-          <span class="stamp-n num">{{ v.n }}</span>
-          <b>{{ v.name }}</b>
-          <span>{{ v.city }}{% if v.km %} · {{ v.km }} km{% endif %}</span>
-          <span class="stamp-d">{{ v.first_label }}{% if v.visits > 1 %} · {{ v.visits }} visits{% endif %}</span>
-        </a>
-        {%- endfor %}
+    {%- for v in journey.views %}
+    <div class="jview" data-jview-panel="{{ v.key }}"{% if not loop.first %} hidden{% endif %}>
+      {%- if v.formats %}<p class="lede">{{ v.formats }}{% if v.current %} · season in progress{% endif %}</p>{% endif %}
+      <div class="tiles">
+        {%- for val, l in v.totals if val %}<div class="tile"><b class="num">{{ val }}</b><span>{{ l }}</span></div>{% endfor %}
       </div>
-    </section>
+      <div class="small-btns"><button type="button" class="btn" data-card="{{ v.card }}">{{ ico_share }}Share this as a card</button></div>
 
-    <section><h4>Milestones</h4>
-      <ol class="ms">
-        {%- for m in journey.milestones %}
-        <li class="{{ 'future' if m.future }}"><span class="ms-d num">{{ m.when }}</span><b>{{ m.title }}</b><span>{{ m.text }}</span></li>
-        {%- endfor %}
-      </ol>
-    </section>
-
-    <section><h4>Season by season</h4>
-      <div class="seasons">
-        {%- for s in journey.seasons %}
-        <div class="season-row">
-          <div><b>{{ s.label }}{% if s.current %} · so far{% endif %}</b><span>{{ s.formats }}</span></div>
-          <p class="num">{{ s.tournaments }} tournaments · {{ s.matches }} matches · {{ s.sets }} sets · {{ s.new_opponents }} new opponents · {{ s.gyms }} gyms{% if s.km %} · {{ s.km }} km{% endif %}</p>
-          <button type="button" class="btn" data-card="{{ s.card }}">{{ ico_share }}Season card</button>
+      {%- if v.provincials %}
+      <section><h4>Provincials</h4>
+        <div class="prov">
+          {%- for p in v.provincials %}
+          <button type="button" class="prov-row{{ ' future' if p.future }}" {% if p.id %}data-open="{{ p.id }}"{% endif %}>
+            <span class="prov-y num">{{ p.year }}</span>
+            <span class="prov-t"><b>{{ p.city or p.venue }}</b><span>{{ p.name }} · {{ p.venue }}</span><span>{{ p.when }}{% if p.future %} · coming up{% endif %}</span></span>
+          </button>
+          {%- endfor %}
         </div>
-        {%- endfor %}
-      </div>
-    </section>
+      </section>
+      {%- endif %}
+
+      <section><h4>Gym passport</h4>
+        <p class="lede">{{ 'Every gym the team has played in.' if loop.first else 'Gyms played in this season.' }} Distances are rough driving estimates from {{ v.radar.home }}.</p>
+        {%- if v.radar.pins %}
+        <svg class="radar" viewBox="0 0 320 320" role="img" aria-label="Where the gyms are, relative to {{ v.radar.home }}">
+          {%- for r in v.radar.rings %}<circle cx="160" cy="160" r="{{ r.r }}" class="ring"/><text x="160" y="{{ 160 - r.r - 3 }}" class="ring-t">{{ r.km }} km</text>{% endfor %}
+          {%- for q in v.radar.pins %}<line x1="160" y1="160" x2="{{ q.x }}" y2="{{ q.y }}" class="ray{{ ' next' if q.upcoming }}"/>{% endfor %}
+          <circle cx="160" cy="160" r="5" class="home"/><text x="160" y="178" class="home-t">{{ v.radar.home }}</text>
+          {%- for q in v.radar.pins %}<g class="pin{{ ' next' if q.upcoming }}"><circle cx="{{ q.x }}" cy="{{ q.y }}" r="10"/><text x="{{ q.x }}" y="{{ q.y + 4 }}">{{ q.n }}</text></g>{% endfor %}
+        </svg>
+        {%- endif %}
+        <div class="stamps">
+          {%- for q in v.stamps %}
+          <a class="stamp{{ ' next' if q.upcoming }}" {% if q.map %}href="{{ q.map }}" target="_blank" rel="noopener"{% endif %}>
+            <span class="stamp-n num">{{ q.n }}</span>
+            <b>{{ q.name }}</b>
+            <span>{{ q.city }}{% if q.km %} · {{ q.km }} km{% endif %}</span>
+            <span class="stamp-d">{{ q.first_label }}{% if q.visits > 1 %} · {{ q.visits }} visits{% endif %}</span>
+          </a>
+          {%- endfor %}
+        </div>
+      </section>
+
+      {%- if v.milestones %}
+      <section><h4>Milestones</h4>
+        <ol class="ms">
+          {%- for m in v.milestones %}
+          <li class="{{ 'future' if m.future }}"><span class="ms-d num">{{ m.when }}</span><b>{{ m.title }}</b><span>{{ m.text }}</span></li>
+          {%- endfor %}
+        </ol>
+      </section>
+      {%- endif %}
+    </div>
+    {%- endfor %}
   </div>
 </dialog>
 {%- endif %}
@@ -930,6 +975,16 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
 <script>
 (function () {
   var root = document.documentElement;
+  // ---- Season pickers (journey and previous seasons)
+  [["jview", "jviewPanel"], ["pseason", "pseasonPanel"]].forEach(function (k) {
+    document.querySelectorAll("[data-" + k[0] + "]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var box = b.closest(".sheet-body, section");
+        box.querySelectorAll("[data-" + k[0] + "]").forEach(function (x) { x.setAttribute("aria-selected", String(x === b)); });
+        box.querySelectorAll("[data-" + k[0] + "-panel]").forEach(function (p) { p.hidden = p.dataset[k[1]] !== b.dataset[k[0]]; });
+      });
+    });
+  });
   // ---- Share cards (season / tournament): drawn on a canvas, shared as an image
   (function () {
     var sheet = document.getElementById("cardsheet"), img = document.getElementById("cardimg"), cv = null, title = "";

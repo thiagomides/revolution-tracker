@@ -22,6 +22,21 @@ tournaments:
       waves if needed). Cafeteria on site; 4 courts; 2 min off the 401.
 
   # ---------------- Ontario Championships (OVA provincials) ----------------
+  # 2024-25: 4v4 Girls OCs, Event 5 at RIM Park (a 2-day event inside Apr 25-27).
+  - id: "2025-04-25-oc-4v4"
+    name: "4v4 Girls Ontario Championships"
+    age_group: "4v4"
+    division: "Ontario Championships"
+    start: "2025-04-25"
+    end: "2025-04-27"
+    venue: "RIM Park"
+    address: "2001 University Ave E, Waterloo, ON"
+    links:
+      ova: "https://www.ontariovolleyball.org/ontario-championships"
+    notes: >-
+      OVA Ontario Championships 2025, Event 5 (4v4 Girls) at RIM Park, Waterloo. The 4v4 Girls
+      played two days within Apr 25-27.
+
   # 2025-26: the team played the 6v6 Girls OCs (Event 2, Enercare Centre).
   - id: "2026-04-19-oc-6v6"
     name: "6v6 Girls Ontario Championships"

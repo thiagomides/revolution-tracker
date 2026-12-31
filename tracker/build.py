@@ -329,6 +329,10 @@ def collect_games(cfg: dict) -> dict:
     return out
 
 
+def season_label_short(y: int) -> str:
+    return f"{y}–{str(y + 1)[2:]}"
+
+
 def past_groups(ts: list[dict], cfg: dict) -> list[dict]:
     """Results grouped by season (Sep → Aug): this season first, then each earlier one."""
     start = str((cfg.get("timu") or {}).get("season_start", "1900-09-01"))
@@ -343,8 +347,7 @@ def past_groups(ts: list[dict], cfg: dict) -> list[dict]:
         if y >= y0:
             out.append({"title": "Results", "sub": label, "previous": False, "items": items})
         else:
-            out.append({"title": "Previous season" if y == y0 - 1 else label,
-                        "sub": label if y == y0 - 1 else "Where it started: 4v4 and 6v6", "previous": True, "items": items})
+            out.append({"title": label, "sub": "", "season": season_label_short(y), "previous": True, "items": items})
     return out
 
 

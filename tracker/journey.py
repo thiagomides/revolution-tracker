@@ -80,22 +80,10 @@ def card(title: str, sub: str, stats: list[tuple]) -> str:
     return json.dumps({"title": title, "sub": sub, "stats": [[str(v), l] for v, l in stats if v]}, ensure_ascii=False)
 
 
-def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None:
-    home_cfg = (cfg.get("journey") or {}).get("home") or {}
-    home = (float(home_cfg.get("lat", 43.8561)), float(home_cfg.get("lon", -79.3370)))
-    home_name = home_cfg.get("name", "Markham")
-    past = sorted([t for t in ts if t["_status"] == "past"], key=lambda t: t["_start"])
-    if not past:
-        return None
-    coords = locate(ts, data_dir)
-
-    def trip_km(t: dict) -> float | None:
-        ll = coords.get(extras.city_of(t.get("address")))
-        return _km(home, ll) * ROAD * 2 if ll else None
-
-    # ---- venues ("passport stamps"), in order of first visit
+def _passport(events: list[dict], coords: dict, home: tuple, home_name: str, with_next: bool) -> tuple[list, dict]:
+    """Stamps (one per gym, in order of first visit) and the distance chart for a set of events."""
     venues: dict[str, dict] = {}
-    for t in sorted(ts, key=lambda t: t["_start"]):
+    for t in sorted(events, key=lambda t: t["_start"]):
         if not t.get("venue") or t["venue"] == "TBA":
             continue
         k = extras._key(t["venue"])
@@ -106,7 +94,7 @@ def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None
             v["first"] = v["first"] or t["_start"]
             v["upcoming"] = False
     stamps = [v for v in venues.values() if not v["upcoming"]]
-    nxt = next((v for v in venues.values() if v["upcoming"]), None)
+    nxt = next((v for v in venues.values() if v["upcoming"]), None) if with_next else None
     shown = stamps + ([nxt] if nxt else [])
     by_city: dict[str, int] = {}
     far = max([_km(home, coords[v["city"]]) for v in shown if v["city"] in coords] or [60]) * 1.12
@@ -126,46 +114,41 @@ def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None
         v["x"], v["y"] = round(160 + r * math.sin(b), 1), round(160 - r * math.cos(b), 1)
     radar = {"rings": [{"km": k, "r": round(R * math.sqrt(k / far), 1)} for k in rings], "home": home_name,
              "pins": [v for v in shown if "x" in v]}
+    return shown, radar
 
-    # ---- totals, seasons, per-tournament cards
+
+def _is_oc(t: dict) -> bool:
+    return "ontario championship" in (t.get("name") or "").lower()
+
+
+def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None:
+    home_cfg = (cfg.get("journey") or {}).get("home") or {}
+    home = (float(home_cfg.get("lat", 43.8561)), float(home_cfg.get("lon", -79.3370)))
+    home_name = home_cfg.get("name", "Markham")
+    past = sorted([t for t in ts if t["_status"] == "past"], key=lambda t: t["_start"])
+    if not past:
+        return None
+    upcoming = sorted([t for t in ts if t["_status"] != "past"], key=lambda t: t["_start"])
+    coords = locate(ts, data_dir)
+    this_season = season_of(today)
+
+    def trip_km(t: dict) -> float | None:
+        ll = coords.get(extras.city_of(t.get("address")))
+        return _km(home, ll) * ROAD * 2 if ll else None
+
+    # ---- per-tournament cards + who was new
     seen: set[str] = set()
-    seasons: dict[int, dict] = {}
-    total = {"tournaments": 0, "matches": 0, "sets": 0, "km": 0.0}
+    new_by_event: dict[int, int] = {}
     for t in past:
-        km = trip_km(t)
-        st = trip_stats(t, seen, km)
-        y = season_of(t["_start"])
-        s = seasons.setdefault(y, {"label": season_label(y), "tournaments": 0, "matches": 0, "sets": 0,
-                                   "new_opponents": 0, "km": 0.0, "gyms": set(), "formats": []})
-        s["tournaments"] += 1
-        total["tournaments"] += 1
-        for k in ("matches", "sets"):
-            s[k] += st[k]
-            total[k] += st[k]
-        s["new_opponents"] += st["new_opponents"]
-        s["km"] += km or 0
-        total["km"] += km or 0
-        s["gyms"].add(extras._key(t.get("venue") or ""))
-        if t.get("age_group") and t["age_group"] not in s["formats"]:
-            s["formats"].append(t["age_group"])
+        st = trip_stats(t, seen, trip_km(t))
+        new_by_event[id(t)] = st["new_opponents"]
         seen |= {extras._key(m["opponent"]) for m in _played(t)}
         if st["matches"]:
             t["_card"] = card(t.get("name", ""), f"{t['_date_label']} · {t.get('venue') or ''}",
                               [(st["matches"], "matches"), (st["sets"], "sets played"),
                                (st["new_opponents"], "new opponents"), (st["km"], "km round trip")])
-    season_list = []
-    for y in sorted(seasons, reverse=True):
-        s = seasons[y]
-        s["gyms"] = len(s["gyms"] - {""})
-        s["km"] = round(s["km"])
-        s["formats"] = " · ".join(s["formats"])
-        s["current"] = y == season_of(today)
-        s["card"] = card(f"{s['label']} season" + (" so far" if s["current"] else ""), s["formats"],
-                         [(s["tournaments"], "tournaments"), (s["matches"], "matches"), (s["sets"], "sets played"),
-                          (s["new_opponents"], "new opponents"), (s["gyms"], "gyms"), (s["km"], "km on the road")])
-        season_list.append(s)
 
-    # ---- milestones
+    # ---- milestones (all time; each view shows the ones inside its dates)
     ms: list[dict] = []
 
     def add(t: dict, title: str, text: str = "") -> None:
@@ -174,19 +157,17 @@ def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None
 
     first_fmt: set[str] = set()
     d1 = False
-    names = {"4v4": "4v4", "6v6": "6v6", "15U": "15U"}
     for i, t in enumerate(past, 1):
         ag = t.get("age_group") or ""
-        oc = "ontario championship" in (t.get("name") or "").lower()
+        oc = _is_oc(t)
         exhibition = "exhibition" in ((t.get("division") or "") + (t.get("name") or "")).lower()
         if i == 1:
             add(t, "Where it started", f"First OVA tournament: {t.get('name', '')} at {t.get('venue') or ''}")
-            first_fmt.add(ag)
         elif oc:
-            add(t, "Ontario Championships", f"{t.get('name', '')} · {t.get('venue') or ''}")
+            add(t, "Provincials: Ontario Championships", f"{t.get('name', '')} · {t.get('venue') or ''}, {extras.city_of(t.get('address')) or ''}".rstrip(", "))
         elif ag and ag not in first_fmt and not exhibition:
-            add(t, f"First {names.get(ag, ag)} tournament")
-        if ag and not exhibition:
+            add(t, f"First {ag} tournament")
+        if ag and not exhibition and not oc:
             first_fmt.add(ag)
         if not d1 and " D1 " in f" {t.get('name', '')} " and not oc:
             d1 = True
@@ -200,19 +181,46 @@ def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None
     if far_t and trip_km(far_t) > 120:
         add(far_t, "Longest road trip so far", f"{extras.city_of(far_t.get('address'))} · about {round(trip_km(far_t))} km there and back")
     ms.sort(key=lambda m: m["date"])
-    upcoming = sorted([t for t in ts if t["_status"] != "past"], key=lambda t: t["_start"])
-    oc_next = next((t for t in upcoming if "ontario championship" in (t.get("name") or "").lower()), None)
+    oc_next = next((t for t in upcoming if _is_oc(t)), None)
     if oc_next:
-        ms.append({"date": oc_next["_start"], "when": oc_next["_start"].strftime("%b %-d, %Y"), "title": "Next big one",
-                   "text": f"{oc_next['name']} · {oc_next.get('venue') or ''}", "id": oc_next.get("_did"), "future": True})
+        ms.append({"date": oc_next["_start"], "when": oc_next["_start"].strftime("%b %-d, %Y"), "title": "Next provincials",
+                   "text": f"{oc_next['name']} · {oc_next.get('venue') or ''}, {extras.city_of(oc_next.get('address')) or ''}".rstrip(", "),
+                   "id": oc_next.get("_did"), "future": True})
 
-    return {"since": past[0]["_start"].year, "seasons": season_list, "milestones": ms, "stamps": shown, "radar": radar,
-            "totals": [(total["tournaments"], "tournaments"), (total["matches"], "matches"), (total["sets"], "sets played"),
-                       (len(seen), "different opponents"), (len(stamps), "gyms visited"),
-                       (f"{round(total['km']):,}" if total["km"] else None, "km on the road")],
-            "card": card(f"Since {past[0]['_start'].year}", f"{len(season_list)} seasons",
-                         [(total["tournaments"], "tournaments"), (total["matches"], "matches"), (total["sets"], "sets played"),
-                          (len(seen), "opponents"), (len(stamps), "gyms"), (round(total["km"]), "km on the road")])}
+    # ---- provincials, one line per season
+    provincials = [{"season": season_label(season_of(t["_start"])), "year": t["_start"].year, "name": t.get("name", ""),
+                    "venue": t.get("venue") or "", "city": extras.city_of(t.get("address")) or "",
+                    "when": t["_date_label"], "id": t.get("_did"), "future": t["_status"] != "past"}
+                   for t in sorted(ts, key=lambda t: t["_start"]) if _is_oc(t)]
+
+    # ---- views: all time + one per season
+    def view(key: str, label: str, events: list[dict], extra: list[dict], is_all: bool) -> dict:
+        played = [m for t in events for m in _played(t)]
+        opps = {extras._key(m["opponent"]) for m in played}
+        km = sum(trip_km(t) or 0 for t in events)
+        stamps, radar = _passport(events + extra, coords, home, home_name, bool(extra))
+        gyms = len([v for v in stamps if not v["upcoming"]])
+        formats = []
+        for t in events:
+            if t.get("age_group") and t["age_group"] not in formats:
+                formats.append(t["age_group"])
+        current = key == str(this_season)
+        totals = [(len(events), "tournaments"), (len(played), "matches"), (sum(_sets(m["result"]) for m in played), "sets played"),
+                  (len(opps), "different opponents") if is_all else (sum(new_by_event[id(t)] for t in events), "new opponents"),
+                  (gyms, "gyms visited"), (f"{round(km):,}" if km else None, "km on the road")]
+        lo, hi = (date.min, date.max) if is_all else (date(int(key), 9, 1), date(int(key) + 1, 8, 31))
+        title = f"Since {past[0]['_start'].year}" if is_all else f"{label} season" + (" so far" if current else "")
+        return {"key": key, "label": label, "current": current, "formats": " · ".join(formats), "totals": totals,
+                "stamps": stamps, "radar": radar, "milestones": [m for m in ms if lo <= m["date"] <= hi],
+                "provincials": [p for p in provincials if is_all or p["season"] == label],
+                "card": card(title, " · ".join(formats), [(v, l.replace(" visited", "").replace("different ", "")) for v, l in totals])}
+
+    years = sorted({season_of(t["_start"]) for t in past}, reverse=True)
+    views = [view("all", "All time", past, upcoming, True)]
+    for y in years:
+        views.append(view(str(y), season_label(y), [t for t in past if season_of(t["_start"]) == y],
+                          [t for t in upcoming if season_of(t["_start"]) == y] if y == this_season else [], False))
+    return {"since": past[0]["_start"].year, "views": views, "provincials": provincials}
 
 
 def est_end(t: dict) -> str | None:
