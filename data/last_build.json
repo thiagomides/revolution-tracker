@@ -263,6 +263,17 @@
       }
     ]
   },
+  "2025-04-25-oc-4v4": {
+    "name": "4v4 Girls Ontario Championships",
+    "division": "Ontario Championships",
+    "start": "2025-04-25",
+    "end": "2025-04-27",
+    "first_match": null,
+    "venue": "RIM Park",
+    "address": "2001 University Ave E, Waterloo, ON",
+    "placement": null,
+    "matches": []
+  },
   "timu-3319": {
     "name": "TLS Girls Provincial Cup",
     "division": "Trillium I",
