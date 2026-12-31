@@ -1551,5 +1551,144 @@
       "Limited Spectator seating is available",
       "No Wifi available"
     ]
+  },
+  "3071": {
+    "id": "timu-3071",
+    "name": "6v6 Girls Bugarski Cup",
+    "age_group": "6v6",
+    "division": "Trillium F",
+    "start": "2025-03-01",
+    "end": "2025-03-01",
+    "first_match": "09:00",
+    "venue": "Richmond Hill HS",
+    "address": "201 Yorkland St, Richmond Hill, ON L4S 1A2",
+    "team_seed": "Markham Revolution Force",
+    "placement": "6th/7th (Trillium F)",
+    "matches": [
+      {
+        "time": "09:00",
+        "court": "Court 2",
+        "opponent": "Milton Edge Strikers",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "Titans Rogue",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 2-1"
+      },
+      {
+        "time": "",
+        "court": "Court 2",
+        "opponent": "Storm Whirlwind",
+        "round": "1/4 Final",
+        "role": "play",
+        "result": "L 0-2"
+      },
+      {
+        "time": "",
+        "court": "Court 3",
+        "opponent": "Titans Rogue",
+        "round": "5th/7th",
+        "role": "play",
+        "result": "L 0-2"
+      }
+    ],
+    "links": {
+      "schedule": "https://timu.ca/scoreboards/schedule.php?tid=3071",
+      "results": "https://timu.ca/scoreboards/results.php?tid=3071"
+    },
+    "source": "timu",
+    "venue_notes": [
+      "Doors open at 8:00am",
+      "There is a cafeteria/eating space provided for teams",
+      "There is a water fountain or water bottle refill station at the venue",
+      "Potlucks are allowed",
+      "There are changing rooms available for teams",
+      "There is no public WIFI",
+      "There is spectator seating",
+      "Spectators may not bring their own chairs",
+      "Ample parking, use main entrance",
+      "General OVA Venue Rules:",
+      "No plugin appliances allowed",
+      "Respect restricted access areas",
+      "No volleyballs outside of the gym",
+      "Please clean up your bench area after each match",
+      "No food or drink other than water in the gym",
+      "Specific venue rules/additional notes:",
+      "Absolutely no ball handling in the hallways.",
+      "No climbing or sitting on the pushed in stands"
+    ]
+  },
+  "3145": {
+    "id": "timu-3145",
+    "name": "4v4 Girls Bugarski Cup",
+    "age_group": "4v4",
+    "division": "Trillium D",
+    "start": "2025-03-22",
+    "end": "2025-03-22",
+    "first_match": "09:00",
+    "venue": "St. Joan of Arc CHS",
+    "address": "1 St Joan of Arc Ave, Maple, ON L6A 1W9",
+    "team_seed": "Markham Revolution Force",
+    "placement": null,
+    "matches": [
+      {
+        "time": "09:00",
+        "court": "Court 3",
+        "opponent": "Pakmen Andrea",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 0-3"
+      },
+      {
+        "time": "then",
+        "court": "Court 3",
+        "opponent": "EVP Fabulous Eagles",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 3-0"
+      },
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "E381 Blue",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "then",
+        "court": "Court 1",
+        "opponent": "Durham Attack Blaze",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 3-0"
+      }
+    ],
+    "links": {
+      "schedule": "https://timu.ca/scoreboards/schedule.php?tid=3145",
+      "results": "https://timu.ca/scoreboards/results.php?tid=3145"
+    },
+    "source": "timu",
+    "venue_notes": [
+      "Doors open at 8:30 am",
+      "There is an eating space provided for teams",
+      "NO POTLUCKS / personal lunches only",
+      "No food or drink in gym",
+      "No Pom Poms allowed",
+      "No outdoor shoes in gym, this applies to players, coaches, and parents.",
+      "Bring your own gym friendly chair",
+      "Chairs not to be removed from the cafeteria",
+      "No ball playingcass outside of the gyms",
+      "RESPECT ALL OUT OF BOUNDS AREAS",
+      "Can\u2019t use the main entrance of the school",
+      "Limited Spectator seating is available",
+      "No Wifi available"
+    ]
   }
 }

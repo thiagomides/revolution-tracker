@@ -175,6 +175,94 @@
       }
     ]
   },
+  "timu-3071": {
+    "name": "6v6 Girls Bugarski Cup",
+    "division": "Trillium F",
+    "start": "2025-03-01",
+    "end": "2025-03-01",
+    "first_match": "09:00",
+    "venue": "Richmond Hill HS",
+    "address": "201 Yorkland St, Richmond Hill, ON L4S 1A2",
+    "placement": "6th/7th (Trillium F)",
+    "matches": [
+      {
+        "time": "09:00",
+        "court": "Court 2",
+        "opponent": "Milton Edge Strikers",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "Titans Rogue",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 2-1"
+      },
+      {
+        "time": "",
+        "court": "Court 2",
+        "opponent": "Storm Whirlwind",
+        "round": "1/4 Final",
+        "role": "play",
+        "result": "L 0-2"
+      },
+      {
+        "time": "",
+        "court": "Court 3",
+        "opponent": "Titans Rogue",
+        "round": "5th/7th",
+        "role": "play",
+        "result": "L 0-2"
+      }
+    ]
+  },
+  "timu-3145": {
+    "name": "4v4 Girls Bugarski Cup",
+    "division": "Trillium D",
+    "start": "2025-03-22",
+    "end": "2025-03-22",
+    "first_match": "09:00",
+    "venue": "St. Joan of Arc CHS",
+    "address": "1 St Joan of Arc Ave, Maple, ON L6A 1W9",
+    "placement": null,
+    "matches": [
+      {
+        "time": "09:00",
+        "court": "Court 3",
+        "opponent": "Pakmen Andrea",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 0-3"
+      },
+      {
+        "time": "then",
+        "court": "Court 3",
+        "opponent": "EVP Fabulous Eagles",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 3-0"
+      },
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "E381 Blue",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 1-2"
+      },
+      {
+        "time": "then",
+        "court": "Court 1",
+        "opponent": "Durham Attack Blaze",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 3-0"
+      }
+    ]
+  },
   "timu-3319": {
     "name": "TLS Girls Provincial Cup",
     "division": "Trillium I",
