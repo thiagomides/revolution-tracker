@@ -1,4 +1,48 @@
 {
+  "timu-2365": {
+    "name": "4v4 Girls Provincial Cup",
+    "division": "Trillium E",
+    "start": "2024-11-16",
+    "end": "2024-11-16",
+    "first_match": "09:00",
+    "venue": "Richmond Hill HS",
+    "address": "201 Yorkland St, Richmond Hill, ON L4S 1A2",
+    "placement": null,
+    "matches": [
+      {
+        "time": "then",
+        "court": "Court 1",
+        "opponent": "SYNERGY Dynamite Blue",
+        "round": "Pool play",
+        "role": "play",
+        "result": "L 0-3"
+      },
+      {
+        "time": "then",
+        "court": "Court 1",
+        "opponent": "Bluewater Ballistix Bandits",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 3-0"
+      },
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "SYNERGY Swarm",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 3-0"
+      },
+      {
+        "time": "then",
+        "court": "Court 2",
+        "opponent": "E381 Blue",
+        "round": "Pool play",
+        "role": "play",
+        "result": "W 2-1"
+      }
+    ]
+  },
   "timu-3319": {
     "name": "TLS Girls Provincial Cup",
     "division": "Trillium I",
