@@ -29,7 +29,10 @@ def _day(iso: str | None) -> str:
 
 def _when(fp: dict) -> str:
     s, e = fp.get("start"), fp.get("end")
-    return _day(s) if not e or s == e else f"{_day(s)} or {_day(e)}"
+    if not e or s == e:
+        return _day(s)
+    one_apart = (date.fromisoformat(e) - date.fromisoformat(s)).days == 1
+    return f"{_day(s)} or {_day(e)}" if one_apart else f"{_day(s)} – {_day(e)}"   # "Sat OR Sun" cups vs multi-day events
 
 
 def _sched_text(rows: list[list[str]]) -> str:

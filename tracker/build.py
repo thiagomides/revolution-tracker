@@ -403,15 +403,17 @@ def past_groups(ts: list[dict], cfg: dict) -> list[dict]:
 UPDATES = DATA / "changes_log.json"
 
 
-def log_updates(alerts: list[dict], today: date, keep_days: int = 21, show: int = 8) -> list[dict]:
+def log_updates(alerts: list[dict], today: date, keep_days: int = 21, show: int = 8, valid: set | None = None) -> list[dict]:
     """Keep a short public log of schedule changes (venue/day/tier/schedule) for the "Recent updates" feed."""
     log_ = json.loads(UPDATES.read_text()) if UPDATES.exists() else []
     seen = {(e["id"], e["body"]) for e in log_}
     new = [{"date": today.isoformat(), "id": a["id"], "title": a["title"], "body": a["body"]}
            for a in alerts if (a["id"], a["body"]) not in seen]
     cutoff = (today - timedelta(days=keep_days)).isoformat()
-    log_ = [e for e in new[::-1] + log_ if e["date"] >= cutoff]
-    if new and os.environ.get("OFFLINE") != "1":
+    kept = [e for e in new[::-1] + log_ if e["date"] >= cutoff and (valid is None or e["id"] in valid)]   # drop removed events
+    stale = len(kept) != len(log_)
+    log_ = kept
+    if (new or stale) and os.environ.get("OFFLINE") != "1":
         UPDATES.write_text(json.dumps(log_, indent=2, ensure_ascii=False))
     return [{"when": date.fromisoformat(e["date"]).strftime("%b %-d"), "tour": e["title"],
              "lines": re.split(r"\n(?=[📍📅🏷🏐⏰])", e["body"])} for e in log_[:show]]
@@ -872,7 +874,7 @@ def main() -> int:
     rcfg = cfg.get("rankings") or {}
     show_rank = rcfg.get("show_on_main_page", True)
     changes, alerts = detect_changes(ts, today)
-    updates = log_updates(alerts, today)
+    updates = log_updates(alerts, today, valid={str(t["id"]) for t in ts})
     changes += rank_changes if show_rank else []
     digest_text = digest(ts, cfg, today, div_events)
     top = next((e for e in rank_data.get("entries", []) if e.get("rank")), None)

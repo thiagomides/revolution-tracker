@@ -56,3 +56,13 @@ def test_history_scan_resumes(tmp_path, monkeypatch):
     build.scan_history(None, tc, {}, ["Markham Revolution Force"])
     build.scan_history(None, tc, {}, ["Markham Revolution Force"])  # finished: no more requests
     assert [u.split("=")[-1] for u in seen] == ["10", "12", "13", "14"]
+
+
+def test_multi_day_wording_and_removed_events(tmp_path, monkeypatch):
+    from tracker import build
+    assert notify._when({"start": "2027-04-02", "end": "2027-04-04"}) == "Fri Apr 2 – Sun Apr 4"
+    assert notify._when({"start": "2027-01-23", "end": "2027-01-24"}) == "Sat Jan 23 or Sun Jan 24"
+    monkeypatch.setattr(build, "UPDATES", tmp_path / "log.json")
+    monkeypatch.setenv("OFFLINE", "0")
+    build.log_updates([{"id": "gone", "title": "t", "body": "b"}, {"id": "here", "title": "t", "body": "b"}], TODAY)
+    assert len(build.log_updates([], TODAY, valid={"here"})) == 1
