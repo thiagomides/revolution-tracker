@@ -241,6 +241,8 @@ button.tile { font: inherit; color: inherit; cursor: pointer; }
 .jl-row { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
 button.jl-row { cursor: pointer; }
 #journey [id^="opp-"] .jl-row { grid-template-columns: 34px minmax(0, 1fr); }
+.jl-search { width: 100%; box-sizing: border-box; font: 16px var(--body); padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); }
+.jl-none { padding-bottom: 10px; }
 .jl-n { font-weight: 700; color: var(--accent-text); }
 .jl-t { display: grid; gap: 1px; min-width: 0; } .jl-t span { color: var(--muted); font-size: 13px; }
 .watch { display: inline-block; font-weight: 700; color: var(--accent-text); text-decoration: none; white-space: nowrap; }
@@ -844,6 +846,8 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
       </details>
       <details class="jlist" id="opp-{{ v.key }}">
         <summary>All {{ v.opponents | length }} opponents{{ '' if loop.first else ' this season' }}, by times played</summary>
+        <input type="search" class="jl-search" placeholder="Search a team or club, e.g. Storm" aria-label="Search teams we've played" autocomplete="off">
+        <p class="lede jl-none" hidden>No team by that name yet. We haven't played them.</p>
         <ul class="jl">
           {%- for o in v.opponents %}
           <li><div class="jl-row"><span class="jl-n num">{{ o.count }}×</span><span class="jl-t"><b>{{ o.name }}</b>{% for e in o.events %}<span>{{ e }}</span>{% endfor %}</span></div></li>
@@ -1025,6 +1029,17 @@ footer { font-size: 13px; color: var(--muted); display: grid; gap: 4px; border-t
   });
   document.querySelectorAll("[data-jlist]").forEach(function (b) {
     b.addEventListener("click", function () { var d = document.getElementById(b.dataset.jlist); if (d) { d.open = true; var sh = d.closest("dialog"); if (sh) sh.scrollTo({ top: d.getBoundingClientRect().top - sh.getBoundingClientRect().top + sh.scrollTop - 80, behavior: "smooth" }); } });
+  });
+  document.querySelectorAll(".jl-search").forEach(function (inp) {
+    var box = inp.closest("details"), none = box.querySelector(".jl-none");
+    inp.addEventListener("input", function () {
+      var q = inp.value.trim().toLowerCase(), n = 0;
+      box.querySelectorAll(".jl li").forEach(function (li) {
+        var hit = !q || li.querySelector("b").textContent.toLowerCase().indexOf(q) >= 0;
+        li.hidden = !hit; if (hit) n++;
+      });
+      none.hidden = n > 0;
+    });
   });
   // ---- Share cards (season / tournament): drawn on a canvas, shared as an image
   (function () {
