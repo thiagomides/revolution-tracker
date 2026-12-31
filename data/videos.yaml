@@ -10,3 +10,9 @@
 # Note: anyone with the page link can open these videos.
 # ------------------------------------------------------------------
 videos: {}
+
+# Videos the automatic matching couldn't place are listed in data/videos_unsorted.json.
+# Point each one at its tournament date (or tournament id) here:
+#   assign:
+#     "VIDEO_ID": "2026-01-10"
+assign: {}

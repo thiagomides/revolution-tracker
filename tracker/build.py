@@ -213,7 +213,7 @@ def scan_history(client, tc: dict, cache: dict, aliases: list[str]) -> None:
             continue
         page = timu._get(client, f"{timu.BASE}/scoreboards/schedule.php?tid={tid}", retries=1)
         time.sleep(float(hs.get("delay_seconds", 0.25)))
-        if not page or "Revolution" not in page:
+        if not page or not any(extras._key(a) in extras._key(page) for a in names):
             continue
         try:
             sched = timu.parse_schedule(page)
@@ -327,6 +327,55 @@ def collect_games(cfg: dict) -> dict:
     for day, gs in load_archive().get("tls", {}).items():   # last season's channel, matched by tournament date
         out.setdefault(day, youtube.archive_games(gs))
     return out
+
+
+def auto_videos(ts: list[dict], cfg: dict) -> None:
+    """Sort every other channel video into its tournament by opponent name + upload date (any title format).
+
+    The full list of a channel needs a free YouTube API key (secret YT_API_KEY); without one only the
+    newest ~15 uploads of `channel_id` are seen. Videos the rules can't place are listed in
+    data/videos_unsorted.json; settle them under `assign:` in data/videos.yaml.
+    """
+    yc = cfg.get("youtube") or {}
+    all_p, uns_p = DATA / "videos_all.json", DATA / "videos_unsorted.json"
+    known: list[dict] = json.loads(all_p.read_text()) if all_p.exists() else []
+    channels = [c for c in [yc.get("channel_id")] + list(yc.get("more_channels") or []) if c]
+    if channels and os.environ.get("OFFLINE") != "1" and os.environ.get("LIVE_ONLY") != "1":
+        key, ids, before = os.environ.get("YT_API_KEY"), {v["id"] for v in known}, len(known)
+        for ch in channels:
+            if key:
+                fresh = youtube.fetch_all(ch, key)
+            elif ch.startswith("UC"):
+                try:
+                    import httpx
+                    r = httpx.get(youtube.FEED.format(cid=ch), timeout=20, follow_redirects=True)
+                    fresh = youtube.parse_feed_all(r.text) if r.status_code == 200 else None
+                except Exception:  # noqa: BLE001
+                    fresh = None
+            else:
+                fresh = None
+                log.info("YouTube: %s needs the YT_API_KEY secret to be read (see README)", ch)
+            for v in fresh or []:
+                if v["id"] not in ids:
+                    ids.add(v["id"])
+                    known.append(v)
+        if len(known) != before:
+            all_p.write_text(json.dumps(known, indent=1, ensure_ascii=False))
+    if not known:
+        return
+    done = {s["id"] for gs in load_archive().get("tls", {}).values() for g in gs for s in g["sets"]}
+    rest = [v for v in known if v["id"] not in done and not youtube.parse_title(v.get("title"))]
+    assign = (load_yaml(DATA / "videos.yaml").get("assign") or {}) if (DATA / "videos.yaml").exists() else {}
+    got, unsorted = youtube.match(rest, [t for t in ts if t["_status"] != "upcoming"], cfg["team"].get("aliases") or [cfg["team"]["name"]], assign)
+    for t in ts:
+        gs = got.get(str(t["id"]))
+        if gs and not t.get("games"):
+            t["games"] = youtube.archive_games(gs)
+            t["_video_embed"] = t["games"][0]["embed"]
+            t.setdefault("videos", yc.get("channel_url") or t["games"][0]["url"])
+    if os.environ.get("OFFLINE") != "1":
+        uns_p.write_text(json.dumps([{**v, "url": f"https://www.youtube.com/watch?v={v['id']}"} for v in unsorted], indent=1, ensure_ascii=False))
+    log.info("Videos: %d sorted automatically into %d tournaments, %d unsorted", len(rest) - len(unsorted), len(got), len(unsorted))
 
 
 def season_label_short(y: int) -> str:
@@ -632,7 +681,7 @@ def make_event(t: dict, cfg: dict, tz: ZoneInfo) -> Event:
 
 def build_calendar(ts: list[dict], cfg: dict, tz: ZoneInfo) -> bytes:
     cal = Calendar()
-    cal.add("prodid", "-//Revolution Force Tracker//EN")
+    cal.add("prodid", "-//Team Schedule Tracker//EN")
     cal.add("version", "2.0")
     cal.add("calscale", "GREGORIAN")
     cal.add("x-wr-calname", cfg["site"]["title"])
@@ -788,6 +837,10 @@ def main() -> int:
     ts.sort(key=lambda t: t["_start"])
 
     live_count = add_live(ts, cfg, today)
+    try:
+        auto_videos(ts, cfg)
+    except Exception as ex:  # videos are a bonus – never break the schedule
+        log.warning("video matching skipped: %s", ex)
     add_extras(ts, cfg, today)
     try:
         story = journey.build(ts, cfg, today, DATA)
@@ -875,6 +928,16 @@ def main() -> int:
     for f in (ROOT / "static").glob("*"):
         if f.is_file():
             shutil.copy2(f, SITE / f.name)
+    th, site = cfg.get("theme") or {}, cfg["site"]
+    (SITE / "manifest.webmanifest").write_text(json.dumps({
+        "name": site.get("title") or cfg["team"]["name"], "short_name": site.get("app_name") or cfg["team"].get("short_name") or cfg["team"]["name"],
+        "description": f"{cfg['team']['name']} tournament schedule, game day, videos and results.",
+        "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
+        "background_color": "#111111", "theme_color": th.get("accent") or "#C8102E",
+        "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+                  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+                  {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]},
+        indent=2, ensure_ascii=False), encoding="utf-8")
     if not show_rank and rcfg.get("private_page") and rank_data:
         # Same page with the ranking, at an unlisted address (not linked anywhere, not indexed)
         (SITE / rcfg["private_page"]).write_text(

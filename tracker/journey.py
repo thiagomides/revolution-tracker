@@ -126,7 +126,7 @@ TRIPS = [(540, "Montréal"), (800, "Québec City"), (1400, "Thunder Bay"), (1800
 STOP = {"volleyball", "club", "girls", "team", "the", "and", "u13", "u14", "u15"}
 
 
-def fun_facts(events: list[dict], opponents: list[dict], stamps: list[dict], km: float, own: str) -> list[dict]:
+def fun_facts(events: list[dict], opponents: list[dict], stamps: list[dict], km: float, own: str, home: str = "home") -> list[dict]:
     """Light-hearted numbers from names, gyms and the calendar. Nothing about winning or losing."""
     out: list[dict] = []
     names = [o["name"] for o in opponents]
@@ -167,7 +167,7 @@ def fun_facts(events: list[dict], opponents: list[dict], stamps: list[dict], km:
         out.append({"icon": "⏰", "big": f"~{len(events) * 8}", "text": "hours spent in gyms, at about 8 per tournament"})
     trip = max((t for t in TRIPS if t[0] <= km), default=None)
     if trip:
-        out.append({"icon": "🚗", "big": f"{round(km):,}", "text": f"km driven: farther than Markham to {trip[1]}"})
+        out.append({"icon": "🚗", "big": f"{round(km):,}", "text": f"km driven: farther than {home} to {trip[1]}"})
     return out
 
 
@@ -281,7 +281,7 @@ def build(ts: list[dict], cfg: dict, today: date, data_dir: Path) -> dict | None
         return {"key": key, "label": label, "current": current, "formats": " · ".join(formats), "totals": totals,
                 "stamps": stamps, "radar": radar, "milestones": [m for m in ms if lo <= m["date"] <= hi],
                 "opponents": opp_list, "events": ev_list, "_raw": {"km": round(km), "gyms": gyms},
-                "fun": fun_facts(events, opp_list, stamps, km, (cfg.get("team") or {}).get("name", "")),
+                "fun": fun_facts(events, opp_list, stamps, km, (cfg.get("team") or {}).get("name", ""), home_name),
                 "provincials": [p for p in provincials if is_all or p["season"] == label],
                 "card": card(title, " · ".join(formats), [(v, l.replace(" visited", "").replace("different ", "")) for v, l in totals])}
 

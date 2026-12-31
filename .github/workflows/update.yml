@@ -55,6 +55,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           GH_TOKEN: ${{ github.token }}
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}   # optional: lets the tracker read whole YouTube channels
         run: python -m tracker.build
 
       - name: Save cache

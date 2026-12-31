@@ -1,11 +1,13 @@
 # ------------------------------------------------------------------
-# Markham Revolution Force – schedule tracker configuration
+# Team schedule tracker – everything specific to YOUR team lives in this file.
+# Using this for another team? Follow "Set it up for your team" in the README.
 # Edit this file on GitHub (pencil icon) – the site rebuilds automatically.
 # ------------------------------------------------------------------
 
 team:
   name: "Markham Revolution Force"
   short_name: "Revolution Force"
+  highlight: "Revolution Force"   # part of the name shown in the club colour in the page header ("" = none)
   # Exact name(s) used on timu.ca seeding lists. Matching ignores case/spaces.
   # Keep these specific: "Revolution" alone would also match Rush, Flash, Rumble…
   aliases:
@@ -13,11 +15,27 @@ team:
 
 site:
   title: "Revolution Force – Tournament Schedule"
+  app_name: "Rev Force"                           # short name under the home-screen icon
+  tagline: "OVA 15U & TLS Girls tournaments"     # small line above the team name
   # Public URL once GitHub Pages is on (used in share messages + calendar link)
   base_url: "https://thiagomides.github.io/revolution-tracker/"
-  # Default look: "sport" (Court) | "clean" | "night"   – visitors can still switch
-  theme: "revolution-red"
   timezone: "America/Toronto"
+
+# Club colours. `accent` is used on a light background; the *_dark ones on black (pick lighter shades
+# so text stays readable). Leave a line out to keep the default. Icons: see README.
+theme:
+  accent: "#C8102E"
+  accent_dark: "#D42A40"        # buttons and bars in dark mode
+  accent_text_dark: "#FF5468"   # coloured text in dark mode
+  accent_ink: "#FFFFFF"         # text on top of the accent colour
+  chip: "#F7E2E5"
+  chip_ink: "#8E0B20"
+  chip_dark: "#3A1419"
+  chip_ink_dark: "#FFB7C1"
+
+# "Our journey": where the team is based (distances and the gym map are measured from here)
+journey:
+  home: {name: "Markham", lat: 43.8561, lon: -79.3370}
 
 # ------------------------------------------------------------------
 # Source: OVA Tourney app on timu.ca (https://timu.ca/ova/index.php)
@@ -72,6 +90,9 @@ youtube:
   channel_id: "UC75mFmiyVXSmJyR3GxkGVQw"   # @ForceMarkham_Rev
   channel_url: "https://www.youtube.com/@ForceMarkham_Rev"
   credit: "🎥 Recordings by James"   # shown on the video player; "" to hide
+  # Other channels to sort into tournaments automatically ("UC…" ids or "@handles"). Any title works
+  # as long as it names the opponent. Needs the free YT_API_KEY secret (README, "Videos").
+  more_channels: []
 
 # Forecast for tournament days (Open-Meteo, free). Shown up to N days ahead.
 weather:

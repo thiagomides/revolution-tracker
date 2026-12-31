@@ -1,96 +1,155 @@
-# Revolution Force schedule tracker
+# Team schedule tracker
 
-A free, automatic schedule page for **Markham Revolution Force** (OVA 15U & TLS Girls).
+A free, automatic website for a club volleyball team: schedule, game day, videos, results and the
+team's story. It was built for **Markham Revolution Force** and reads the Ontario Volleyball
+Association's public pages, so it works for any Ontario team whose tournaments run on OVA / timu.ca.
 
-- Checks the OVA Tourney app on **timu.ca** every 3 hours, and hourly on weekends.
-- Finds every division where the team is seeded, then pulls the date, venue, address, match times, courts, opponents, scores and final placement.
-- Publishes a phone-friendly page with three styles (Court, Clean, Night).
-- Provides a **calendar feed** parents subscribe to once (Google, Apple, Outlook). Time changes flow in automatically, with a reminder the night before.
-- Includes share buttons for **WhatsApp**, **email** and **copy message**.
-- Shows the team's current **OVA ranking** from ontariovolleyball.org/girls-team-rankings, plus links to the season's division-split PDFs.
+What parents get on one link:
 
-Hosting is free on GitHub Pages. You don't need a server or an API key.
+- **Next tournament** with date, venue, map, weather, venue tips and the match schedule.
+- **Game day**: next match, last result, playoffs and a big-screen "Now / Next" view.
+- **Calendar feed** and per-event calendar buttons, plus WhatsApp and email sharing.
+- **Match videos** from the team's YouTube channel, sorted into the right tournament.
+- **Results by season**, **Our journey** (totals, gym passport, milestones, fun facts, share cards)
+  and **Volleyball 101** for new families.
+- **Phone alerts** when a venue, day, tier or schedule is posted.
+
+Hosting is free on GitHub Pages. Everything specific to a team lives in `config.yaml` and the
+`data/` folder; the code in `tracker/` and `templates/` is generic.
+
+---
+
+## Set it up for your team
+
+About 20 minutes, one time.
+
+### 1. Copy the repository
+
+On GitHub, open this repo and click **Use this template** (or **Fork**). Name your copy, keep it
+**Public** (free Pages hosting needs that).
+
+### 2. Clear the old team's data
+
+On your computer (or in a GitHub Codespace):
+
+```
+python tools/new_team.py --yes
+```
+
+This empties the saved schedule, results and video lists in `data/`. Commit the result.
+
+### 3. Edit `config.yaml`
+
+| Setting | What to put |
+|---|---|
+| `team.name`, `short_name`, `highlight` | Your team's name. `highlight` is the part shown in the club colour. |
+| `team.aliases` | The **exact** name on timu.ca seeding lists. Keep it specific. |
+| `site.base_url` | `https://<your-github-name>.github.io/<repo-name>/` |
+| `site.title`, `app_name`, `tagline` | Page title, the name under the home-screen icon, the small line above the team name. |
+| `theme` | Club colours. Use lighter shades for the `*_dark` values so text stays readable. |
+| `journey.home` | Your home town and its latitude/longitude (distances are measured from here). |
+| `timu.divisions` | The codes in timu's filter menu, e.g. `["15UG", "TLSG"]`, `["6v6G"]`, `["16UB"]`. |
+| `timu.season_start` | First day of the current season, e.g. `"2026-09-01"`. Update it every September. |
+| `timu.show_results_from` | How far back results go, e.g. the September the team started. |
+| `ova_events.calendar_id`, `titles` | The OVA calendar for your division and the event-name prefixes to keep. |
+| `rankings.url` | The OVA rankings page for your division (or `enabled: false`). |
+| `youtube.channel_id`, `channel_url`, `credit` | Your channel (see **Videos** below). |
+| `notify.ntfy_topic` | Any hard-to-guess word, e.g. `myteam-8f3k2`. Parents subscribe to it in the ntfy app. |
+| `timu.extra_events`, `timu.history_scan` | Delete the old team's entries. See **Past seasons** below. |
+
+### 4. Icons (optional)
+
+The home-screen icon is a volleyball in the club colours:
+
+```
+pip install cairocffi
+python tools/make_icons.py static "#111111" "#C8102E"
+```
+
+The two colours are the background and the ball. Or replace the PNG files in `static/` with your own.
+
+### 5. Turn it on
+
+1. **Settings → Pages → Source**: choose **GitHub Actions**.
+2. **Settings → Actions → General → Workflow permissions**: choose **Read and write permissions**.
+3. **Actions → Update schedule → Run workflow**. After about 2 minutes the page is live at your `base_url`.
+
+Share that one link with parents.
 
 ---
 
-## Setup (about 10 minutes, one time)
+## Videos
 
-1. **Create a GitHub account** at [github.com](https://github.com) if you don't have one.
-2. **Create a repository.** Click **New repository**, name it `revolution-tracker`, set it to **Public** (free Pages hosting requires public), then **Create**.
-3. **Upload the files.** On the new repo page, click **uploading an existing file**. Drag in *everything inside* the unzipped folder, including the hidden `.github` folder, then **Commit changes**.
-   - On a Mac, press `Cmd+Shift+.` in Finder to show hidden folders.
-   - Or install [GitHub Desktop](https://desktop.github.com) and publish the folder from there, which handles hidden folders automatically.
-4. **Turn on Pages.** Go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-5. **Allow the bot to save its cache.** Go to **Settings → Actions → General → Workflow permissions**, choose **Read and write permissions**, and click **Save**.
-6. **Set your address.** Open `config.yaml` on GitHub and click the pencil icon. Replace `thiagomides` in `base_url`, then commit.
-7. **Run it.** Go to the **Actions** tab, open **Update schedule**, and click **Run workflow**. After about 2 minutes, your page is live at:
-   `https://thiagomides.github.io/revolution-tracker/`
+**Automatic, no key:** the tracker reads the newest ~15 uploads of `youtube.channel_id` on every
+update. Videos titled `YYYY-MM-DD Game NN Opponent` go to that day's tournament.
 
-**Share that one link** with parents. Everything else, including calendar subscriptions and WhatsApp sharing, happens on the page.
+**Whole channels, any title format:** add a free YouTube API key and the tracker reads every upload
+of `channel_id` and of any channel in `youtube.more_channels`. It sorts each video into the
+tournament played shortly before the upload, by finding an opponent's name in the title. Sets
+("Set 2"), rounds ("Semi", "Pool Game 1") and highlights are recognised.
 
----
+1. In [Google Cloud Console](https://console.cloud.google.com/) create a project, enable
+   **YouTube Data API v3**, and create an **API key**.
+2. In your repo: **Settings → Secrets and variables → Actions → New repository secret**, named
+   `YT_API_KEY`.
+3. Run **Update schedule**.
+
+Videos the rules can't place are listed in `data/videos_unsorted.json`. To place one, add it under
+`assign:` in `data/videos.yaml` with the tournament's date. Titles that name the opponent always
+match best.
+
+`channel_id` is the `UC…` id of the channel (YouTube → channel page → Share → Copy channel ID).
+`more_channels` also accepts `@handles`.
+
+## Past seasons
+
+Old tournaments drop off timu's menu, so the tracker can look them up by number once:
+
+```yaml
+timu:
+  show_results_from: "2024-09-01"
+  history_scan: {from_tid: 2150, to_tid: 3330, per_run: 350}
+```
+
+It checks 350 timu ids per update and stops when it reaches the end. Rough id ranges: 2024–25 is
+2150–3330, 2025–26 is 3330–4200. Tournaments that aren't on timu (Ontario Championships,
+exhibitions) are typed into `data/tournaments.yaml`.
 
 ## Everyday use
 
 | You want to… | Do this |
 |---|---|
-| Change the default look | In `config.yaml`, set `theme:` to `sport`, `clean` or `night` |
-| Track another competition | In `config.yaml`, add it to `timu.divisions`, e.g. `16UG` |
-| Add a non-timu event (exhibition, Ontario Championships) | Add it to `data/tournaments.yaml` (an example is inside the file) |
-| Force an update now | Go to **Actions**, open **Update schedule**, and click **Run workflow** |
-| New season | In `config.yaml`, update `season_start` and `show_results_from` |
+| Post a note to parents | Add it to `data/announcements.yaml` |
+| Add an exhibition or the Ontario Championships | Add it to `data/tournaments.yaml` |
+| Hide the OVA ranking from the main page | `rankings.show_on_main_page: false` (it stays on the unlisted `private_page`) |
+| Hide final placements | `results.show_placement: "hidden"` |
+| Force an update now | **Actions → Update schedule → Run workflow** |
+| Start a new season | Change `timu.season_start`; last season moves under "Previous seasons" by itself |
 
-Every edit on GitHub rebuilds the page automatically.
-
-## Email alerts (optional)
-
-To email parents when times, venues or results change:
-
-1. In `config.yaml`, set `alerts.email_enabled: true` and add addresses under `alerts.to`.
-2. In the repo, go to **Settings → Secrets and variables → Actions** and add these secrets: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS`.
-   - For Gmail, use `smtp.gmail.com` and port `587`, with an [App Password](https://myaccount.google.com/apppasswords), not your normal password.
-
----
+The page updates every 3 hours, hourly on weekends, and about every 10 minutes on tournament days.
 
 ## How it works
 
-```
-GitHub Actions (every 3 h; hourly on weekends)
-  └─ tracker/build.py
-       ├─ tracker/timu.py   timu.ca/ova/index.php   → list of 15U/TLS Girls divisions + dates
-       │                    scoreboards/schedule.php → venue, address, start time, seeds, time×court grid
-       │                    scoreboards/results.php  → scores, playoff rounds → placement
-       ├─ tracker/ova_events.py OVA events calendar → our regular-season TLS D1 cups → our tier, day, venue, timu link
-       ├─ tracker/rankings.py ontariovolleyball.org/girls-team-rankings → our rank, table by table
-       ├─ data/tournaments.yaml  (hand-entered extras)
-       ├─ tracker/aes.py         (optional, Ontario Championships on AES)
-       └─ writes site/: index.html · schedule.ics · events/*.ics · data.json · digest.txt
-```
+`tracker/build.py` runs in GitHub Actions. It reads timu.ca and the OVA calendar, merges the hand
+entries in `data/`, renders `templates/index.html.j2` into one static page plus calendar files, and
+publishes it to GitHub Pages. Saved results live in `data/*.json` and are committed back by the
+workflow, so each tournament is downloaded once.
 
-**Only our tournaments.** The OVA events calendar lists every competition. The tool keeps only regular-season cups whose title matches `ova_events.titles` in `config.yaml` (default: TLS Girls Division 1). It opens each event page and shows only the tier Revolution Force is in, such as "Trillium I", with its day and venue. Exhibitions, Non-OVA events and other tiers are never shown. Until OVA posts the team splits, about a month before each event, the page shows "Sat or Sun" and "Tier: posted ~1 month before".
+| File | Job |
+|---|---|
+| `tracker/timu.py`, `ova_events.py`, `rankings.py` | Read timu.ca and ontariovolleyball.org |
+| `tracker/youtube.py` | Read the channel(s) and match videos to tournaments |
+| `tracker/journey.py` | Totals, gym passport, milestones, fun facts, share cards |
+| `tracker/notify.py` | Alerts for new venues, days, tiers and schedules |
+| `tracker/extras.py` | Weather, venue tips, past meetings, announcements |
 
-**Seeding timing.** OVA usually posts divisions about a week before each event. Until then, the page shows "Waiting for OVA seeding" along with the upcoming 15U and TLS dates. As soon as Revolution Force appears in a division, the tournament is added.
+Run it locally with `pip install -r requirements.txt` and `python -m tracker.build`
+(`OFFLINE=1` uses saved data only). Tests: `python -m pytest`.
 
-**Being polite.** The tool pauses 0.5 seconds between requests. It never re-downloads finished events, because `data/timu_cache.json` remembers them.
+## Limits
 
-**Error handling.**
-- Parser tests run before every publish. If timu.ca changes its layout, the run stops and the last good page stays up. GitHub also emails you that the run failed.
-- A failed page load becomes a small notice on the page, and the tool retries on the next run.
-- The tool never publishes an empty schedule.
-- Calendar events have stable IDs, so changes update the existing entries instead of creating duplicates.
-
-**Rankings.** OVA posts new rankings after each regular-season event. The page shows the newest table that lists the team, and falls back to last season's final ranking until the first 2026-27 ranking appears. The OVA site sometimes blocks automated visits (error 403). When that happens, the page keeps the last saved ranking, shows the date it was checked, and retries on the next run.
-
-**Limits.**
-- Pool-play times after the first match show as "then", because timu lists the matches in order without clock times.
-- Playoff times aren't known until pool play ends.
-- Google Calendar refreshes subscribed feeds only every several hours. For same-day changes, rely on the page, email alerts or live timu.
-
-**Run locally**
-```bash
-pip install -r requirements.txt
-python -m pytest -q tests        # parser tests on saved timu pages
-python -m tracker.build          # builds site/ (OFFLINE=1 uses cached data only)
-```
-
-*This is an unofficial page run by parents. The official source is [timu.ca/ova](https://timu.ca/ova/index.php) and [ontariovolleyball.org](https://www.ontariovolleyball.org).*
+- Ontario only: the readers are written for OVA's calendar and the timu.ca tournament app. Another
+  league needs its own reader in `tracker/`.
+- Ontario Championships run on a different system, so they are typed in by hand.
+- The page is public. Keep rankings, placements and anything about individual players to what the
+  coach is comfortable with; the defaults keep them off the main page.

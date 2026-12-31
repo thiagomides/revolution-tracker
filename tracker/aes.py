@@ -21,7 +21,7 @@ log = logging.getLogger("aes")
 
 BASE = "https://results.advancedeventsystems.com"
 HEADERS = {
-    "User-Agent": "RevolutionForceScheduleBot/1.0 (volunteer parent tool; low-frequency)",
+    "User-Agent": "TeamScheduleBot/1.0 (volunteer parent tool; low-frequency)",
     "Accept": "application/json",
 }
 URL_RE = re.compile(r"/event/(?P<key>[^/]+)/divisions/(?P<div>\d+)/teams/(?P<team>\d+)")

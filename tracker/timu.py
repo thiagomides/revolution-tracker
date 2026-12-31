@@ -26,7 +26,7 @@ log = logging.getLogger("timu")
 
 BASE = "https://timu.ca"
 INDEX = f"{BASE}/ova/index.php"
-HEADERS = {"User-Agent": "RevolutionForceScheduleBot/1.0 (volunteer parent tool; runs a few times a day)"}
+HEADERS = {"User-Agent": "TeamScheduleBot/1.0 (volunteer parent tool; runs a few times a day)"}
 
 DIVISION_PREFIX = {"15UG": "15U Girls", "TLSG": "TLS Girls", "14UG": "14U Girls", "16UG": "16U Girls"}
 
